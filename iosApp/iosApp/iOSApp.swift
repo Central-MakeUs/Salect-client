@@ -15,4 +15,8 @@ struct iOSApp: App {
             )
         }
     }
+
+    init() {
+        CaptureTemporaryStore.removeAll()
+    }
 }

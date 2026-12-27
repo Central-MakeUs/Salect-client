@@ -5,7 +5,11 @@ enum CaptureStrings {
 
     static let reading = "읽는 중이에요"
 
-    static let failed = "캡처를 읽지 못했어요"
+    static let failed = "읽을 수 없는 캡처예요"
+
+    static let failedRetryable = "캡처를 읽지 못했어요. 다시 골라 주세요."
+
+    static let confirm = "확인"
 
     static let noProduct = "상품을 찾지 못했어요"
 
@@ -29,7 +33,5 @@ enum CaptureStrings {
         "상품 \(count)개 · \(String(format: "%.2f초", seconds))"
     }
 
-    static func price(_ amount: Int64) -> String { "\(amount.formatted())원" }
-
-    static func rate(_ percent: Int32) -> String { "\(percent)%" }
+    static func readFailure(count: Int) -> String { "캡처 \(count)장을 읽지 못했어요" }
 }

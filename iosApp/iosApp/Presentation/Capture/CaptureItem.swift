@@ -9,18 +9,14 @@ struct CaptureItem: Identifiable {
         let value: CapturedProduct
     }
 
+    enum Result {
+        case success(products: [Product], text: RecognizedText)
+        case failure(AppError)
+    }
+
     let id = UUID()
 
-    /// 읽기에 실패하면 nil이다.
-    let reading: CaptureReading?
-
-    let products: [Product]
+    let result: Result
 
     let elapsedSeconds: Double
-
-    init(reading: CaptureReading?, elapsedSeconds: Double) {
-        self.reading = reading
-        self.products = (reading?.products ?? []).map(Product.init(value:))
-        self.elapsedSeconds = elapsedSeconds
-    }
 }

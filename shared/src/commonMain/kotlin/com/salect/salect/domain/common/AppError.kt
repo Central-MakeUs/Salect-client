@@ -5,6 +5,10 @@ sealed interface AppError {
 
     val cause: Throwable?
 
+    /** 같은 동작을 다시 하면 성공할 수 있는 실패인지 (10장) */
+    val isRetryable: Boolean
+        get() = this is NetworkError || this is Unknown
+
     data class Unauthorized(override val cause: Throwable? = null) : AppError {
         override val code: String = "UNAUTHORIZED"
     }

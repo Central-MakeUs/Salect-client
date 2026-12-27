@@ -7,6 +7,12 @@ struct CaptureView: View {
 
     @StateObject private var viewModel: CaptureViewModel
 
+    @State private var failureMessage: String?
+
+    private var isFailurePresented: Binding<Bool> {
+        Binding(get: { failureMessage != nil }, set: { if !$0 { failureMessage = nil } })
+    }
+
     private var isPickerPresented: Binding<Bool> {
         Binding(
             get: { viewModel.uiState.isPickerPresented },
@@ -17,10 +23,19 @@ struct CaptureView: View {
     var body: some View {
         CaptureContentView(uiState: viewModel.uiState, onAction: viewModel.onAction)
             .sheet(isPresented: isPickerPresented) {
-                SalectPhotoPicker(selectionLimit: Self.maxImageCount) { urls in
-                    viewModel.onAction(.pickImages(urls))
+                SalectPhotoPicker(selectionLimit: Self.maxImageCount) { urls, failedCount in
+                    viewModel.onAction(.pickImages(urls, failedCount: failedCount))
                 }
                 .ignoresSafeArea()
+            }
+            .alert(failureMessage ?? "", isPresented: isFailurePresented) {
+                Button(CaptureStrings.confirm, role: .cancel) {}
+            }
+            .onReceive(viewModel.event) { event in
+                switch event {
+                case .showReadFailure(let count):
+                    failureMessage = CaptureStrings.readFailure(count: count)
+                }
             }
     }
 
@@ -64,27 +79,30 @@ private struct CaptureContentView: View {
 private struct CaptureItemSection: View {
     let item: CaptureItem
 
+    private var productCount: Int {
+        if case .success(let products, _) = item.result { return products.count } else { return 0 }
+    }
+
     var body: some View {
         Section {
-            if let reading = item.reading {
-                if item.products.isEmpty {
+            switch item.result {
+            case .success(let products, let text):
+                if products.isEmpty {
                     Text(CaptureStrings.noProduct)
                 }
-                ForEach(item.products) { product in
+                ForEach(products) { product in
                     CaptureProductRow(product: product.value)
                 }
                 DisclosureGroup(CaptureStrings.rawText) {
-                    Text(reading.text.lines.map(\.text).joined(separator: "\n"))
+                    Text(text.lines.map(\.text).joined(separator: "\n"))
                         .font(.footnote)
                         .textSelection(.enabled)
                 }
-            } else {
-                Text(CaptureStrings.failed)
+            case .failure(let error):
+                Text(error.isRetryable ? CaptureStrings.failedRetryable : CaptureStrings.failed)
             }
         } header: {
-            Text(
-                CaptureStrings.summary(count: item.products.count, seconds: item.elapsedSeconds)
-            )
+            Text(CaptureStrings.summary(count: productCount, seconds: item.elapsedSeconds))
         }
     }
 }
@@ -103,11 +121,11 @@ private struct CaptureProductRow: View {
             CaptureFieldRow(label: CaptureStrings.name, value: product.name)
             CaptureFieldRow(
                 label: CaptureStrings.salePrice,
-                value: product.salePrice.map { CaptureStrings.price($0.int64Value) }
+                value: product.salePrice.map { SalectPriceFormatter.price($0.int64Value) }
             )
             CaptureFieldRow(
                 label: CaptureStrings.discountRate,
-                value: product.displayedDiscountRate.map { CaptureStrings.rate($0.int32Value) },
+                value: product.displayedDiscountRate.map { SalectPriceFormatter.discountRate($0.int32Value) },
                 missing: CaptureStrings.noDiscount
             )
         }

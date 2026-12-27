@@ -2,23 +2,15 @@ import PhotosUI
 import SwiftUI
 import UniformTypeIdentifiers
 
-/// `PHPickerViewController` 래퍼. 고른 이미지를 앱 임시 폴더에 복사해 넘기므로 받은 쪽이 다 쓴 뒤 지운다.
+/// `PHPickerViewController` 래퍼. 고른 이미지의 복사본과 가져오지 못한 수를 넘긴다. 복사본은 받은 쪽이 다 쓴 뒤 지운다.
 struct SalectPhotoPicker: UIViewControllerRepresentable {
     final class Coordinator: NSObject, PHPickerViewControllerDelegate {
-        private let onPick: ([URL]) -> Void
+        private let onPick: ([URL], Int) -> Void
 
         private static func copyToTemporaryFile(_ provider: NSItemProvider) async -> URL? {
             await withCheckedContinuation { continuation in
                 provider.loadFileRepresentation(forTypeIdentifier: UTType.image.identifier) { url, _ in
-                    let copied = url.flatMap { source -> URL? in
-                        let target = FileManager.default.temporaryDirectory
-                            .appendingPathComponent(UUID().uuidString)
-                            .appendingPathExtension(source.pathExtension)
-
-                        return (try? FileManager.default.copyItem(at: source, to: target)) == nil ? nil : target
-                    }
-
-                    continuation.resume(returning: copied)
+                    continuation.resume(returning: url.flatMap(CaptureTemporaryStore.copy))
                 }
             }
         }
@@ -34,30 +26,33 @@ struct SalectPhotoPicker: UIViewControllerRepresentable {
                         urls.append(url)
                     }
                 }
-                onPick(urls)
+                onPick(urls, providers.count - urls.count)
             }
         }
 
-        init(onPick: @escaping ([URL]) -> Void) {
+        init(onPick: @escaping ([URL], Int) -> Void) {
             self.onPick = onPick
         }
     }
 
     let selectionLimit: Int
 
-    let onPick: ([URL]) -> Void
+    let onPick: ([URL], Int) -> Void
+
+    private func makeConfiguration() -> PHPickerConfiguration {
+        var configuration = PHPickerConfiguration()
+
+        configuration.filter = .images
+        configuration.selectionLimit = selectionLimit
+        return configuration
+    }
 
     func makeCoordinator() -> Coordinator {
         Coordinator(onPick: onPick)
     }
 
     func makeUIViewController(context: Context) -> PHPickerViewController {
-        var configuration = PHPickerConfiguration()
-
-        configuration.filter = .images
-        configuration.selectionLimit = selectionLimit
-
-        let controller = PHPickerViewController(configuration: configuration)
+        let controller = PHPickerViewController(configuration: makeConfiguration())
 
         controller.delegate = context.coordinator
         return controller

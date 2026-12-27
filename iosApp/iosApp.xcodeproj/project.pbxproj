@@ -19,7 +19,22 @@
 		A1010025AABBCCDDEEFF0025 /* CaptureUiState.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011025AABBCCDDEEFF0025 /* CaptureUiState.swift */; };
 		A1010026AABBCCDDEEFF0026 /* CaptureView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011026AABBCCDDEEFF0026 /* CaptureView.swift */; };
 		A1010027AABBCCDDEEFF0027 /* CaptureViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011027AABBCCDDEEFF0027 /* CaptureViewModel.swift */; };
+		A1010030AABBCCDDEEFF0030 /* CaptureEvent.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011030AABBCCDDEEFF0030 /* CaptureEvent.swift */; };
+		A1010031AABBCCDDEEFF0031 /* CaptureTemporaryStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011031AABBCCDDEEFF0031 /* CaptureTemporaryStore.swift */; };
+		A1010032AABBCCDDEEFF0032 /* SalectPriceFormatter.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011032AABBCCDDEEFF0032 /* SalectPriceFormatter.swift */; };
+		A1010033AABBCCDDEEFF0033 /* CaptureViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011033AABBCCDDEEFF0033 /* CaptureViewModelTests.swift */; };
+		A1010034AABBCCDDEEFF0034 /* FakeCaptureTextRecognizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011034AABBCCDDEEFF0034 /* FakeCaptureTextRecognizer.swift */; };
 /* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		A101204AAABBCCDDEEFF004A /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 8A6481950DA9E60233403499 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 99CF99429131F36183477D6E;
+			remoteInfo = iosApp;
+		};
+/* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
 		A1011000AABBCCDDEEFF0000 /* Config.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config.xcconfig; sourceTree = "<group>"; };
@@ -39,6 +54,12 @@
 		A1011025AABBCCDDEEFF0025 /* CaptureUiState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureUiState.swift; sourceTree = "<group>"; };
 		A1011026AABBCCDDEEFF0026 /* CaptureView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureView.swift; sourceTree = "<group>"; };
 		A1011027AABBCCDDEEFF0027 /* CaptureViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureViewModel.swift; sourceTree = "<group>"; };
+		A1011030AABBCCDDEEFF0030 /* CaptureEvent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureEvent.swift; sourceTree = "<group>"; };
+		A1011031AABBCCDDEEFF0031 /* CaptureTemporaryStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureTemporaryStore.swift; sourceTree = "<group>"; };
+		A1011032AABBCCDDEEFF0032 /* SalectPriceFormatter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SalectPriceFormatter.swift; sourceTree = "<group>"; };
+		A1011033AABBCCDDEEFF0033 /* CaptureViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureViewModelTests.swift; sourceTree = "<group>"; };
+		A1011034AABBCCDDEEFF0034 /* FakeCaptureTextRecognizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FakeCaptureTextRecognizer.swift; sourceTree = "<group>"; };
+		A1012042AABBCCDDEEFF0042 /* iosAppTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = iosAppTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -47,6 +68,13 @@
 			buildActionMask = 2147483647;
 			files = (
 				D9F6E3D3CFBAD5BE151EED69 /* Pods_iosApp.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A1012044AABBCCDDEEFF0044 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -70,6 +98,7 @@
 			isa = PBXGroup;
 			children = (
 				FEA9D4AD37B8EF9BE110840A /* Salect.app */,
+				A1012042AABBCCDDEEFF0042 /* iosAppTests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -95,6 +124,7 @@
 			children = (
 				C98E98B4AE0F51EAF578C098 /* Configuration */,
 				1030E2EB8EFBD5F27A20D64D /* iosApp */,
+				A1012040AABBCCDDEEFF0040 /* iosAppTests */,
 				7332ACCB08708982CBFABD2D /* Products */,
 				FA337EF70D0EC84AF34FCD71 /* Pods */,
 				A1012010AABBCCDDEEFF0010 /* Frameworks */,
@@ -130,7 +160,9 @@
 		A1012012AABBCCDDEEFF0012 /* Component */ = {
 			isa = PBXGroup;
 			children = (
+				A1011031AABBCCDDEEFF0031 /* CaptureTemporaryStore.swift */,
 				A1011021AABBCCDDEEFF0021 /* SalectPhotoPicker.swift */,
+				A1011032AABBCCDDEEFF0032 /* SalectPriceFormatter.swift */,
 			);
 			path = Component;
 			sourceTree = "<group>";
@@ -139,6 +171,7 @@
 			isa = PBXGroup;
 			children = (
 				A1011022AABBCCDDEEFF0022 /* CaptureAction.swift */,
+				A1011030AABBCCDDEEFF0030 /* CaptureEvent.swift */,
 				A1011023AABBCCDDEEFF0023 /* CaptureItem.swift */,
 				A1011024AABBCCDDEEFF0024 /* CaptureStrings.swift */,
 				A1011025AABBCCDDEEFF0025 /* CaptureUiState.swift */,
@@ -155,6 +188,15 @@
 				A1012012AABBCCDDEEFF0012 /* Component */,
 			);
 			path = Presentation;
+			sourceTree = "<group>";
+		};
+		A1012040AABBCCDDEEFF0040 /* iosAppTests */ = {
+			isa = PBXGroup;
+			children = (
+				A1011033AABBCCDDEEFF0033 /* CaptureViewModelTests.swift */,
+				A1011034AABBCCDDEEFF0034 /* FakeCaptureTextRecognizer.swift */,
+			);
+			path = iosAppTests;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -182,6 +224,23 @@
 			productReference = FEA9D4AD37B8EF9BE110840A /* Salect.app */;
 			productType = "com.apple.product-type.application";
 		};
+		A1012041AABBCCDDEEFF0041 /* iosAppTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = A1012046AABBCCDDEEFF0046 /* Build configuration list for PBXNativeTarget "iosAppTests" */;
+			buildPhases = (
+				A1012043AABBCCDDEEFF0043 /* Sources */,
+				A1012044AABBCCDDEEFF0044 /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				A1012049AABBCCDDEEFF0049 /* PBXTargetDependency */,
+			);
+			name = iosAppTests;
+			productName = iosAppTests;
+			productReference = A1012042AABBCCDDEEFF0042 /* iosAppTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -194,6 +253,10 @@
 				TargetAttributes = {
 					99CF99429131F36183477D6E = {
 						CreatedOnToolsVersion = 14.3.1;
+					};
+					A1012041AABBCCDDEEFF0041 = {
+						CreatedOnToolsVersion = 26.3;
+						TestTargetID = 99CF99429131F36183477D6E;
 					};
 				};
 			};
@@ -211,6 +274,7 @@
 			projectRoot = "";
 			targets = (
 				99CF99429131F36183477D6E /* iosApp */,
+				A1012041AABBCCDDEEFF0041 /* iosAppTests */,
 			);
 		};
 /* End PBXProject section */
@@ -309,6 +373,9 @@
 			buildActionMask = 2147483647;
 			files = (
 				A1010002AABBCCDDEEFF0002 /* iOSApp.swift in Sources */,
+				A1010032AABBCCDDEEFF0032 /* SalectPriceFormatter.swift in Sources */,
+				A1010031AABBCCDDEEFF0031 /* CaptureTemporaryStore.swift in Sources */,
+				A1010030AABBCCDDEEFF0030 /* CaptureEvent.swift in Sources */,
 				A1010027AABBCCDDEEFF0027 /* CaptureViewModel.swift in Sources */,
 				A1010026AABBCCDDEEFF0026 /* CaptureView.swift in Sources */,
 				A1010025AABBCCDDEEFF0025 /* CaptureUiState.swift in Sources */,
@@ -320,7 +387,24 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		A1012043AABBCCDDEEFF0043 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A1010033AABBCCDDEEFF0033 /* CaptureViewModelTests.swift in Sources */,
+				A1010034AABBCCDDEEFF0034 /* FakeCaptureTextRecognizer.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		A1012049AABBCCDDEEFF0049 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 99CF99429131F36183477D6E /* iosApp */;
+			targetProxy = A101204AAABBCCDDEEFF004A /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		0F03B78BD6DBA2773D16F317 /* Release */ = {
@@ -520,6 +604,46 @@
 			};
 			name = Debug;
 		};
+		A1012047AABBCCDDEEFF0047 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 23ULXV7A5W;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/../shared/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)",
+				);
+				GENERATE_INFOPLIST_FILE = YES;
+				OTHER_SWIFT_FLAGS = "$(inherited) -Xfrontend -disable-autolink-framework -Xfrontend Shared";
+				PRODUCT_BUNDLE_IDENTIFIER = com.salect.salect.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Salect.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Salect";
+			};
+			name = Debug;
+		};
+		A1012048AABBCCDDEEFF0048 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = 23ULXV7A5W;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/../shared/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)",
+				);
+				GENERATE_INFOPLIST_FILE = YES;
+				OTHER_SWIFT_FLAGS = "$(inherited) -Xfrontend -disable-autolink-framework -Xfrontend Shared";
+				PRODUCT_BUNDLE_IDENTIFIER = com.salect.salect.tests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Salect.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Salect";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -537,6 +661,15 @@
 			buildConfigurations = (
 				7B2C3692932AE9B09B5AE936 /* Debug */,
 				0F03B78BD6DBA2773D16F317 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		A1012046AABBCCDDEEFF0046 /* Build configuration list for PBXNativeTarget "iosAppTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A1012047AABBCCDDEEFF0047 /* Debug */,
+				A1012048AABBCCDDEEFF0048 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
