@@ -87,6 +87,7 @@
 				A1011002AABBCCDDEEFF0002 /* iOSApp.swift */,
 				A1012011AABBCCDDEEFF0011 /* Ocr */,
 				A1012001AABBCCDDEEFF0001 /* Presentation */,
+				A1012015AABBCCDDEEFF0015 /* Storage */,
 				A1011004AABBCCDDEEFF0004 /* Assets.xcassets */,
 				A1011006AABBCCDDEEFF0006 /* Info.plist */,
 				A1012000AABBCCDDEEFF0000 /* Preview Content */,
@@ -157,10 +158,17 @@
 			path = Ocr;
 			sourceTree = "<group>";
 		};
-		A1012012AABBCCDDEEFF0012 /* Component */ = {
+		A1012015AABBCCDDEEFF0015 /* Storage */ = {
 			isa = PBXGroup;
 			children = (
 				A1011031AABBCCDDEEFF0031 /* CaptureTemporaryStore.swift */,
+			);
+			path = Storage;
+			sourceTree = "<group>";
+		};
+		A1012012AABBCCDDEEFF0012 /* Component */ = {
+			isa = PBXGroup;
+			children = (
 				A1011021AABBCCDDEEFF0021 /* SalectPhotoPicker.swift */,
 				A1011032AABBCCDDEEFF0032 /* SalectPriceFormatter.swift */,
 			);

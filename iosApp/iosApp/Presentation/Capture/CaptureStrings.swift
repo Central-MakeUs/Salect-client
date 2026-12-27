@@ -19,11 +19,13 @@ enum CaptureStrings {
 
     static let salePrice = "판매가"
 
-    static let discountRate = "표시 할인율"
+    static let displayedDiscountRate = "표시 할인율"
 
     static let noDiscount = "표시 없음"
 
     static let missing = "못 읽음"
+
+    static let partial = "(일부만 읽음)"
 
     static let inputRequired = "입력 필요"
 
@@ -34,4 +36,6 @@ enum CaptureStrings {
     }
 
     static func readFailure(count: Int) -> String { "캡처 \(count)장을 읽지 못했어요" }
+
+    static func tooManyImages(limit: Int) -> String { "한 번에 \(limit)장까지 고를 수 있어요" }
 }

@@ -1,16 +1,20 @@
 import PhotosUI
+import Shared
 import SwiftUI
 import UniformTypeIdentifiers
 
-/// `PHPickerViewController` 래퍼. 고른 이미지의 복사본과 가져오지 못한 수를 넘긴다. 복사본은 받은 쪽이 다 쓴 뒤 지운다.
+/// `PHPickerViewController` 래퍼. 고른 이미지마다 복사본 경로나 가져오지 못한 이유를 넘긴다. 복사본은 받은 쪽이 다 쓴 뒤 지운다.
 struct SalectPhotoPicker: UIViewControllerRepresentable {
     final class Coordinator: NSObject, PHPickerViewControllerDelegate {
-        private let onPick: ([URL], Int) -> Void
+        private let onPick: ([any AppResult]) -> Void
 
-        private static func copyToTemporaryFile(_ provider: NSItemProvider) async -> URL? {
+        private static func copyToTemporaryFile(_ provider: NSItemProvider) async -> any AppResult {
             await withCheckedContinuation { continuation in
-                provider.loadFileRepresentation(forTypeIdentifier: UTType.image.identifier) { url, _ in
-                    continuation.resume(returning: url.flatMap(CaptureTemporaryStore.copy))
+                provider.loadFileRepresentation(forTypeIdentifier: UTType.image.identifier) { url, error in
+                    let cause = KotlinThrowable(message: error.map { "\($0)" })
+                    let failure = AppResultFailure(error: AppErrorUnknown(cause: cause))
+
+                    continuation.resume(returning: url.map(CaptureTemporaryStore.copy) ?? failure)
                 }
             }
         }
@@ -19,25 +23,23 @@ struct SalectPhotoPicker: UIViewControllerRepresentable {
             let providers = results.map(\.itemProvider)
 
             Task { @MainActor in
-                var urls: [URL] = []
+                var captures: [any AppResult] = []
 
                 for provider in providers {
-                    if let url = await Self.copyToTemporaryFile(provider) {
-                        urls.append(url)
-                    }
+                    captures.append(await Self.copyToTemporaryFile(provider))
                 }
-                onPick(urls, providers.count - urls.count)
+                onPick(captures)
             }
         }
 
-        init(onPick: @escaping ([URL], Int) -> Void) {
+        init(onPick: @escaping ([any AppResult]) -> Void) {
             self.onPick = onPick
         }
     }
 
     let selectionLimit: Int
 
-    let onPick: ([URL], Int) -> Void
+    let onPick: ([any AppResult]) -> Void
 
     private func makeConfiguration() -> PHPickerConfiguration {
         var configuration = PHPickerConfiguration()

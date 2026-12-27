@@ -12,12 +12,6 @@ import kotlin.test.assertTrue
 class CaptureTextPolicyTest {
     private val policy = CaptureTextPolicy()
 
-    private fun line(text: String, top: Int, left: Int = 40, height: Int = 40) =
-        RecognizedLine(text = text, left = left, top = top, right = left + 300, bottom = top + height)
-
-    private fun parseDetail(lines: List<RecognizedLine>): CapturedProduct =
-        policy.parse(RecognizedText(lines, imageWidth = 1179)).single()
-
     private val header = listOf(
         line("9:41", top = 20),
         line("1 / 8", top = 1200, left = 1000),
@@ -25,6 +19,21 @@ class CaptureTextPolicyTest {
         line("릴렉스드 코튼 셔츠", top = 1460),
         line("4.8 후기 1,234", top = 1520)
     )
+
+    private val knit = product("워시드 코튼 니트, 블랙", 138_600, 30)
+
+    private val halfSleeve = product("캐시미어 하프 슬리브, 블랙", 88_000)
+
+    private val waistCut = product("웨이스트 컷 티셔츠, 그레이", 58_000)
+
+    private fun line(text: String, top: Int, left: Int = 40, height: Int = 40) =
+        RecognizedLine(text = text, left = left, top = top, right = left + 300, bottom = top + height)
+
+    private fun parseDetail(lines: List<RecognizedLine>): CapturedProduct =
+        policy.parse(RecognizedText(lines, imageWidth = 1179)).single()
+
+    private fun product(name: String?, price: Long, rate: Int? = null, brand: String? = "브라운야드") =
+        CapturedProduct(name, brand, price, rate)
 
     @Test
     fun `할인 상품은 할인율 뒤의 금액을 판매가로 읽는다`() {
@@ -130,15 +139,6 @@ class CaptureTextPolicyTest {
         assertEquals(CapturedProduct(null, null, null, null), parseDetail(emptyList()))
     }
 
-    private fun product(name: String?, price: Long, rate: Int? = null, brand: String? = "브라운야드") =
-        CapturedProduct(name, brand, price, rate)
-
-    private val knit = product("워시드 코튼 니트, 블랙", 138_600, 30)
-
-    private val halfSleeve = product("캐시미어 하프 슬리브, 블랙", 88_000)
-
-    private val waistCut = product("웨이스트 컷 티셔츠, 그레이", 58_000)
-
     @Test
     fun `좋아요 목록에서 담은 상품만 읽고 유사 상품 광고는 뺀다`() {
         // "챠골"은 OCR이 "챠콜"을 잘못 읽은 그대로다.
@@ -184,7 +184,7 @@ class CaptureTextPolicyTest {
     @Test
     fun `목록에서 가격만 안 보이는 상품은 상품명을 남기고 가격 입력을 요청한다`() {
         val hidden = LikedListCaptures.twoRows.let { text ->
-            text.copy(lines = text.lines.filterNot { it.top > 1_850 && it.top < 2_400 })
+            text.copy(lines = text.lines.filterNot { it.top in 1_851..2_399 && it.text.endsWith("원") })
         }
 
         assertEquals(
@@ -222,5 +222,73 @@ class CaptureTextPolicyTest {
         val empty = LikedListCaptures.twoRows.let { text -> text.copy(lines = text.lines.filter { it.top < 420 }) }
 
         assertTrue(policy.parse(empty).isEmpty())
+    }
+
+    @Test
+    fun `아래가 잘린 상품은 읽은 상품명을 남기되 일부로 표시한다`() {
+        val products = policy.parse(CutLikedListCaptures.bottomCut)
+
+        assertEquals(
+            listOf(
+                product("워시드 백팩, 올리브 그레이", 198_000),
+                product("컷 오프 하프 슬리브, 카키", 58_000),
+                product("레귤러 데님, 라이트 블루", 258_000),
+                product("컷 오프 래글런 롱 슬리브, 레드", 78_000),
+                product("울 투턱 트라우저, 차콜", 278_000),
+                product("스테디 셔츠, 차콜", 198_000),
+                CapturedProduct("빈티지 코든 블루종, 네", "브라운야드", null, null, isNamePartial = true),
+                CapturedProduct("핸드메이드 하프 코트,", "브라운야드", null, null, isNamePartial = true),
+                CapturedProduct("스웨이드 스퀘어 백, 차", "브라운야드", null, null, isNamePartial = true)
+            ),
+            products
+        )
+        assertTrue(products.takeLast(3).all { it.isInputRequired })
+    }
+
+    @Test
+    fun `상품명 한 줄이나 가격을 놓쳐도 한 상품으로 묶는다`() {
+        assertEquals(
+            listOf(
+                CapturedProduct(null, null, 78_000, null),
+                CapturedProduct(null, null, 278_000, null),
+                CapturedProduct(null, null, 198_000, null),
+                product("빈티지 코튼 블루종, 네이비", 243_600, 30),
+                product("핸드메이드 하프 코트, 블랙", 398_000),
+                product("스웨이드 스퀘어 백, 차콜", 398_000),
+                product("C-2 스웨터, 블랙", 138_600, 30),
+                CapturedProduct("레더 카 코트, 블랙", "브라운야드", null, null),
+                CapturedProduct("레더 U팁 더비 슈즈, 블", "브라운야드", 458_000, null, isNamePartial = true)
+            ),
+            policy.parse(CutLikedListCaptures.topCut)
+        )
+    }
+
+    @Test
+    fun `카테고리 줄을 잘린 상품의 브랜드로 읽지 않는다`() {
+        // "U팁더비"는 OCR이 띄어쓰기를 놓친 그대로다.
+        assertEquals(
+            listOf(
+                CapturedProduct(null, null, 243_600, 30),
+                CapturedProduct(null, null, 398_000, null),
+                CapturedProduct(null, null, 398_000, null),
+                product("C-2 스웨터, 블랙", 138_600, 30),
+                product("레더 카 코트, 블랙", 980_000),
+                product("레더 U팁더비 슈즈, 블랙", 458_000),
+                CapturedProduct("5P 스트레이트 데님, 블", "브라운야드", 218_000, null, isNamePartial = true)
+            ),
+            policy.parse(CutLikedListCaptures.topCutWithCategories)
+        )
+    }
+
+    @Test
+    fun `한 캡처에 같은 상품이 두 번 나오면 합치지 않고 그대로 돌려준다`() {
+        val repeated = LikedListCaptures.twoRows.let { text ->
+            val firstCell = text.lines.filter { it.left < 393 && it.top in 1_000..2_200 && it.bottom < 2_200 }
+
+            text.copy(lines = text.lines + firstCell.map { it.copy(top = it.top + 3_000, bottom = it.bottom + 3_000) })
+        }
+        val products = policy.parse(repeated)
+
+        assertTrue(products.groupingBy { it }.eachCount().containsValue(2))
     }
 }

@@ -10,7 +10,9 @@ struct iOSApp: App {
                     readCaptureUseCase: ReadCaptureUseCase(
                         recognizer: OcrCaptureTextRecognizer(),
                         captureTextPolicy: CaptureTextPolicy()
-                    )
+                    ),
+                    captureCountPolicy: CaptureCountPolicy(),
+                    captureFileStore: CaptureTemporaryStore()
                 )
             )
         }

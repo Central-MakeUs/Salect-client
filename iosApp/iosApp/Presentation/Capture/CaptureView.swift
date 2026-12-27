@@ -3,8 +3,6 @@ import SwiftUI
 
 /// 캡처 인식률을 눈으로 확인하는 프로토타입 화면. 담기와 저장은 아직 하지 않는다.
 struct CaptureView: View {
-    private static let maxImageCount = 10
-
     @StateObject private var viewModel: CaptureViewModel
 
     @State private var failureMessage: String?
@@ -23,8 +21,8 @@ struct CaptureView: View {
     var body: some View {
         CaptureContentView(uiState: viewModel.uiState, onAction: viewModel.onAction)
             .sheet(isPresented: isPickerPresented) {
-                SalectPhotoPicker(selectionLimit: Self.maxImageCount) { urls, failedCount in
-                    viewModel.onAction(.pickImages(urls, failedCount: failedCount))
+                SalectPhotoPicker(selectionLimit: viewModel.uiState.maxImageCount) { captures in
+                    viewModel.onAction(.pickImages(captures))
                 }
                 .ignoresSafeArea()
             }
@@ -35,6 +33,8 @@ struct CaptureView: View {
                 switch event {
                 case .showReadFailure(let count):
                     failureMessage = CaptureStrings.readFailure(count: count)
+                case .showTooManyImages(let limit):
+                    failureMessage = CaptureStrings.tooManyImages(limit: limit)
                 }
             }
     }
@@ -110,6 +110,10 @@ private struct CaptureItemSection: View {
 private struct CaptureProductRow: View {
     let product: CapturedProduct
 
+    private var name: String? {
+        product.name.map { product.isNamePartial ? "\($0) \(CaptureStrings.partial)" : $0 }
+    }
+
     var body: some View {
         VStack(spacing: 8) {
             if product.isInputRequired {
@@ -118,13 +122,13 @@ private struct CaptureProductRow: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
             CaptureFieldRow(label: CaptureStrings.brand, value: product.brand)
-            CaptureFieldRow(label: CaptureStrings.name, value: product.name)
+            CaptureFieldRow(label: CaptureStrings.name, value: name)
             CaptureFieldRow(
                 label: CaptureStrings.salePrice,
                 value: product.salePrice.map { SalectPriceFormatter.price($0.int64Value) }
             )
             CaptureFieldRow(
-                label: CaptureStrings.discountRate,
+                label: CaptureStrings.displayedDiscountRate,
                 value: product.displayedDiscountRate.map { SalectPriceFormatter.discountRate($0.int32Value) },
                 missing: CaptureStrings.noDiscount
             )
@@ -154,6 +158,6 @@ private struct CaptureFieldRow: View {
 
 struct CaptureView_Previews: PreviewProvider {
     static var previews: some View {
-        CaptureContentView(uiState: CaptureUiState(), onAction: { _ in })
+        CaptureContentView(uiState: CaptureUiState(maxImageCount: 10), onAction: { _ in })
     }
 }

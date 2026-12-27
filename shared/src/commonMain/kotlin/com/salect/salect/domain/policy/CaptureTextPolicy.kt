@@ -22,7 +22,7 @@ class CaptureTextPolicy {
             get() = (top + bottom) / 2
     }
 
-    private data class PriceMatch(val rowIndex: Int, val salePrice: Long, val discountRate: Int?)
+    private data class PriceMatch(val rowIndex: Int, val salePrice: Long, val displayedDiscountRate: Int?)
 
     private fun toRows(lines: List<RecognizedLine>): List<Row> {
         val groups = mutableListOf<MutableList<RecognizedLine>>()
@@ -121,7 +121,7 @@ class CaptureTextPolicy {
             name = titles.drop(if (hasBrand) 1 else 0).joinToString(" ").ifBlank { null },
             brand = if (hasBrand) titles.first().trimEnd('>', '〉', ' ') else null,
             salePrice = price?.salePrice,
-            displayedDiscountRate = price?.discountRate
+            displayedDiscountRate = price?.displayedDiscountRate
         )
     }
 
@@ -130,21 +130,40 @@ class CaptureTextPolicy {
             LIKED_LIST_TITLES.all { it.containsMatchIn(header) }
         }
 
-    /** 좋아요 목록은 좁은 칸에서 단어 중간에도 줄을 바꾼다. 한 글자만 남은 단어는 다음 줄과 붙인다. */
+    private fun isSyllable(text: String): Boolean = text.length == 1 && text.first() in '가'..'힣'
+
+    /**
+     * 좋아요 목록은 좁은 칸에서 단어 중간에도 줄을 바꾼다. 줄 끝이나 다음 줄 처음에 한 글자만 남으면 붙인다.
+     * "백"처럼 한 글자로도 쓰는 단어가 다음 줄에 오면 띄어 둔다.
+     */
     private fun joinWrapped(texts: List<String>): String =
         texts.reduce { joined, next ->
-            val isWordSplit = joined.substringAfterLast(' ').let { it.length == 1 && it.first() in '가'..'힣' }
+            val nextWord = next.substringBefore(' ').trimEnd(',')
+            val isNextSplit = joined.last() in '가'..'힣' && isSyllable(nextWord) && nextWord !in ONE_SYLLABLE_WORDS
 
-            if (isWordSplit) joined + next else "$joined $next"
+            if (isSyllable(joined.substringAfterLast(' ')) || isNextSplit) joined + next else "$joined $next"
         }
 
-    /** 판매가 바로 위에 왼쪽 끝을 맞춰 붙어 있는 줄을 위에서 아래 순서로 모은다. */
+    /** 상단 탭과 카테고리 줄은 칸 글자와 왼쪽 끝이 비슷해 미리 뺀다. 화면 아래에도 "전체"가 있어 왼쪽 끝 것만 본다. */
+    private fun withoutHeader(text: RecognizedText): List<RecognizedLine> {
+        val headerBottom = text.lines
+            .filter { it.left < text.imageWidth * MAX_CELL_MARGIN && LIKED_LIST_TAB.matches(it.text.trim()) }
+            .maxOfOrNull { it.bottom } ?: 0
+
+        return text.lines.filter { it.top >= headerBottom }
+    }
+
+    /** 두 줄 사이가 한 줄이 더 들어갈 만큼 벌어졌는지. OCR은 "랙"처럼 한 글자만 있는 줄을 자주 놓친다. */
+    private fun isLineMissing(upper: Row, lower: Row, priceRow: Row): Boolean =
+        lower.top - upper.bottom > priceRow.height
+
+    /** 판매가 위에 왼쪽 끝을 맞춰 있는 줄을 위에서 아래 순서로 모은다. 중간에 한 줄을 놓쳐도 이어서 모은다. */
     private fun cellRowsAbove(rows: List<Row>, priceRow: Row, imageWidth: Int): List<Row> {
         val cell = mutableListOf(priceRow)
 
         for (row in rows.filter { it.center < priceRow.center }.asReversed()) {
             val isAligned = abs(row.left - priceRow.left) <= imageWidth * MAX_LEFT_DRIFT
-            val isNear = cell.last().top - row.bottom <= priceRow.height
+            val isNear = cell.last().top - row.bottom <= priceRow.height * MAX_CELL_GAP_RATIO
 
             if (!isAligned || !isNear) break
             cell.add(row)
@@ -154,18 +173,32 @@ class CaptureTextPolicy {
 
     private fun toLikedProduct(rows: List<Row>, priceRow: Row, imageWidth: Int): CapturedProduct {
         val titles = cellRowsAbove(rows, priceRow, imageWidth)
-        // 브랜드와 상품명 사이는 상품명끼리의 줄 간격보다 넓다.
-        val hasBrand = titles.size > 1 &&
-            titles[1].center - titles[0].center > (priceRow.center - titles.last().center) * MIN_BRAND_GAP_RATIO
+        val hasMissingLine = (titles + priceRow).zipWithNext().any { (upper, lower) ->
+            isLineMissing(upper, lower, priceRow)
+        }
+        // 브랜드와 상품명 사이는 상품명끼리의 줄 간격보다 넓다. 판매가 위에서 한 줄을 놓쳤으면 그만큼 간격을 줄여 비교한다.
+        val hasBrand = titles.size > 1 && (priceRow.center - titles.last().center).let { gap ->
+            val priceGap = if (isLineMissing(titles.last(), priceRow, priceRow)) gap / MISSING_LINE_GAP_RATIO else gap.toDouble()
+
+            titles[1].center - titles[0].center > priceGap * MIN_BRAND_GAP_RATIO
+        }
 
         // 브랜드가 없으면 칸 위쪽이 잘린 것이라 상품명도 일부일 수 있다. 직접 입력받는다.
         return CapturedProduct(
             name = if (hasBrand) joinWrapped(titles.drop(1).map { it.text }) else null,
             brand = if (hasBrand) titles.first().text else null,
             salePrice = pricesIn(priceRow.text).last(),
-            displayedDiscountRate = DISCOUNT_RATE.find(priceRow.text)?.let { it.groupValues[1].toInt() }
+            displayedDiscountRate = DISCOUNT_RATE.find(priceRow.text)?.let { it.groupValues[1].toInt() },
+            isNamePartial = hasBrand && hasMissingLine
         )
     }
+
+    /** 상품명 아래에 좋아요 수가 보이는지. 안 보이면 화면 끝에서 잘린 칸이라 상품명도 이어질 수 있다. */
+    private fun hasLikeCountBelow(lines: List<RecognizedLine>, nameRow: Row): Boolean =
+        lines.any { line ->
+            line.top > nameRow.bottom && line.top - nameRow.bottom <= nameRow.height * MAX_LIKE_COUNT_GAP_RATIO &&
+                line.text.any(Char::isDigit) && line.text.none { it in '가'..'힣' }
+        }
 
     /** 화면 아래가 잘리거나 버튼에 가려 가격만 안 보이는 칸. 읽은 브랜드와 상품명은 남긴다. */
     private fun cellsWithoutPrice(rows: List<Row>, used: Set<Row>, imageWidth: Int): List<List<Row>> {
@@ -185,7 +218,7 @@ class CaptureTextPolicy {
         val columnWidth = text.imageWidth / LIKED_LIST_COLUMNS
         val margin = (text.imageWidth * MIN_CELL_MARGIN)..(text.imageWidth * MAX_CELL_MARGIN)
 
-        return text.lines.groupBy { it.left / columnWidth }.toList()
+        return withoutHeader(text).groupBy { it.left / columnWidth }.toList()
             .flatMap { (column, lines) ->
                 val rows = toRows(lines).filter { (it.left - column * columnWidth).toDouble() in margin }
                 val priceRows = rows.filter { it.text.trimEnd().endsWith("원") && pricesIn(it.text).isNotEmpty() }
@@ -193,9 +226,15 @@ class CaptureTextPolicy {
 
                 priceRows.map { Triple(it, column, toLikedProduct(rows, it, text.imageWidth)) } +
                     cellsWithoutPrice(rows, used, text.imageWidth).map { cell ->
-                        val name = joinWrapped(cell.drop(1).map { it.text })
+                        val product = CapturedProduct(
+                            name = joinWrapped(cell.drop(1).map { it.text }),
+                            brand = cell.first().text,
+                            salePrice = null,
+                            displayedDiscountRate = null,
+                            isNamePartial = !hasLikeCountBelow(lines, cell.last())
+                        )
 
-                        Triple(cell.last(), column, CapturedProduct(name, cell.first().text, null, null))
+                        Triple(cell.last(), column, product)
                     }
             }
             .let { cells -> sortByGridOrder(cells) }
@@ -237,10 +276,23 @@ class CaptureTextPolicy {
 
         const val MAX_LEFT_DRIFT = 0.006
 
+        /** 한 줄을 놓친 칸의 줄 사이는 판매가 높이의 약 2.1배, 칸과 칸 사이는 4배 이상이다. */
+        const val MAX_CELL_GAP_RATIO = 2.5
+
+        /** 상품명과 좋아요 수 사이에는 판매가 한 줄이 있어, 상품명 높이의 약 2.8배다. */
+        const val MAX_LIKE_COUNT_GAP_RATIO = 4
+
+        /** 상품명 한 줄을 놓쳤을 때 판매가까지의 간격이 늘어나는 비율 */
+        const val MISSING_LINE_GAP_RATIO = 1.8
+
         /** 실제 캡처에서 브랜드는 0.9 이상, 상품명끼리는 0.8 이하다. */
         const val MIN_BRAND_GAP_RATIO = 0.84
 
         const val MAX_GRID_ROW_RATIO = 4
+
+        val ONE_SYLLABLE_WORDS = setOf("백", "톱", "탑", "캡", "햇", "진", "숄", "팩", "힐")
+
+        val LIKED_LIST_TAB = Regex("상품 ?[0-9]+|전체")
 
         val LIKED_LIST_TITLES = listOf(Regex("좋아요"), Regex("최근 ?본"))
 
