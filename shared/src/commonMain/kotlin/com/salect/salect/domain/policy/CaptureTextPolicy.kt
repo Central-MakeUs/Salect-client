@@ -2,17 +2,24 @@ package com.salect.salect.domain.policy
 
 import com.salect.salect.domain.model.CapturedProduct
 import com.salect.salect.domain.model.RecognizedLine
+import com.salect.salect.domain.model.RecognizedText
+import kotlin.math.abs
 
 /**
- * 무신사 상품 상세 캡처의 글자를 상품 정보로 해석한다.
+ * 무신사 캡처의 글자를 상품 정보로 해석한다. 화면 위쪽 제목으로 좋아요 목록과 상품 상세를 구분한다.
  *
- * 판매가 줄을 먼저 찾고, 그 위에 붙어 있는 글자 묶음에서 맨 윗줄을 브랜드, 나머지를 상품명으로 본다.
- * 실제 캡처로 맞추기 전의 1차 규칙이며, 좋아요 목록 캡처는 아직 해석하지 않는다.
+ * - 좋아요 목록: 3열 격자에 맞는 판매가마다 바로 위의 브랜드와 상품명을 묶는다.
+ *   사이에 끼는 유사 상품 광고는 격자 위치가 달라 빠진다.
+ * - 상품 상세: 판매가 줄 위에 붙은 글자에서 맨 윗줄을 브랜드, 나머지를 상품명으로 본다.
+ *   실제 상세 캡처로 맞추기 전의 1차 규칙이다.
  */
 class CaptureTextPolicy {
-    private data class Row(val text: String, val top: Int, val bottom: Int) {
+    private data class Row(val text: String, val left: Int, val top: Int, val bottom: Int) {
         val height: Int
             get() = bottom - top
+
+        val center: Int
+            get() = (top + bottom) / 2
     }
 
     private data class PriceMatch(val rowIndex: Int, val salePrice: Long, val discountRate: Int?)
@@ -33,6 +40,7 @@ class CaptureTextPolicy {
         return groups.map { group ->
             Row(
                 text = group.sortedBy { it.left }.joinToString(" ") { it.text.trim() },
+                left = group.minOf { it.left },
                 top = group.minOf { it.top },
                 bottom = group.maxOf { it.bottom }
             )
@@ -69,7 +77,7 @@ class CaptureTextPolicy {
         }
 
     private fun isTitleText(text: String): Boolean =
-        text.any(Char::isLetter) && !NOT_TITLE.containsMatchIn(text) && pricesIn(text).isEmpty()
+        (text.any(Char::isLetter) || text.first() in "([") && !NOT_TITLE.containsMatchIn(text) && pricesIn(text).isEmpty()
 
     /** 판매가 바로 위에서부터, 줄 간격이 벌어지기 전까지의 글자를 위에서 아래 순서로 모은다. */
     private fun titleRowsAbove(rows: List<Row>, priceRowIndex: Int): List<String> {
@@ -86,11 +94,28 @@ class CaptureTextPolicy {
         return titles.asReversed().map { it.text }
     }
 
-    fun parse(lines: List<RecognizedLine>): CapturedProduct {
+    /** 판매가를 못 찾았을 때, 상세 화면의 브랜드 줄("브랜드 >")과 그 아래 붙은 글자를 모은다. */
+    private fun titleRowsBelowBrand(rows: List<Row>): List<String> {
+        val brandIndex = rows.indexOfFirst { isTitleText(it.text) && BRAND_LINK.containsMatchIn(it.text) }
+        val titles = mutableListOf<Row>()
+
+        if (brandIndex >= 0) {
+            for (row in rows.drop(brandIndex)) {
+                val previous = titles.lastOrNull() ?: row
+                val isNear = row.top - previous.bottom <= maxOf(previous.height, row.height) * MAX_GAP_RATIO
+
+                if (!isNear || !isTitleText(row.text)) break
+                titles.add(row)
+            }
+        }
+        return titles.map { it.text }
+    }
+
+    private fun parseDetail(lines: List<RecognizedLine>): CapturedProduct {
         val rows = toRows(lines)
         val price = findDiscountedPrice(rows) ?: findPlainPrice(rows)
-        val titles = price?.let { titleRowsAbove(rows, it.rowIndex) }.orEmpty()
-        val hasBrand = titles.size > 1
+        val titles = if (price == null) titleRowsBelowBrand(rows) else titleRowsAbove(rows, price.rowIndex)
+        val hasBrand = titles.size > 1 || (titles.size == 1 && BRAND_LINK.containsMatchIn(titles.first()))
 
         return CapturedProduct(
             name = titles.drop(if (hasBrand) 1 else 0).joinToString(" ").ifBlank { null },
@@ -100,13 +125,129 @@ class CaptureTextPolicy {
         )
     }
 
+    private fun isLikedList(lines: List<RecognizedLine>): Boolean =
+        lines.sortedBy { it.top }.take(HEADER_LINE_COUNT).joinToString(" ") { it.text }.let { header ->
+            LIKED_LIST_TITLES.all { it.containsMatchIn(header) }
+        }
+
+    /** 좋아요 목록은 좁은 칸에서 단어 중간에도 줄을 바꾼다. 한 글자만 남은 단어는 다음 줄과 붙인다. */
+    private fun joinWrapped(texts: List<String>): String =
+        texts.reduce { joined, next ->
+            val isWordSplit = joined.substringAfterLast(' ').let { it.length == 1 && it.first() in '가'..'힣' }
+
+            if (isWordSplit) joined + next else "$joined $next"
+        }
+
+    /** 판매가 바로 위에 왼쪽 끝을 맞춰 붙어 있는 줄을 위에서 아래 순서로 모은다. */
+    private fun cellRowsAbove(rows: List<Row>, priceRow: Row, imageWidth: Int): List<Row> {
+        val cell = mutableListOf(priceRow)
+
+        for (row in rows.filter { it.center < priceRow.center }.asReversed()) {
+            val isAligned = abs(row.left - priceRow.left) <= imageWidth * MAX_LEFT_DRIFT
+            val isNear = cell.last().top - row.bottom <= priceRow.height
+
+            if (!isAligned || !isNear) break
+            cell.add(row)
+        }
+        return cell.drop(1).asReversed()
+    }
+
+    private fun toLikedProduct(rows: List<Row>, priceRow: Row, imageWidth: Int): CapturedProduct {
+        val titles = cellRowsAbove(rows, priceRow, imageWidth)
+        // 브랜드와 상품명 사이는 상품명끼리의 줄 간격보다 넓다.
+        val hasBrand = titles.size > 1 &&
+            titles[1].center - titles[0].center > (priceRow.center - titles.last().center) * MIN_BRAND_GAP_RATIO
+
+        // 브랜드가 없으면 칸 위쪽이 잘린 것이라 상품명도 일부일 수 있다. 직접 입력받는다.
+        return CapturedProduct(
+            name = if (hasBrand) joinWrapped(titles.drop(1).map { it.text }) else null,
+            brand = if (hasBrand) titles.first().text else null,
+            salePrice = pricesIn(priceRow.text).last(),
+            displayedDiscountRate = DISCOUNT_RATE.find(priceRow.text)?.let { it.groupValues[1].toInt() }
+        )
+    }
+
+    /** 화면 아래가 잘리거나 버튼에 가려 가격만 안 보이는 칸. 읽은 브랜드와 상품명은 남긴다. */
+    private fun cellsWithoutPrice(rows: List<Row>, used: Set<Row>, imageWidth: Int): List<List<Row>> {
+        val cells = mutableListOf<MutableList<Row>>()
+
+        rows.filter { it !in used && it.text.any(Char::isLetter) }.forEach { row ->
+            val previous = cells.lastOrNull()?.last()
+            val isSameCell = previous != null && row.top - previous.bottom <= maxOf(previous.height, row.height) &&
+                abs(row.left - previous.left) <= imageWidth * MAX_LEFT_DRIFT
+
+            if (isSameCell) cells.last().add(row) else cells.add(mutableListOf(row))
+        }
+        return cells.filter { it.size > 1 }
+    }
+
+    private fun parseLikedList(text: RecognizedText): List<CapturedProduct> {
+        val columnWidth = text.imageWidth / LIKED_LIST_COLUMNS
+        val margin = (text.imageWidth * MIN_CELL_MARGIN)..(text.imageWidth * MAX_CELL_MARGIN)
+
+        return text.lines.groupBy { it.left / columnWidth }.toList()
+            .flatMap { (column, lines) ->
+                val rows = toRows(lines).filter { (it.left - column * columnWidth).toDouble() in margin }
+                val priceRows = rows.filter { it.text.trimEnd().endsWith("원") && pricesIn(it.text).isNotEmpty() }
+                val used = priceRows.flatMap { cellRowsAbove(rows, it, text.imageWidth) + it }.toSet()
+
+                priceRows.map { Triple(it, column, toLikedProduct(rows, it, text.imageWidth)) } +
+                    cellsWithoutPrice(rows, used, text.imageWidth).map { cell ->
+                        val name = joinWrapped(cell.drop(1).map { it.text })
+
+                        Triple(cell.last(), column, CapturedProduct(name, cell.first().text, null, null))
+                    }
+            }
+            .let { cells -> sortByGridOrder(cells) }
+    }
+
+    /** 상품명 줄 수에 따라 가격 높이가 달라, 가까운 높이는 같은 줄로 보고 왼쪽부터 놓는다. */
+    private fun sortByGridOrder(cells: List<Triple<Row, Int, CapturedProduct>>): List<CapturedProduct> {
+        val gridRows = mutableListOf<MutableList<Triple<Row, Int, CapturedProduct>>>()
+
+        cells.sortedBy { it.first.top }.forEach { cell ->
+            val anchor = gridRows.lastOrNull()?.first()?.first
+
+            if (anchor != null && cell.first.top - anchor.top <= anchor.height * MAX_GRID_ROW_RATIO) {
+                gridRows.last().add(cell)
+            } else {
+                gridRows.add(mutableListOf(cell))
+            }
+        }
+        return gridRows.flatMap { gridRow -> gridRow.sortedBy { it.second }.map { it.third } }
+    }
+
+    /** 좋아요 목록이면 브랜드와 상품명이나 가격이 보이는 상품을 모두, 상세면 상품 하나를 돌려준다. */
+    fun parse(text: RecognizedText): List<CapturedProduct> =
+        if (isLikedList(text.lines)) parseLikedList(text) else listOf(parseDetail(text.lines))
+
     private companion object {
         const val MIN_PRICE = 100L
 
         const val MAX_GAP_RATIO = 2
 
+        const val HEADER_LINE_COUNT = 8
+
+        const val LIKED_LIST_COLUMNS = 3
+
+        /** 칸 왼쪽 여백의 이미지 너비 대비 비율. 실제 캡처에서 약 3%이고 광고 칸은 이 범위를 벗어난다. */
+        const val MIN_CELL_MARGIN = 0.02
+
+        const val MAX_CELL_MARGIN = 0.045
+
+        const val MAX_LEFT_DRIFT = 0.006
+
+        /** 실제 캡처에서 브랜드는 0.9 이상, 상품명끼리는 0.8 이하다. */
+        const val MIN_BRAND_GAP_RATIO = 0.84
+
+        const val MAX_GRID_ROW_RATIO = 4
+
+        val LIKED_LIST_TITLES = listOf(Regex("좋아요"), Regex("최근 ?본"))
+
         /** 천 단위 쉼표가 있는 금액. OCR이 쉼표를 마침표로 읽거나 뒤에 공백을 넣는 경우도 받는다. */
         val PRICE = Regex("(?<![0-9,.])([0-9]{1,3}(?:[,.] ?[0-9]{3})+)(?![0-9])")
+
+        val BRAND_LINK = Regex("[>〉] ?$")
 
         val DISCOUNT_RATE = Regex("(?<![0-9])([1-9][0-9]?) ?%")
 

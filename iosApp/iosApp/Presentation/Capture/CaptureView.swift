@@ -67,18 +67,14 @@ private struct CaptureItemSection: View {
     var body: some View {
         Section {
             if let reading = item.reading {
-                CaptureFieldRow(label: CaptureStrings.brand, value: reading.product.brand)
-                CaptureFieldRow(label: CaptureStrings.name, value: reading.product.name)
-                CaptureFieldRow(
-                    label: CaptureStrings.salePrice,
-                    value: reading.product.salePrice.map { CaptureStrings.price($0.int64Value) }
-                )
-                CaptureFieldRow(
-                    label: CaptureStrings.discountRate,
-                    value: reading.product.displayedDiscountRate.map { CaptureStrings.rate($0.int32Value) }
-                )
+                if item.products.isEmpty {
+                    Text(CaptureStrings.noProduct)
+                }
+                ForEach(item.products) { product in
+                    CaptureProductRow(product: product.value)
+                }
                 DisclosureGroup(CaptureStrings.rawText) {
-                    Text(reading.lines.map(\.text).joined(separator: "\n"))
+                    Text(reading.text.lines.map(\.text).joined(separator: "\n"))
                         .font(.footnote)
                         .textSelection(.enabled)
                 }
@@ -86,14 +82,36 @@ private struct CaptureItemSection: View {
                 Text(CaptureStrings.failed)
             }
         } header: {
-            HStack {
-                Text(CaptureStrings.elapsed(item.elapsedSeconds))
-                Spacer()
-                if item.reading?.product.isInputRequired == true {
-                    Text(CaptureStrings.inputRequired)
-                }
-            }
+            Text(
+                CaptureStrings.summary(count: item.products.count, seconds: item.elapsedSeconds)
+            )
         }
+    }
+}
+
+private struct CaptureProductRow: View {
+    let product: CapturedProduct
+
+    var body: some View {
+        VStack(spacing: 8) {
+            if product.isInputRequired {
+                Text(CaptureStrings.inputRequired)
+                    .font(.footnote.bold())
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            }
+            CaptureFieldRow(label: CaptureStrings.brand, value: product.brand)
+            CaptureFieldRow(label: CaptureStrings.name, value: product.name)
+            CaptureFieldRow(
+                label: CaptureStrings.salePrice,
+                value: product.salePrice.map { CaptureStrings.price($0.int64Value) }
+            )
+            CaptureFieldRow(
+                label: CaptureStrings.discountRate,
+                value: product.displayedDiscountRate.map { CaptureStrings.rate($0.int32Value) },
+                missing: CaptureStrings.noDiscount
+            )
+        }
+        .padding(.vertical, 4)
     }
 }
 
@@ -102,13 +120,15 @@ private struct CaptureFieldRow: View {
 
     let value: String?
 
+    var missing: String?
+
     var body: some View {
         HStack(alignment: .top) {
             Text(label)
                 .foregroundColor(.secondary)
             Spacer()
-            Text(value ?? CaptureStrings.missing)
-                .foregroundColor(value == nil ? .red : .primary)
+            Text(value ?? missing ?? CaptureStrings.missing)
+                .foregroundColor(value == nil && missing == nil ? .red : .primary)
                 .multilineTextAlignment(.trailing)
         }
     }

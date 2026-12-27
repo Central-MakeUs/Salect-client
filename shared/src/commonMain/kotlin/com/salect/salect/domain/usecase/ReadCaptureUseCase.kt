@@ -15,7 +15,7 @@ class ReadCaptureUseCase(
         try {
             when (val result = recognizer.recognize(imagePath)) {
                 is AppResult.Success -> AppResult.Success(
-                    CaptureReading(product = captureTextPolicy.parse(result.data), lines = result.data)
+                    CaptureReading(products = captureTextPolicy.parse(result.data), text = result.data)
                 )
                 is AppResult.Failure -> result
             }

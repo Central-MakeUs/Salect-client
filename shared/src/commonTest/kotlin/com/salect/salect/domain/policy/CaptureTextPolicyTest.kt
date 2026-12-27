@@ -2,6 +2,7 @@ package com.salect.salect.domain.policy
 
 import com.salect.salect.domain.model.CapturedProduct
 import com.salect.salect.domain.model.RecognizedLine
+import com.salect.salect.domain.model.RecognizedText
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -14,6 +15,9 @@ class CaptureTextPolicyTest {
     private fun line(text: String, top: Int, left: Int = 40, height: Int = 40) =
         RecognizedLine(text = text, left = left, top = top, right = left + 300, bottom = top + height)
 
+    private fun parseDetail(lines: List<RecognizedLine>): CapturedProduct =
+        policy.parse(RecognizedText(lines, imageWidth = 1179)).single()
+
     private val header = listOf(
         line("9:41", top = 20),
         line("1 / 8", top = 1200, left = 1000),
@@ -24,7 +28,7 @@ class CaptureTextPolicyTest {
 
     @Test
     fun `할인 상품은 할인율 뒤의 금액을 판매가로 읽는다`() {
-        val product = policy.parse(
+        val product = parseDetail(
             header + line("59,900원", top = 1580) + line("30%", top = 1640) +
                 line("41,930원", top = 1642, left = 400) + line("쿠폰 적용 시 38,000원", top = 1700)
         )
@@ -35,7 +39,7 @@ class CaptureTextPolicyTest {
 
     @Test
     fun `정가와 할인율과 판매가가 한 줄이어도 판매가를 읽는다`() {
-        val product = policy.parse(header + line("59,900원 30% 41,930원", top = 1580))
+        val product = parseDetail(header + line("59,900원 30% 41,930원", top = 1580))
 
         assertEquals(41_930, product.salePrice)
         assertEquals(30, product.displayedDiscountRate)
@@ -43,7 +47,7 @@ class CaptureTextPolicyTest {
 
     @Test
     fun `할인이 없으면 처음 나온 금액이 판매가다`() {
-        val product = policy.parse(header + line("59,900원", top = 1580) + line("1,000원 적립", top = 1640))
+        val product = parseDetail(header + line("59,900원", top = 1580) + line("1,000원 적립", top = 1640))
 
         assertEquals(59_900, product.salePrice)
         assertNull(product.displayedDiscountRate)
@@ -51,20 +55,20 @@ class CaptureTextPolicyTest {
 
     @Test
     fun `쿠폰과 적립 금액은 판매가로 보지 않는다`() {
-        val product = policy.parse(header + line("20% 쿠폰 5,000원", top = 1580) + line("59,900원", top = 1640))
+        val product = parseDetail(header + line("20% 쿠폰 5,000원", top = 1580) + line("59,900원", top = 1640))
 
         assertEquals(59_900, product.salePrice)
     }
 
     @Test
     fun `쉼표를 마침표로 읽거나 공백이 끼어도 금액을 읽는다`() {
-        assertEquals(41_930, policy.parse(header + line("30% 41.930원", top = 1580)).salePrice)
-        assertEquals(1_259_000, policy.parse(header + line("30% 1,259, 000원", top = 1580)).salePrice)
+        assertEquals(41_930, parseDetail(header + line("30% 41.930원", top = 1580)).salePrice)
+        assertEquals(1_259_000, parseDetail(header + line("30% 1,259, 000원", top = 1580)).salePrice)
     }
 
     @Test
     fun `두 줄 상품명은 이어 붙인다`() {
-        val product = policy.parse(
+        val product = parseDetail(
             listOf(
                 line("브랜드 A >", top = 1400),
                 line("릴렉스드 코튼 셔츠", top = 1460),
@@ -78,8 +82,22 @@ class CaptureTextPolicyTest {
     }
 
     @Test
+    fun `글자 없이 괄호로 시작하는 둘째 줄도 상품명에 넣는다`() {
+        val product = parseDetail(
+            listOf(
+                line("브랜드 A >", top = 1400),
+                line("루즈핏 워크팬츠 Black", top = 1460),
+                line("(30,32,34)", top = 1510),
+                line("41,930원", top = 1570)
+            )
+        )
+
+        assertEquals("루즈핏 워크팬츠 Black (30,32,34)", product.name)
+    }
+
+    @Test
     fun `멀리 떨어진 사진 속 글자는 상품명에 넣지 않는다`() {
-        val product = policy.parse(
+        val product = parseDetail(
             listOf(line("SEASON OFF", top = 600)) + header + line("41,930원", top = 1580)
         )
 
@@ -88,8 +106,11 @@ class CaptureTextPolicyTest {
     }
 
     @Test
-    fun `가격이 없으면 입력이 필요하다`() {
-        val product = policy.parse(header)
+    fun `가격이 없어도 읽은 상품명과 브랜드는 남긴다`() {
+        val product = parseDetail(header)
+
+        assertEquals("브랜드 A", product.brand)
+        assertEquals("릴렉스드 코튼 셔츠", product.name)
 
         assertNull(product.salePrice)
         assertTrue(product.isInputRequired)
@@ -97,7 +118,7 @@ class CaptureTextPolicyTest {
 
     @Test
     fun `상품명이 없으면 입력이 필요하다`() {
-        val product = policy.parse(listOf(line("30% 41,930원", top = 1580)))
+        val product = parseDetail(listOf(line("30% 41,930원", top = 1580)))
 
         assertNull(product.name)
         assertEquals(41_930, product.salePrice)
@@ -106,6 +127,100 @@ class CaptureTextPolicyTest {
 
     @Test
     fun `글자가 하나도 없으면 모두 비어 있다`() {
-        assertEquals(CapturedProduct(null, null, null, null), policy.parse(emptyList()))
+        assertEquals(CapturedProduct(null, null, null, null), parseDetail(emptyList()))
+    }
+
+    private fun product(name: String?, price: Long, rate: Int? = null, brand: String? = "브라운야드") =
+        CapturedProduct(name, brand, price, rate)
+
+    private val knit = product("워시드 코튼 니트, 블랙", 138_600, 30)
+
+    private val halfSleeve = product("캐시미어 하프 슬리브, 블랙", 88_000)
+
+    private val waistCut = product("웨이스트 컷 티셔츠, 그레이", 58_000)
+
+    @Test
+    fun `좋아요 목록에서 담은 상품만 읽고 유사 상품 광고는 뺀다`() {
+        // "챠골"은 OCR이 "챠콜"을 잘못 읽은 그대로다.
+        assertEquals(
+            listOf(
+                product("워시드 셔츠, 챠골", 148_000),
+                product("워시드 티셔츠, 다크 네이비", 68_000),
+                product("레더 슬라이드, 블랙", 208_600, 30)
+            ),
+            policy.parse(LikedListCaptures.withAdHeader)
+        )
+    }
+
+    @Test
+    fun `광고 제목이 화면 밖으로 밀려도 광고 상품을 뺀다`() {
+        assertEquals(listOf(knit, halfSleeve, waistCut), policy.parse(LikedListCaptures.withoutAdHeader))
+    }
+
+    @Test
+    fun `여러 줄의 좋아요 목록을 위에서부터 읽는다`() {
+        assertEquals(
+            listOf(
+                knit, halfSleeve, waistCut,
+                product("워시드 백팩, 올리브 그레이", 198_000),
+                product("컷 오프 하프 슬리브, 카키", 58_000),
+                product("레귤러 데님, 라이트 블루", 258_000)
+            ),
+            policy.parse(LikedListCaptures.twoRows)
+        )
+    }
+
+    @Test
+    fun `목록 위쪽이 잘려 브랜드가 없으면 상품명을 믿지 않고 입력을 요청한다`() {
+        val cut = LikedListCaptures.twoRows.let { text ->
+            text.copy(lines = text.lines.filterNot { it.text == "브라운야드" && it.top < 600 })
+        }
+        val products = policy.parse(cut).take(3)
+
+        assertEquals(listOf<Long?>(138_600, 88_000, 58_000), products.map { it.salePrice })
+        assertTrue(products.all { it.name == null && it.brand == null && it.isInputRequired })
+    }
+
+    @Test
+    fun `목록에서 가격만 안 보이는 상품은 상품명을 남기고 가격 입력을 요청한다`() {
+        val hidden = LikedListCaptures.twoRows.let { text ->
+            text.copy(lines = text.lines.filterNot { it.top > 1_850 && it.top < 2_400 })
+        }
+
+        assertEquals(
+            listOf(
+                CapturedProduct("워시드 백팩, 올리브 그레이", "브라운야드", null, null),
+                CapturedProduct("컷 오프 하프 슬리브, 카키", "브라운야드", null, null),
+                CapturedProduct("레귤러 데님, 라이트 블루", "브라운야드", null, null)
+            ),
+            policy.parse(hidden).drop(3)
+        )
+    }
+
+    @Test
+    fun `끝이 잘린 상품명을 구분한다`() {
+        assertTrue(product("남성 코듀로이 유...", 269_000).isNameTruncated)
+        assertTrue(product("남성 코듀로이 유…", 269_000).isNameTruncated)
+        assertFalse(knit.isNameTruncated)
+        assertFalse(product(null, 269_000).isNameTruncated)
+    }
+
+    @Test
+    fun `목록에서 할인율과 금액을 따로 읽어도 합친다`() {
+        val split = LikedListCaptures.withAdHeader.let { text ->
+            text.copy(
+                lines = text.lines.filterNot { it.text == "30% 208,600원" } +
+                    RecognizedLine("208,600원", 915, 1560, 1100, 1598) + RecognizedLine("30%", 825, 1562, 903, 1596)
+            )
+        }
+
+        assertEquals(product("레더 슬라이드, 블랙", 208_600, 30), policy.parse(split).last())
+    }
+
+    @Test
+    fun `상품이 하나도 없는 좋아요 목록은 비어 있다`() {
+        val empty = LikedListCaptures.twoRows.let { text -> text.copy(lines = text.lines.filter { it.top < 420 }) }
+
+        assertTrue(policy.parse(empty).isEmpty())
     }
 }

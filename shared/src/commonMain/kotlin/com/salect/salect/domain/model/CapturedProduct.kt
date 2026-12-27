@@ -10,4 +10,8 @@ data class CapturedProduct(
     /** 상품명이나 판매가를 못 읽어 사용자가 직접 입력해야 하는지 (7-1장) */
     val isInputRequired: Boolean
         get() = name == null || salePrice == null
+
+    /** 화면에서 상품명 끝이 "..."로 잘렸는지. 잘린 이름은 온전한 이름이 아니므로 나중에 채워야 한다. */
+    val isNameTruncated: Boolean
+        get() = name?.trimEnd()?.let { it.endsWith("..") || it.endsWith("…") } ?: false
 }

@@ -3,6 +3,7 @@ package com.salect.salect.domain.usecase
 import com.salect.salect.domain.common.AppError
 import com.salect.salect.domain.common.AppResult
 import com.salect.salect.domain.model.RecognizedLine
+import com.salect.salect.domain.model.RecognizedText
 import com.salect.salect.domain.ocr.CaptureTextRecognizer
 import com.salect.salect.domain.policy.CaptureTextPolicy
 import kotlinx.coroutines.CancellationException
@@ -13,7 +14,7 @@ import kotlin.test.assertFailsWith
 import kotlin.test.assertIs
 
 class ReadCaptureUseCaseTest {
-    private fun useCase(recognize: () -> AppResult<List<RecognizedLine>>) = ReadCaptureUseCase(
+    private fun useCase(recognize: () -> AppResult<RecognizedText>) = ReadCaptureUseCase(
         recognizer = object : CaptureTextRecognizer {
             override suspend fun recognize(imagePath: String) = recognize()
         },
@@ -22,12 +23,12 @@ class ReadCaptureUseCaseTest {
 
     @Test
     fun `읽은 글자를 해석해 돌려준다`() = runTest {
-        val lines = listOf(RecognizedLine("41,930원", 0, 0, 100, 40))
-        val result = useCase { AppResult.Success(lines) }("capture.png")
+        val text = RecognizedText(listOf(RecognizedLine("41,930원", 0, 0, 100, 40)), imageWidth = 1179)
+        val result = useCase { AppResult.Success(text) }("capture.png")
 
         assertIs<AppResult.Success<*>>(result)
-        assertEquals(41_930, (result as AppResult.Success).data.product.salePrice)
-        assertEquals(lines, result.data.lines)
+        assertEquals(41_930, (result as AppResult.Success).data.products.single().salePrice)
+        assertEquals(text, result.data.text)
     }
 
     @Test
