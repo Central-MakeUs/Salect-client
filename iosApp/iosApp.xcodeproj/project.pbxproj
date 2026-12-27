@@ -7,22 +7,38 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		A1010001AABBCCDDEEFF0001 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011001AABBCCDDEEFF0001 /* ContentView.swift */; };
 		A1010002AABBCCDDEEFF0002 /* iOSApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011002AABBCCDDEEFF0002 /* iOSApp.swift */; };
-		A1010003AABBCCDDEEFF0003 /* GreetingViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011003AABBCCDDEEFF0003 /* GreetingViewModel.swift */; };
 		A1010004AABBCCDDEEFF0004 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A1011004AABBCCDDEEFF0004 /* Assets.xcassets */; };
 		A1010005AABBCCDDEEFF0005 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A1011005AABBCCDDEEFF0005 /* Preview Assets.xcassets */; };
+		D9F6E3D3CFBAD5BE151EED69 /* Pods_iosApp.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = EBFA57A1136EB99ED08D0227 /* Pods_iosApp.framework */; };
+		A1010020AABBCCDDEEFF0020 /* OcrCaptureTextRecognizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011020AABBCCDDEEFF0020 /* OcrCaptureTextRecognizer.swift */; };
+		A1010021AABBCCDDEEFF0021 /* SalectPhotoPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011021AABBCCDDEEFF0021 /* SalectPhotoPicker.swift */; };
+		A1010022AABBCCDDEEFF0022 /* CaptureAction.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011022AABBCCDDEEFF0022 /* CaptureAction.swift */; };
+		A1010023AABBCCDDEEFF0023 /* CaptureItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011023AABBCCDDEEFF0023 /* CaptureItem.swift */; };
+		A1010024AABBCCDDEEFF0024 /* CaptureStrings.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011024AABBCCDDEEFF0024 /* CaptureStrings.swift */; };
+		A1010025AABBCCDDEEFF0025 /* CaptureUiState.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011025AABBCCDDEEFF0025 /* CaptureUiState.swift */; };
+		A1010026AABBCCDDEEFF0026 /* CaptureView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011026AABBCCDDEEFF0026 /* CaptureView.swift */; };
+		A1010027AABBCCDDEEFF0027 /* CaptureViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011027AABBCCDDEEFF0027 /* CaptureViewModel.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
 		A1011000AABBCCDDEEFF0000 /* Config.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config.xcconfig; sourceTree = "<group>"; };
-		A1011001AABBCCDDEEFF0001 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		A1011002AABBCCDDEEFF0002 /* iOSApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = iOSApp.swift; sourceTree = "<group>"; };
-		A1011003AABBCCDDEEFF0003 /* GreetingViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GreetingViewModel.swift; sourceTree = "<group>"; };
 		A1011004AABBCCDDEEFF0004 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		A1011005AABBCCDDEEFF0005 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
 		A1011006AABBCCDDEEFF0006 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		FEA9D4AD37B8EF9BE110840A /* Salect.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Salect.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		E8826845AA52179C7D024E2C /* Pods-iosApp.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-iosApp.release.xcconfig"; path = "Target Support Files/Pods-iosApp/Pods-iosApp.release.xcconfig"; sourceTree = "<group>"; };
+		EBFA57A1136EB99ED08D0227 /* Pods_iosApp.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_iosApp.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		FB31DD81F937480E4C5C663D /* Pods-iosApp.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-iosApp.debug.xcconfig"; path = "Target Support Files/Pods-iosApp/Pods-iosApp.debug.xcconfig"; sourceTree = "<group>"; };
+		A1011020AABBCCDDEEFF0020 /* OcrCaptureTextRecognizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OcrCaptureTextRecognizer.swift; sourceTree = "<group>"; };
+		A1011021AABBCCDDEEFF0021 /* SalectPhotoPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SalectPhotoPicker.swift; sourceTree = "<group>"; };
+		A1011022AABBCCDDEEFF0022 /* CaptureAction.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureAction.swift; sourceTree = "<group>"; };
+		A1011023AABBCCDDEEFF0023 /* CaptureItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureItem.swift; sourceTree = "<group>"; };
+		A1011024AABBCCDDEEFF0024 /* CaptureStrings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureStrings.swift; sourceTree = "<group>"; };
+		A1011025AABBCCDDEEFF0025 /* CaptureUiState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureUiState.swift; sourceTree = "<group>"; };
+		A1011026AABBCCDDEEFF0026 /* CaptureView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureView.swift; sourceTree = "<group>"; };
+		A1011027AABBCCDDEEFF0027 /* CaptureViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureViewModel.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -30,6 +46,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				D9F6E3D3CFBAD5BE151EED69 /* Pods_iosApp.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -39,9 +56,9 @@
 		1030E2EB8EFBD5F27A20D64D /* iosApp */ = {
 			isa = PBXGroup;
 			children = (
-				A1011001AABBCCDDEEFF0001 /* ContentView.swift */,
 				A1011002AABBCCDDEEFF0002 /* iOSApp.swift */,
-				A1011003AABBCCDDEEFF0003 /* GreetingViewModel.swift */,
+				A1012011AABBCCDDEEFF0011 /* Ocr */,
+				A1012001AABBCCDDEEFF0001 /* Presentation */,
 				A1011004AABBCCDDEEFF0004 /* Assets.xcassets */,
 				A1011006AABBCCDDEEFF0006 /* Info.plist */,
 				A1012000AABBCCDDEEFF0000 /* Preview Content */,
@@ -79,7 +96,65 @@
 				C98E98B4AE0F51EAF578C098 /* Configuration */,
 				1030E2EB8EFBD5F27A20D64D /* iosApp */,
 				7332ACCB08708982CBFABD2D /* Products */,
+				FA337EF70D0EC84AF34FCD71 /* Pods */,
+				A1012010AABBCCDDEEFF0010 /* Frameworks */,
 			);
+			sourceTree = "<group>";
+		};
+		FA337EF70D0EC84AF34FCD71 /* Pods */ = {
+			isa = PBXGroup;
+			children = (
+				FB31DD81F937480E4C5C663D /* Pods-iosApp.debug.xcconfig */,
+				E8826845AA52179C7D024E2C /* Pods-iosApp.release.xcconfig */,
+			);
+			name = Pods;
+			path = Pods;
+			sourceTree = "<group>";
+		};
+		A1012010AABBCCDDEEFF0010 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				EBFA57A1136EB99ED08D0227 /* Pods_iosApp.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		A1012011AABBCCDDEEFF0011 /* Ocr */ = {
+			isa = PBXGroup;
+			children = (
+				A1011020AABBCCDDEEFF0020 /* OcrCaptureTextRecognizer.swift */,
+			);
+			path = Ocr;
+			sourceTree = "<group>";
+		};
+		A1012012AABBCCDDEEFF0012 /* Component */ = {
+			isa = PBXGroup;
+			children = (
+				A1011021AABBCCDDEEFF0021 /* SalectPhotoPicker.swift */,
+			);
+			path = Component;
+			sourceTree = "<group>";
+		};
+		A1012013AABBCCDDEEFF0013 /* Capture */ = {
+			isa = PBXGroup;
+			children = (
+				A1011022AABBCCDDEEFF0022 /* CaptureAction.swift */,
+				A1011023AABBCCDDEEFF0023 /* CaptureItem.swift */,
+				A1011024AABBCCDDEEFF0024 /* CaptureStrings.swift */,
+				A1011025AABBCCDDEEFF0025 /* CaptureUiState.swift */,
+				A1011026AABBCCDDEEFF0026 /* CaptureView.swift */,
+				A1011027AABBCCDDEEFF0027 /* CaptureViewModel.swift */,
+			);
+			path = Capture;
+			sourceTree = "<group>";
+		};
+		A1012001AABBCCDDEEFF0001 /* Presentation */ = {
+			isa = PBXGroup;
+			children = (
+				A1012013AABBCCDDEEFF0013 /* Capture */,
+				A1012012AABBCCDDEEFF0012 /* Component */,
+			);
+			path = Presentation;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -89,10 +164,12 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = 196EAD793AD4D89F2AD93A5A /* Build configuration list for PBXNativeTarget "iosApp" */;
 			buildPhases = (
+				38E0C9A30F7DAA74D8453EF0 /* [CP] Check Pods Manifest.lock */,
 				CB971FB824FC4D3F47D62639 /* Compile Kotlin Framework */,
 				DC56617BD6DD73C26DAD6C61 /* Sources */,
 				4C1D180E998DC1DFE4B2A6C8 /* Frameworks */,
 				CB67518FFED04B93187D795F /* Resources */,
+				4127CAB07171C9DB3352FE3A /* [CP] Copy Pods Resources */,
 			);
 			buildRules = (
 			);
@@ -170,6 +247,60 @@
 			shellPath = /bin/sh;
 			shellScript = "set -e\nif [ \"YES\" = \"$OVERRIDE_KOTLIN_BUILD_IDE_SUPPORTED\" ]; then\n  echo \"Skipping Gradle build task invocation due to OVERRIDE_KOTLIN_BUILD_IDE_SUPPORTED environment variable set to \\\"YES\\\"\"\n  exit 0\nfi\ncd \"$SRCROOT/..\"\nif [ -z \"$JAVA_HOME\" ]; then\n  export JAVA_HOME=\"$(/usr/libexec/java_home -v 17 2>/dev/null || /usr/libexec/java_home 2>/dev/null || true)\"\nfi\nchmod +x ./gradlew\n./gradlew :shared:embedAndSignAppleFrameworkForXcode --stacktrace\n";
 		};
+		38E0C9A30F7DAA74D8453EF0 /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-iosApp-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
+		4127CAB07171C9DB3352FE3A /* [CP] Copy Pods Resources */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputPaths = (
+				"${PODS_ROOT}/Target Support Files/Pods-iosApp/Pods-iosApp-resources.sh",
+				"${PODS_CONFIGURATION_BUILD_DIR}/GTMSessionFetcher/GTMSessionFetcher_Core_Privacy.bundle",
+				"${PODS_CONFIGURATION_BUILD_DIR}/GoogleDataTransport/GoogleDataTransport_Privacy.bundle",
+				"${PODS_CONFIGURATION_BUILD_DIR}/GoogleToolboxForMac/GoogleToolboxForMac_Privacy.bundle",
+				"${PODS_CONFIGURATION_BUILD_DIR}/GoogleToolboxForMac/GoogleToolboxForMac_Logger_Privacy.bundle",
+				"${PODS_CONFIGURATION_BUILD_DIR}/GoogleUtilities/GoogleUtilities_Privacy.bundle",
+				"${PODS_CONFIGURATION_BUILD_DIR}/MLKitTextRecognitionKorean/KoreanOCRResources.bundle",
+				"${PODS_CONFIGURATION_BUILD_DIR}/PromisesObjC/FBLPromises_Privacy.bundle",
+				"${PODS_CONFIGURATION_BUILD_DIR}/nanopb/nanopb_Privacy.bundle",
+			);
+			name = "[CP] Copy Pods Resources";
+			outputPaths = (
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/GTMSessionFetcher_Core_Privacy.bundle",
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/GoogleDataTransport_Privacy.bundle",
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/GoogleToolboxForMac_Privacy.bundle",
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/GoogleToolboxForMac_Logger_Privacy.bundle",
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/GoogleUtilities_Privacy.bundle",
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/KoreanOCRResources.bundle",
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/FBLPromises_Privacy.bundle",
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/nanopb_Privacy.bundle",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-iosApp/Pods-iosApp-resources.sh\"\n";
+			showEnvVarsInLog = 0;
+		};
 /* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -177,9 +308,15 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				A1010001AABBCCDDEEFF0001 /* ContentView.swift in Sources */,
 				A1010002AABBCCDDEEFF0002 /* iOSApp.swift in Sources */,
-				A1010003AABBCCDDEEFF0003 /* GreetingViewModel.swift in Sources */,
+				A1010027AABBCCDDEEFF0027 /* CaptureViewModel.swift in Sources */,
+				A1010026AABBCCDDEEFF0026 /* CaptureView.swift in Sources */,
+				A1010025AABBCCDDEEFF0025 /* CaptureUiState.swift in Sources */,
+				A1010024AABBCCDDEEFF0024 /* CaptureStrings.swift in Sources */,
+				A1010023AABBCCDDEEFF0023 /* CaptureItem.swift in Sources */,
+				A1010022AABBCCDDEEFF0022 /* CaptureAction.swift in Sources */,
+				A1010021AABBCCDDEEFF0021 /* SalectPhotoPicker.swift in Sources */,
+				A1010020AABBCCDDEEFF0020 /* OcrCaptureTextRecognizer.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -309,6 +446,7 @@
 		};
 		7E56410D1FF5D7C593E0E959 /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = E8826845AA52179C7D024E2C /* Pods-iosApp.release.xcconfig */;
 			buildSettings = {
 				ARCHS = "$(ARCHS_STANDARD)";
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
@@ -346,6 +484,7 @@
 		};
 		D99B43725F1DF502B1C84AB0 /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = FB31DD81F937480E4C5C663D /* Pods-iosApp.debug.xcconfig */;
 			buildSettings = {
 				ARCHS = "$(ARCHS_STANDARD)";
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
