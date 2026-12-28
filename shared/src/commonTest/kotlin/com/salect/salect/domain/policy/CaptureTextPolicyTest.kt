@@ -3,7 +3,6 @@ package com.salect.salect.domain.policy
 import com.salect.salect.domain.model.CapturedProduct
 import com.salect.salect.domain.model.RecognizedLine
 import com.salect.salect.domain.model.RecognizedText
-import com.salect.salect.domain.model.RereadLine
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -277,7 +276,7 @@ class CaptureTextPolicyTest {
                 product("스웨이드 스퀘어 백, 차콜", 398_000),
                 product("C-2 스웨터, 블랙", 138_600, 30),
                 CapturedProduct("레더 카 코트, 블랙", "브라운야드", null, null),
-                CapturedProduct("레더 U팁 더비 슈즈, 블", "브라운야드", 458_000, null, isNamePartial = true)
+                CapturedProduct("레더 U팁 더비 슈즈, 블...", "브라운야드", 458_000, null, isNamePartial = true)
             ),
             policy.parse(CutLikedListCaptures.topCut)
         )
@@ -294,7 +293,7 @@ class CaptureTextPolicyTest {
                 product("C-2 스웨터, 블랙", 138_600, 30),
                 product("레더 카 코트, 블랙", 980_000),
                 product("레더 U팁더비 슈즈, 블랙", 458_000),
-                CapturedProduct("5P 스트레이트 데님, 블", "브라운야드", 218_000, null, isNamePartial = true)
+                CapturedProduct("5P 스트레이트 데님, 블...", "브라운야드", 218_000, null, isNamePartial = true)
             ),
             policy.parse(CutLikedListCaptures.topCutWithCategories)
         )
@@ -327,7 +326,7 @@ class CaptureTextPolicyTest {
             listOf(
                 product("SUMMER WOOL CLASSIC TROUSE...", 193_680, 28, brand = "비헤비어"),
                 product("Flannel Wool Architect Pants (C...", 238_000, brand = "와기"),
-                CapturedProduct("칠랙스 폭스 후드 티셔", "메종 키츠네", 117_000, 73, isNamePartial = true)
+                CapturedProduct("칠랙스 폭스 후드 티셔...", "메종 키츠네", 117_000, 73, isNamePartial = true)
             ),
             policy.parse(EllipsisLikedListCaptures.withMissedLine)
         )
@@ -344,10 +343,10 @@ class CaptureTextPolicyTest {
     }
 
     @Test
-    fun `상품명 첫 줄을 놓치면 다시 읽어 앞에 붙인다`() {
+    fun `상품명 첫 줄을 놓치면 다시 읽어 앞에 붙이고 못 읽으면 비운다`() {
         val text = BadgedLikedListCaptures.withMissedFirstLine
         val area = policy.findMissedLines(text).single()
-        val reread = policy.parse(text, mapOf(area to RereadLine("[CATCHBALL]", isShortened = false)))
+        val reread = policy.parse(text, mapOf(area to "[CATCHBALL]"))
 
         assertEquals(
             listOf(
@@ -358,7 +357,7 @@ class CaptureTextPolicyTest {
             reread
         )
         assertEquals(
-            CapturedProduct("CRS- 04 스웨이드 슬...", "맨온더분", 119_000, null, isNamePartial = true),
+            CapturedProduct(null, "맨온더분", 119_000, null, isNamePartial = true),
             policy.parse(text)[1]
         )
     }

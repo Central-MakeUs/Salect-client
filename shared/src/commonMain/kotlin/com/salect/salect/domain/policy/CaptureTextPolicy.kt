@@ -4,7 +4,6 @@ import com.salect.salect.domain.model.CaptureArea
 import com.salect.salect.domain.model.CapturedProduct
 import com.salect.salect.domain.model.RecognizedLine
 import com.salect.salect.domain.model.RecognizedText
-import com.salect.salect.domain.model.RereadLine
 import kotlin.math.abs
 
 /**
@@ -238,27 +237,29 @@ class CaptureTextPolicy {
         )
     }
 
-    /** 다시 읽은 줄을 상품명에 잇는다. 글자를 못 믿으면 버리되, "..."을 봤으면 읽은 데까지에 붙여 줄어든 이름임을 남긴다. */
-    private fun toRereadName(cell: LikedCell, columnWidth: Int, reread: RereadLine): String =
+    /**
+     * 놓친 줄이 있는 칸의 상품명. 다시 읽었으면 잇는다. 둘째 줄을 끝내 못 읽었으면 읽은 데까지에 "..."을 붙인다.
+     * "..."이 없으면 서버가 전체 이름으로 보고 가격을 기록한다. 첫 줄을 못 읽으면 남길 앞부분이 없어 null이다.
+     */
+    private fun toMissedName(cell: LikedCell, columnWidth: Int, reread: String?): String? =
         if (cell.isFirstLineMissed) {
-            joinWrapped(listOfNotNull(reread.text, toLikedName(cell.nameRows, columnWidth)))
+            reread?.let { joinWrapped(listOf(it.removeSuffix(ELLIPSIS), toLikedName(cell.nameRows, columnWidth))) }
         } else {
-            joinWrapped(cell.nameRows.map { it.text } + listOfNotNull(reread.text)) +
-                (if (reread.isShortened) ELLIPSIS else "")
+            joinWrapped(cell.nameRows.map { it.text } + listOfNotNull(reread)) + (if (reread == null) ELLIPSIS else "")
         }
 
     // 브랜드가 없으면 칸 위쪽이 잘린 것이라 상품명도 일부일 수 있다. 직접 입력받는다.
-    private fun toLikedProduct(cell: LikedCell, columnWidth: Int, reread: RereadLine?): CapturedProduct =
+    private fun toLikedProduct(cell: LikedCell, columnWidth: Int, reread: String?): CapturedProduct =
         CapturedProduct(
             name = when {
                 cell.brandRow == null -> null
-                reread != null -> toRereadName(cell, columnWidth, reread)
+                cell.missedArea != null -> toMissedName(cell, columnWidth, reread)
                 else -> toLikedName(cell.nameRows, columnWidth)
             },
             brand = cell.brandRow?.text,
             salePrice = pricesIn(cell.priceRow.text).last(),
             displayedDiscountRate = DISCOUNT_RATE.find(cell.priceRow.text)?.let { it.groupValues[1].toInt() },
-            isNamePartial = cell.missedArea != null && reread?.text == null
+            isNamePartial = cell.missedArea != null && reread == null
         )
 
     /** 상품명 아래에 좋아요 수가 보이는지. 안 보이면 화면 끝에서 잘린 칸이라 상품명도 이어질 수 있다. */
@@ -307,7 +308,7 @@ class CaptureTextPolicy {
         }
     }
 
-    private fun parseLikedList(text: RecognizedText, rereads: Map<CaptureArea, RereadLine>): List<CapturedProduct> {
+    private fun parseLikedList(text: RecognizedText, rereads: Map<CaptureArea, String>): List<CapturedProduct> {
         val columnWidth = text.imageWidth / LIKED_LIST_COLUMNS
         val cells = toLikedColumns(text).flatMap { column ->
             val used = column.priceRows.flatMap { cellRowsAbove(column.rows, it, text.imageWidth) + it }.toSet()
@@ -360,7 +361,7 @@ class CaptureTextPolicy {
         }
 
     /** 좋아요 목록이면 브랜드와 상품명이나 가격이 보이는 상품을 모두, 상세면 상품 하나를 돌려준다. */
-    fun parse(text: RecognizedText, rereads: Map<CaptureArea, RereadLine> = emptyMap()): List<CapturedProduct> =
+    fun parse(text: RecognizedText, rereads: Map<CaptureArea, String> = emptyMap()): List<CapturedProduct> =
         if (isLikedList(text.lines)) parseLikedList(text, rereads) else listOf(parseDetail(text.lines))
 
     private companion object {

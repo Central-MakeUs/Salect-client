@@ -62,22 +62,15 @@ class ReadCaptureUseCaseTest {
     }
 
     @Test
-    fun `글자는 못 믿어도 줄임표를 봤으면 붙이고 입력을 받는다`() = runTest {
+    fun `글자를 못 믿으면 앞줄까지만 남기고 줄임표를 붙여 입력을 받는다`() = runTest {
         val reread = AppResult.Success(listOf("* IUO0355KM000.", "* |U00355KM000..."))
 
         assertEquals("칠랙스 폭스 후드 티셔..." to true, missedName(reread))
     }
 
     @Test
-    fun `줄 전체를 못 읽으면 줄 끝만 다시 읽는다`() = runTest {
-        missedName(AppResult.Success(emptyList()))
-
-        assertEquals(listOf(800, 951), rereadAreas.map { it.left })
-    }
-
-    @Test
-    fun `다시 읽지 못하면 줄임표를 붙이지 않고 입력을 받는다`() = runTest {
-        val expected = "칠랙스 폭스 후드 티셔" to true
+    fun `다시 읽지 못해도 앞줄까지만 남기고 줄임표를 붙여 입력을 받는다`() = runTest {
+        val expected = "칠랙스 폭스 후드 티셔..." to true
 
         assertEquals(expected, missedName(AppResult.Success(emptyList())))
         assertEquals(expected, missedName(AppResult.Failure(AppError.Unknown())))
