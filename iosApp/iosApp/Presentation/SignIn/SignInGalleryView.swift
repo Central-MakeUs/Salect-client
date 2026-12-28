@@ -24,11 +24,13 @@ struct SignInGalleryView: View {
 
     var body: some View {
         HStack(spacing: SalectSpacing.layoutGutter3up) {
-            SalectProductImage(image: products.first?.image)
+            if let product = products.first {
+                SalectProductImage(state: product.imageState)
+            }
             if !sideProducts.isEmpty {
                 VStack(spacing: SalectSpacing.space8) {
                     ForEach(sideProducts) { product in
-                        SalectProductImage(image: product.image)
+                        SalectProductImage(state: product.imageState)
                     }
                 }
                 .frame(width: columnWidth)

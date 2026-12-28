@@ -30,6 +30,8 @@
 		A1010209AABBCCDDEEFF0209 /* SalectEntranceModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011209AABBCCDDEEFF0209 /* SalectEntranceModifier.swift */; };
 		A1010210AABBCCDDEEFF0210 /* SalectPriceFormatter.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011210AABBCCDDEEFF0210 /* SalectPriceFormatter.swift */; };
 		A1010211AABBCCDDEEFF0211 /* SalectProductImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011211AABBCCDDEEFF0211 /* SalectProductImage.swift */; };
+		A1010244AABBCCDDEEFF0244 /* SalectProductImageState.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011244AABBCCDDEEFF0244 /* SalectProductImageState.swift */; };
+		A1010243AABBCCDDEEFF0243 /* SalectSkeleton.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011243AABBCCDDEEFF0243 /* SalectSkeleton.swift */; };
 		A1010212AABBCCDDEEFF0212 /* SalectToast.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011212AABBCCDDEEFF0212 /* SalectToast.swift */; };
 		A1010213AABBCCDDEEFF0213 /* ViewExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011213AABBCCDDEEFF0213 /* ViewExtensions.swift */; };
 		A1010214AABBCCDDEEFF0214 /* EntryStrings.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011214AABBCCDDEEFF0214 /* EntryStrings.swift */; };
@@ -90,6 +92,8 @@
 		A1011209AABBCCDDEEFF0209 /* SalectEntranceModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SalectEntranceModifier.swift; sourceTree = "<group>"; };
 		A1011210AABBCCDDEEFF0210 /* SalectPriceFormatter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SalectPriceFormatter.swift; sourceTree = "<group>"; };
 		A1011211AABBCCDDEEFF0211 /* SalectProductImage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SalectProductImage.swift; sourceTree = "<group>"; };
+		A1011244AABBCCDDEEFF0244 /* SalectProductImageState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SalectProductImageState.swift; sourceTree = "<group>"; };
+		A1011243AABBCCDDEEFF0243 /* SalectSkeleton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SalectSkeleton.swift; sourceTree = "<group>"; };
 		A1011212AABBCCDDEEFF0212 /* SalectToast.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SalectToast.swift; sourceTree = "<group>"; };
 		A1011213AABBCCDDEEFF0213 /* ViewExtensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewExtensions.swift; sourceTree = "<group>"; };
 		A1011214AABBCCDDEEFF0214 /* EntryStrings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EntryStrings.swift; sourceTree = "<group>"; };
@@ -246,6 +250,8 @@
 				A1011209AABBCCDDEEFF0209 /* SalectEntranceModifier.swift */,
 				A1011210AABBCCDDEEFF0210 /* SalectPriceFormatter.swift */,
 				A1011211AABBCCDDEEFF0211 /* SalectProductImage.swift */,
+				A1011244AABBCCDDEEFF0244 /* SalectProductImageState.swift */,
+				A1011243AABBCCDDEEFF0243 /* SalectSkeleton.swift */,
 				A1011212AABBCCDDEEFF0212 /* SalectToast.swift */,
 				A1011213AABBCCDDEEFF0213 /* ViewExtensions.swift */,
 			);
@@ -425,6 +431,8 @@
 				A1010209AABBCCDDEEFF0209 /* SalectEntranceModifier.swift in Sources */,
 				A1010210AABBCCDDEEFF0210 /* SalectPriceFormatter.swift in Sources */,
 				A1010211AABBCCDDEEFF0211 /* SalectProductImage.swift in Sources */,
+				A1010244AABBCCDDEEFF0244 /* SalectProductImageState.swift in Sources */,
+				A1010243AABBCCDDEEFF0243 /* SalectSkeleton.swift in Sources */,
 				A1010212AABBCCDDEEFF0212 /* SalectToast.swift in Sources */,
 				A1010213AABBCCDDEEFF0213 /* ViewExtensions.swift in Sources */,
 				A1010214AABBCCDDEEFF0214 /* EntryStrings.swift in Sources */,

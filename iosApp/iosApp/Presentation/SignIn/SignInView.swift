@@ -145,7 +145,7 @@ private struct SignInContentView: View {
 }
 
 struct SignInView_Previews: PreviewProvider {
-    private static let products = ["1", "2", "3", "4", "5", "6"].map { SignInProduct(id: $0, image: nil) }
+    private static let products = ["1", "2", "3", "4", "5", "6"].map { SignInProduct(id: $0, imageState: .loading) }
 
     static var previews: some View {
         SignInContentView(uiState: SignInUiState(savedProducts: products), onAction: { _ in })

@@ -18,7 +18,7 @@ struct OnboardingRealView: View {
 
     var body: some View {
         HStack(alignment: .top, spacing: SalectSpacing.layoutGutter3up) {
-            SalectProductImage(image: UIImage(named: OnboardingSample.portraitImageName))
+            SalectProductImage(state: OnboardingSample.imageState(named: OnboardingSample.portraitImageName))
                 .frame(width: columnWidth * 2 + SalectSpacing.layoutGutter3up, height: height)
                 .salectEntrance(OnboardingMotion.Real.portrait)
             comparison
@@ -33,7 +33,7 @@ struct OnboardingRealView: View {
                 .salectTypography(.bodySmallEmphasis)
                 .foregroundColor(SalectColors.textSecondary)
                 .salectEntrance(OnboardingMotion.Real.example)
-            SalectProductImage(image: UIImage(named: OnboardingSample.coat.imageName))
+            SalectProductImage(state: OnboardingSample.imageState(named: OnboardingSample.coat.imageName))
                 .frame(height: height - Self.comparisonTextHeight)
                 .padding(.top, SalectSpacing.space4)
                 .salectEntrance(OnboardingMotion.Real.coat)

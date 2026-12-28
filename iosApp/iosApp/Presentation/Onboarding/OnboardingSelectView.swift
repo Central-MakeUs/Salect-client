@@ -42,7 +42,7 @@ struct OnboardingSelectView: View {
         HStack(alignment: .top, spacing: SalectSpacing.layoutGutter3up) {
             ForEach(OnboardingSample.items) { item in
                 VStack(alignment: .leading, spacing: 0) {
-                    SalectProductImage(image: UIImage(named: item.imageName))
+                    SalectProductImage(state: OnboardingSample.imageState(named: item.imageName))
                         .frame(height: height - Self.textHeight)
                     Text(item.name)
                         .salectTypography(.captionEmphasis)

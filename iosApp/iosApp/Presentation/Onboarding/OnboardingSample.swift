@@ -1,3 +1,5 @@
+import UIKit
+
 /// 서비스 소개 그림에 쓰는 고정된 예시 값. 계산 결과가 아니라 시안에 적힌 값을 그대로 옮긴 것이다.
 enum OnboardingSample {
     struct Item: Identifiable {
@@ -31,4 +33,9 @@ enum OnboardingSample {
     static let remainingBudget: Int64 = 33_000
 
     static let usedBudgetRatio = 0.89
+
+    /// 소개 사진이 Assets에 아직 없으면 로딩 상태로 둔다. 같은 이름으로 사진을 넣으면 바로 나온다.
+    static func imageState(named name: String) -> SalectProductImageState {
+        UIImage(named: name).map(SalectProductImageState.loaded) ?? .loading
+    }
 }
