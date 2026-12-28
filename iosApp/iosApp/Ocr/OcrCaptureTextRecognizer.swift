@@ -73,7 +73,26 @@ final class OcrCaptureTextRecognizer: CaptureTextRecognizer {
             )
         }
     }
+
+    private func reread(imagePath: String, area: CaptureArea) async -> any AppResult {
+        AppResultSuccess<NSArray>(data: [])
+    }
 #else
+    /// ML Kit은 "HM00509KT1016"처럼 영문과 숫자가 섞인 줄을 자주 놓친다.
+    /// 같은 줄을 네 번 쌓고 가로로 늘리면 읽힌다. 여러 배율을 실제 기기에서 비교해 정한 값이다.
+    private static let rereadCount = 4
+
+    private static let rereadScale = CGSize(width: 2.25, height: 1.5)
+
+    /// 화면 배율과 상관없이 1포인트를 1픽셀로 그린다.
+    private static let pixelFormat: UIGraphicsImageRendererFormat = {
+        let format = UIGraphicsImageRendererFormat()
+
+        format.scale = 1
+        format.opaque = true
+        return format
+    }()
+
     private let recognizer = TextRecognizer.textRecognizer(options: KoreanTextRecognizerOptions())
 
     private func toRecognizedLines(_ text: Text) -> [RecognizedLine] {
@@ -109,9 +128,53 @@ final class OcrCaptureTextRecognizer: CaptureTextRecognizer {
             return AppResultFailure(error: AppErrorNotFound(cause: nil))
         }
     }
+
+    private func repeatedLine(in image: UIImage, area: CaptureArea) -> UIImage {
+        let scale = Self.rereadScale
+        let imageSize = CGSize(
+            width: image.size.width * image.scale * scale.width,
+            height: image.size.height * image.scale * scale.height
+        )
+        let lineSize = CGSize(
+            width: CGFloat(area.right - area.left) * scale.width,
+            height: CGFloat(area.bottom - area.top) * scale.height
+        )
+        let size = CGSize(width: lineSize.width, height: lineSize.height * CGFloat(Self.rereadCount))
+        let line = UIGraphicsImageRenderer(size: lineSize, format: Self.pixelFormat).image { context in
+            context.cgContext.interpolationQuality = .high
+            image.draw(in: CGRect(
+                origin: CGPoint(x: -CGFloat(area.left) * scale.width, y: -CGFloat(area.top) * scale.height),
+                size: imageSize
+            ))
+        }
+
+        return UIGraphicsImageRenderer(size: size, format: Self.pixelFormat).image { _ in
+            (0..<Self.rereadCount).forEach { index in
+                line.draw(at: CGPoint(x: 0, y: lineSize.height * CGFloat(index)))
+            }
+        }
+    }
+
+    private func reread(imagePath: String, area: CaptureArea) async -> any AppResult {
+        if let image = UIImage(contentsOfFile: imagePath) {
+            do {
+                let text = try await recognizer.process(VisionImage(image: repeatedLine(in: image, area: area)))
+
+                return AppResultSuccess<NSArray>(data: text.blocks.flatMap(\.lines).map(\.text) as NSArray)
+            } catch {
+                return AppResultFailure(error: AppErrorUnknown(cause: KotlinThrowable(message: "\(error)")))
+            }
+        } else {
+            return AppResultFailure(error: AppErrorNotFound(cause: nil))
+        }
+    }
 #endif
 
     func recognize(imagePath: String) async throws -> any AppResult {
         try await read(imagePath: imagePath)
+    }
+
+    func rereadLine(imagePath: String, area: CaptureArea) async throws -> any AppResult {
+        await reread(imagePath: imagePath, area: area)
     }
 }

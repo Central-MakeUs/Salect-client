@@ -1,8 +1,10 @@
 package com.salect.salect.domain.policy
 
+import com.salect.salect.domain.model.CaptureArea
 import com.salect.salect.domain.model.CapturedProduct
 import com.salect.salect.domain.model.RecognizedLine
 import com.salect.salect.domain.model.RecognizedText
+import com.salect.salect.domain.model.RereadLine
 import kotlin.math.abs
 
 /**
@@ -21,6 +23,23 @@ class CaptureTextPolicy {
         val center: Int
             get() = (top + bottom) / 2
     }
+
+    /** 좋아요 목록의 한 칸. 두 줄짜리 상품명에서 한 줄을 놓쳤으면 [missedArea]가 그 자리다. */
+    private data class LikedCell(
+        val brandRow: Row?,
+        val nameRows: List<Row>,
+        val priceRow: Row,
+        val missedArea: CaptureArea?,
+        val isFirstLineMissed: Boolean
+    )
+
+    /** 좋아요 목록의 한 열 */
+    private data class LikedColumn(
+        val index: Int,
+        val lines: List<RecognizedLine>,
+        val rows: List<Row>,
+        val priceRows: List<Row>
+    )
 
     private data class PriceMatch(val rowIndex: Int, val salePrice: Long, val displayedDiscountRate: Int?)
 
@@ -139,7 +158,7 @@ class CaptureTextPolicy {
      */
     private fun joinWrapped(texts: List<String>): String =
         texts.reduce { joined, next ->
-            val nextWord = next.substringBefore(' ').trimEnd(',')
+            val nextWord = next.takeWhile { it in '가'..'힣' }
             val isNextSplit = joined.last() in '가'..'힣' && isSyllable(nextWord) && nextWord !in ONE_SYLLABLE_WORDS
 
             if (isSyllable(joined.substringAfterLast(' ')) || isNextSplit) joined + next else "$joined $next"
@@ -167,20 +186,20 @@ class CaptureTextPolicy {
         return text.lines.filter { it.top >= headerBottom }
     }
 
-    /** 상품명과 판매가 사이가 한 줄이 더 들어갈 만큼 벌어졌는지. OCR은 "랙"처럼 한 글자만 있는 줄을 자주 놓친다. */
-    private fun isLineMissing(nameRow: Row, priceRow: Row): Boolean =
-        priceRow.top - nameRow.bottom > priceRow.height
+    /** 두 줄 사이가 한 줄이 더 들어갈 만큼 벌어졌는지. OCR은 "랙"처럼 한 글자만 있는 줄을 자주 놓친다. */
+    private fun isLineMissing(upper: Row, lower: Row, priceRow: Row): Boolean =
+        lower.top - upper.bottom > priceRow.height * MISSING_GAP_RATIO
 
     /**
-     * 판매가 위에 왼쪽 끝을 맞춰 있는 줄을 위에서 아래 순서로 모은다. 판매가 바로 위 한 줄은 놓쳐도 이어서 모은다.
-     * 브랜드 위의 "결산 빅세일" 같은 사진 배지도 한 줄 거리에 있어, 다른 줄 사이가 벌어지면 멈춘다.
+     * 판매가 위에 왼쪽 끝을 맞춰 있는 줄을 위에서 아래 순서로 모은다. 상품명 두 줄 중 하나는 놓쳐도 이어서 모은다.
+     * 브랜드 위의 "결산 빅세일" 같은 사진 배지도 한 줄 거리에 있어, 두 줄을 모은 뒤에 벌어지면 멈춘다.
      */
     private fun cellRowsAbove(rows: List<Row>, priceRow: Row, imageWidth: Int): List<Row> {
         val cell = mutableListOf(priceRow)
 
         for (row in rows.filter { it.center < priceRow.center }.asReversed()) {
             val isAligned = abs(row.left - priceRow.left) <= imageWidth * MAX_LEFT_DRIFT
-            val maxGap = priceRow.height * (if (cell.size == 1) MAX_PRICE_GAP_RATIO else MAX_TITLE_GAP_RATIO)
+            val maxGap = priceRow.height * (if (cell.size <= 2) MAX_PRICE_GAP_RATIO else MAX_TITLE_GAP_RATIO)
             val isNear = cell.last().top - row.bottom <= maxGap
 
             if (!isAligned || !isNear) break
@@ -189,71 +208,129 @@ class CaptureTextPolicy {
         return cell.drop(1).asReversed()
     }
 
-    private fun toLikedProduct(rows: List<Row>, priceRow: Row, imageWidth: Int): CapturedProduct {
+    private fun toLikedCell(rows: List<Row>, priceRow: Row, imageWidth: Int): LikedCell {
         val titles = cellRowsAbove(rows, priceRow, imageWidth)
-        val hasMissingLine = titles.isNotEmpty() && isLineMissing(titles.last(), priceRow)
+        val hasMissingLine = titles.isNotEmpty() && isLineMissing(titles.last(), priceRow, priceRow)
         // 브랜드와 상품명 사이는 상품명끼리의 줄 간격보다 넓다. 판매가 위에서 한 줄을 놓쳤으면 그만큼 간격을 줄여 비교한다.
         val hasBrand = titles.size > 1 && (priceRow.center - titles.last().center).let { gap ->
             val priceGap = if (hasMissingLine) gap / MISSING_LINE_GAP_RATIO else gap.toDouble()
 
             titles[1].center - titles[0].center > priceGap * MIN_BRAND_GAP_RATIO
         }
+        val isFirstLineMissed = hasBrand && !hasMissingLine && isLineMissing(titles[0], titles[1], priceRow)
+        val areaLeft = (priceRow.left - (imageWidth * AREA_MARGIN).toInt()).coerceAtLeast(0)
 
-        // 브랜드가 없으면 칸 위쪽이 잘린 것이라 상품명도 일부일 수 있다. 직접 입력받는다.
-        return CapturedProduct(
-            name = if (hasBrand) toLikedName(titles.drop(1), imageWidth / LIKED_LIST_COLUMNS) else null,
-            brand = if (hasBrand) titles.first().text else null,
-            salePrice = pricesIn(priceRow.text).last(),
-            displayedDiscountRate = DISCOUNT_RATE.find(priceRow.text)?.let { it.groupValues[1].toInt() },
-            isNamePartial = hasBrand && hasMissingLine
+        return LikedCell(
+            brandRow = if (hasBrand) titles.first() else null,
+            nameRows = if (hasBrand) titles.drop(1) else emptyList(),
+            priceRow = priceRow,
+            missedArea = if (isFirstLineMissed || (hasBrand && hasMissingLine)) {
+                CaptureArea(
+                    left = areaLeft,
+                    top = (if (isFirstLineMissed) titles.first() else titles.last()).bottom,
+                    right = minOf(areaLeft + imageWidth / LIKED_LIST_COLUMNS, imageWidth),
+                    bottom = (if (isFirstLineMissed) titles[1] else priceRow).top
+                )
+            } else {
+                null
+            },
+            isFirstLineMissed = isFirstLineMissed
         )
     }
+
+    /** 다시 읽은 줄을 상품명에 잇는다. 글자를 못 믿으면 버리되, "..."을 봤으면 읽은 데까지에 붙여 줄어든 이름임을 남긴다. */
+    private fun toRereadName(cell: LikedCell, columnWidth: Int, reread: RereadLine): String =
+        if (cell.isFirstLineMissed) {
+            joinWrapped(listOfNotNull(reread.text, toLikedName(cell.nameRows, columnWidth)))
+        } else {
+            joinWrapped(cell.nameRows.map { it.text } + listOfNotNull(reread.text)) +
+                (if (reread.isShortened) ELLIPSIS else "")
+        }
+
+    // 브랜드가 없으면 칸 위쪽이 잘린 것이라 상품명도 일부일 수 있다. 직접 입력받는다.
+    private fun toLikedProduct(cell: LikedCell, columnWidth: Int, reread: RereadLine?): CapturedProduct =
+        CapturedProduct(
+            name = when {
+                cell.brandRow == null -> null
+                reread != null -> toRereadName(cell, columnWidth, reread)
+                else -> toLikedName(cell.nameRows, columnWidth)
+            },
+            brand = cell.brandRow?.text,
+            salePrice = pricesIn(cell.priceRow.text).last(),
+            displayedDiscountRate = DISCOUNT_RATE.find(cell.priceRow.text)?.let { it.groupValues[1].toInt() },
+            isNamePartial = cell.missedArea != null && reread?.text == null
+        )
 
     /** 상품명 아래에 좋아요 수가 보이는지. 안 보이면 화면 끝에서 잘린 칸이라 상품명도 이어질 수 있다. */
     private fun hasLikeCountBelow(lines: List<RecognizedLine>, nameRow: Row): Boolean =
         lines.any { line ->
             line.top > nameRow.bottom && line.top - nameRow.bottom <= nameRow.height * MAX_LIKE_COUNT_GAP_RATIO &&
-                line.text.any(Char::isDigit) && line.text.none { it in '가'..'힣' }
+                line.text.any(Char::isDigit) && line.text.none { it in '가'..'힣' && it !in LIKE_COUNT_UNITS }
         }
 
-    /** 화면 아래가 잘리거나 버튼에 가려 가격만 안 보이는 칸. 읽은 브랜드와 상품명은 남긴다. */
-    private fun cellsWithoutPrice(rows: List<Row>, used: Set<Row>, imageWidth: Int): List<List<Row>> {
-        val cells = mutableListOf<MutableList<Row>>()
+    /** 판매가 아래에 붙는 좋아요 수, 쿠폰, 도착 안내인지 */
+    private fun isBelowPrice(row: Row, priceRows: List<Row>): Boolean =
+        priceRows.any { row.top >= it.center && row.top - it.bottom <= it.height * MAX_PRICE_FOOTER_RATIO }
 
-        rows.filter { it !in used && it.text.any(Char::isLetter) }.forEach { row ->
+    /** 화면 아래가 잘리거나 버튼에 가려 가격만 안 보이는 칸. 읽은 브랜드와 상품명은 남긴다. */
+    private fun cellsWithoutPrice(column: LikedColumn, used: Set<Row>, imageWidth: Int): List<List<Row>> {
+        val cells = mutableListOf<MutableList<Row>>()
+        // 가격이 없으면 광고나 카테고리와 구별할 단서가 적어, 왼쪽 끝을 더 엄격하게 본다.
+        val minLeft = column.index * (imageWidth / LIKED_LIST_COLUMNS) + imageWidth * MIN_UNPRICED_CELL_MARGIN
+        val rows = column.rows.filter {
+            it !in used && it.left >= minLeft && it.text.any(Char::isLetter) && !isBelowPrice(it, column.priceRows)
+        }
+
+        rows.forEach { row ->
             val previous = cells.lastOrNull()?.last()
             val isSameCell = previous != null && row.top - previous.bottom <= maxOf(previous.height, row.height) &&
-                abs(row.left - previous.left) <= imageWidth * MAX_LEFT_DRIFT
+                abs(row.left - previous.left) <= imageWidth * MAX_UNPRICED_LEFT_DRIFT
 
             if (isSameCell) cells.last().add(row) else cells.add(mutableListOf(row))
         }
         return cells.filter { it.size > 1 }
     }
 
-    private fun parseLikedList(text: RecognizedText): List<CapturedProduct> {
+    private fun toLikedColumns(text: RecognizedText): List<LikedColumn> {
         val columnWidth = text.imageWidth / LIKED_LIST_COLUMNS
         val margin = (text.imageWidth * MIN_CELL_MARGIN)..(text.imageWidth * MAX_CELL_MARGIN)
 
-        return withoutHeader(text).groupBy { it.left / columnWidth }.toList()
-            .flatMap { (column, lines) ->
-                val rows = toRows(lines).filter { (it.left - column * columnWidth).toDouble() in margin }
-                val priceRows = rows.filter { it.text.trimEnd().endsWith("원") && pricesIn(it.text).isNotEmpty() }
-                val used = priceRows.flatMap { cellRowsAbove(rows, it, text.imageWidth) + it }.toSet()
+        return withoutHeader(text).groupBy { it.left / columnWidth }.map { (index, lines) ->
+            val rows = toRows(lines).filter { (it.left - index * columnWidth).toDouble() in margin }
 
-                priceRows.map { Triple(it, column, toLikedProduct(rows, it, text.imageWidth)) } +
-                    cellsWithoutPrice(rows, used, text.imageWidth).map { cell ->
-                        val product = CapturedProduct(
-                            name = toLikedName(cell.drop(1), columnWidth),
-                            brand = cell.first().text,
-                            salePrice = null,
-                            displayedDiscountRate = null,
-                            isNamePartial = !hasLikeCountBelow(lines, cell.last())
-                        )
+            LikedColumn(
+                index = index,
+                lines = lines,
+                rows = rows,
+                priceRows = rows.filter { PRICE_END.containsMatchIn(it.text) && pricesIn(it.text).isNotEmpty() }
+            )
+        }
+    }
 
-                        Triple(cell.last(), column, product)
-                    }
+    private fun parseLikedList(text: RecognizedText, rereads: Map<CaptureArea, RereadLine>): List<CapturedProduct> {
+        val columnWidth = text.imageWidth / LIKED_LIST_COLUMNS
+        val cells = toLikedColumns(text).flatMap { column ->
+            val used = column.priceRows.flatMap { cellRowsAbove(column.rows, it, text.imageWidth) + it }.toSet()
+            val pricedCells = column.priceRows.map { priceRow ->
+                val cell = toLikedCell(column.rows, priceRow, text.imageWidth)
+
+                Triple(priceRow, column.index, toLikedProduct(cell, columnWidth, cell.missedArea?.let(rereads::get)))
             }
-            .let { cells -> sortByGridOrder(cells) }
+
+            pricedCells + cellsWithoutPrice(column, used, text.imageWidth).map { cell ->
+                val product = CapturedProduct(
+                    name = toLikedName(cell.drop(1), columnWidth),
+                    brand = cell.first().text,
+                    salePrice = null,
+                    displayedDiscountRate = null,
+                    isNamePartial = !hasLikeCountBelow(column.lines, cell.last())
+                )
+
+                Triple(cell.last(), column.index, product)
+            }
+        }
+
+        return sortByGridOrder(cells)
     }
 
     /** 상품명 줄 수에 따라 가격 높이가 달라, 가까운 높이는 같은 줄로 보고 왼쪽부터 놓는다. */
@@ -272,9 +349,19 @@ class CaptureTextPolicy {
         return gridRows.flatMap { gridRow -> gridRow.sortedBy { it.second }.map { it.third } }
     }
 
+    /** 좋아요 목록에서 상품명 한 줄을 놓친 자리들. 이 부분만 다시 읽어 [parse]에 넘긴다. */
+    fun findMissedLines(text: RecognizedText): List<CaptureArea> =
+        if (isLikedList(text.lines)) {
+            toLikedColumns(text).flatMap { column ->
+                column.priceRows.mapNotNull { toLikedCell(column.rows, it, text.imageWidth).missedArea }
+            }
+        } else {
+            emptyList()
+        }
+
     /** 좋아요 목록이면 브랜드와 상품명이나 가격이 보이는 상품을 모두, 상세면 상품 하나를 돌려준다. */
-    fun parse(text: RecognizedText): List<CapturedProduct> =
-        if (isLikedList(text.lines)) parseLikedList(text) else listOf(parseDetail(text.lines))
+    fun parse(text: RecognizedText, rereads: Map<CaptureArea, RereadLine> = emptyMap()): List<CapturedProduct> =
+        if (isLikedList(text.lines)) parseLikedList(text, rereads) else listOf(parseDetail(text.lines))
 
     private companion object {
         const val MIN_PRICE = 100L
@@ -286,11 +373,22 @@ class CaptureTextPolicy {
         const val LIKED_LIST_COLUMNS = 3
 
         /** 칸 왼쪽 여백의 이미지 너비 대비 비율. 실제 캡처에서 약 3%이고 광고 칸은 이 범위를 벗어난다. */
-        const val MIN_CELL_MARGIN = 0.02
+        const val MIN_CELL_MARGIN = 0.016
 
         const val MAX_CELL_MARGIN = 0.045
 
-        const val MAX_LEFT_DRIFT = 0.006
+        const val MIN_UNPRICED_CELL_MARGIN = 0.02
+
+        const val MAX_UNPRICED_LEFT_DRIFT = 0.006
+
+        /** 기울게 읽힌 줄은 왼쪽 끝이 최대 16픽셀(약 1.4%) 밀린다. */
+        const val MAX_LEFT_DRIFT = 0.016
+
+        /** 다시 읽을 자리는 판매가 왼쪽 끝보다 이만큼 넓게 잡는다. */
+        const val AREA_MARGIN = 0.02
+
+        /** 줄 간격은 판매가 높이의 0.9배 이하이고, 한 줄을 놓치면 1.9배 이상으로 벌어진다. */
+        const val MISSING_GAP_RATIO = 1.3
 
         /** 상품명 둘째 줄을 놓치면 판매가까지의 간격이 판매가 높이의 약 2.1배, 칸과 칸 사이는 4배 이상이다. */
         const val MAX_PRICE_GAP_RATIO = 2.5
@@ -312,7 +410,15 @@ class CaptureTextPolicy {
         /** 줄어든 상품명의 오른쪽 끝은 칸 너비의 85~93%에 있다. 점을 덜 읽으면 조금 짧아진다. */
         const val MIN_FILLED_RATIO = 0.82
 
+        /** 좋아요 수, 쿠폰, 도착 안내는 판매가 아래로 판매가 높이의 약 4.4배 안에 있다. 다음 칸은 6배보다 멀다. */
+        const val MAX_PRICE_FOOTER_RATIO = 5
+
+        const val LIKE_COUNT_UNITS = "천만"
+
         const val ELLIPSIS = "..."
+
+        /** 옵션마다 값이 다르면 "59,640원~"처럼 물결표가 붙는다. */
+        val PRICE_END = Regex("원 ?[~∼〜-]?\\s*$")
 
         val NAME_TAIL_DOTS = Regex("[.…][.… ]*$")
 

@@ -8,6 +8,10 @@ final class FakeCaptureTextRecognizer: CaptureTextRecognizer {
         results.removeFirst()
     }
 
+    func rereadLine(imagePath: String, area: CaptureArea) async throws -> any AppResult {
+        AppResultSuccess<NSArray>(data: [])
+    }
+
     init(results: [any AppResult]) {
         self.results = results
     }

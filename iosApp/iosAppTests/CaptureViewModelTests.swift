@@ -13,7 +13,8 @@ final class CaptureViewModelTests: XCTestCase {
         let viewModel = CaptureViewModel(
             readCaptureUseCase: ReadCaptureUseCase(
                 recognizer: FakeCaptureTextRecognizer(results: results),
-                captureTextPolicy: CaptureTextPolicy()
+                captureTextPolicy: CaptureTextPolicy(),
+                rereadLinePolicy: RereadLinePolicy()
             ),
             captureCountPolicy: CaptureCountPolicy(),
             captureFileStore: CaptureTemporaryStore()

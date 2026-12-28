@@ -3,6 +3,7 @@ package com.salect.salect.domain.policy
 import com.salect.salect.domain.model.CapturedProduct
 import com.salect.salect.domain.model.RecognizedLine
 import com.salect.salect.domain.model.RecognizedText
+import com.salect.salect.domain.model.RereadLine
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFalse
@@ -329,6 +330,51 @@ class CaptureTextPolicyTest {
                 CapturedProduct("칠랙스 폭스 후드 티셔", "메종 키츠네", 117_000, 73, isNamePartial = true)
             ),
             policy.parse(EllipsisLikedListCaptures.withMissedLine)
+        )
+    }
+
+    @Test
+    fun `브랜드가 기울게 읽혀도 묶고 정보가 같은 두 상품을 합치지 않는다`() {
+        val shoes = product("[피로 PICK [EXTRALIGHT] 실...", 186_480, 28, brand = "야세")
+
+        assertEquals(
+            listOf(product("Vintage Work Trousers (Vintage...", 198_000, brand = "와기"), shoes, shoes),
+            policy.parse(BadgedLikedListCaptures.withTiltedBrand)
+        )
+    }
+
+    @Test
+    fun `상품명 첫 줄을 놓치면 다시 읽어 앞에 붙인다`() {
+        val text = BadgedLikedListCaptures.withMissedFirstLine
+        val area = policy.findMissedLines(text).single()
+        val reread = policy.parse(text, mapOf(area to RereadLine("[CATCHBALL]", isShortened = false)))
+
+        assertEquals(
+            listOf(
+                product("서프라이더 폴리에스터 -코요테 / MS08-00...", 89_990, 30, brand = "말리부 샌들"),
+                product("[CATCHBALL] CRS- 04 스웨이드 슬...", 119_000, brand = "맨온더분"),
+                product("스피드캣 프리미엄 - 그레이:매트실버 / 403...", 159_000, brand = "푸마")
+            ),
+            reread
+        )
+        assertEquals(
+            CapturedProduct("CRS- 04 스웨이드 슬...", "맨온더분", 119_000, null, isNamePartial = true),
+            policy.parse(text)[1]
+        )
+    }
+
+    @Test
+    fun `가격 끝에 물결표가 있어도 읽고 배지와 안내 문구는 뺀다`() {
+        assertEquals(
+            listOf(
+                product("스피드캣 헤어리 스웨이드-초콜렛:블랙 / 40...", 139_000, brand = "푸마"),
+                product("푸마 아반티 LS - 비터 초콜릿: 그라놀라 / 4...", 74_550, 50, brand = "푸마"),
+                product("벨라 UT 클래식 - 초콜릿 브라운:알파인 스...", 59_640, 50, brand = "푸마"),
+                product("[AW] Santiago Slacks Standard f...", 178_000, brand = "어나더 오피스"),
+                product("울 솔로텍스 멀티 플리 티드 팬츠 (CHARC0...", 158_400, 20, brand = "아틀리에 델디오"),
+                product("[AW] Santiago Slacks flexible 3OL...", 178_000, brand = "어나더 오피스")
+            ),
+            policy.parse(BadgedLikedListCaptures.withPriceRange)
         )
     }
 }

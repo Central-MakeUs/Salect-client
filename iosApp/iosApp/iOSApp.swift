@@ -9,7 +9,8 @@ struct iOSApp: App {
                 viewModel: CaptureViewModel(
                     readCaptureUseCase: ReadCaptureUseCase(
                         recognizer: OcrCaptureTextRecognizer(),
-                        captureTextPolicy: CaptureTextPolicy()
+                        captureTextPolicy: CaptureTextPolicy(),
+                        rereadLinePolicy: RereadLinePolicy()
                     ),
                     captureCountPolicy: CaptureCountPolicy(),
                     captureFileStore: CaptureTemporaryStore()
