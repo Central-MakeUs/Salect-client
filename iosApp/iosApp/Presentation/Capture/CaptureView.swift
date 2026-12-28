@@ -54,7 +54,7 @@ private struct CaptureContentView: View {
             List {
                 if uiState.items.isEmpty && !uiState.isReading {
                     Text(CaptureStrings.empty)
-                        .foregroundColor(.secondary)
+                        .foregroundColor(SalectColors.textSecondary)
                 }
                 ForEach(uiState.items) { item in
                     CaptureItemSection(item: item)
@@ -67,9 +67,11 @@ private struct CaptureContentView: View {
                 onAction(.clickPick)
             } label: {
                 Text(CaptureStrings.pick)
+                    .foregroundColor(uiState.isReading ? SalectColors.textDisabled : SalectColors.textInverse)
                     .frame(maxWidth: .infinity, minHeight: 44)
             }
             .buttonStyle(.borderedProminent)
+            .tint(SalectColors.bgInverse)
             .disabled(uiState.isReading)
             .padding()
         }
@@ -147,10 +149,10 @@ private struct CaptureFieldRow: View {
     var body: some View {
         HStack(alignment: .top) {
             Text(label)
-                .foregroundColor(.secondary)
+                .foregroundColor(SalectColors.textSecondary)
             Spacer()
             Text(value ?? missing ?? CaptureStrings.missing)
-                .foregroundColor(value == nil && missing == nil ? .red : .primary)
+                .foregroundColor(value == nil && missing == nil ? SalectColors.statusDangerText : SalectColors.textPrimary)
                 .multilineTextAlignment(.trailing)
         }
     }

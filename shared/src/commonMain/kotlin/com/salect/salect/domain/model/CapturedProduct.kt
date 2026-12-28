@@ -2,7 +2,7 @@ package com.salect.salect.domain.model
 
 /** 캡처에서 읽은 상품 정보. 읽지 못한 값은 null이다. */
 data class CapturedProduct(
-    /** 무신사가 줄여 보여 준 이름은 "..."으로 끝난다. 서버가 이 표기로 줄어든 이름인지 판단한다. */
+    /** 좋아요 목록에서 무신사가 줄여 보여 준 이름은 "..."으로 끝난다. 서버가 이 표기로 줄어든 이름인지 판단한다. */
     val name: String?,
     val brand: String?,
     val salePrice: Long?,
