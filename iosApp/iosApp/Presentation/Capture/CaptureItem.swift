@@ -10,7 +10,7 @@ struct CaptureItem: Identifiable {
     }
 
     enum Result {
-        case success(products: [Product], text: RecognizedText)
+        case success(products: [Product], text: RecognizedText, capturedAt: Date?)
         case failure(AppError)
     }
 

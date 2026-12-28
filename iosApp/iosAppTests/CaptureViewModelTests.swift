@@ -13,6 +13,7 @@ final class CaptureViewModelTests: XCTestCase {
         let viewModel = CaptureViewModel(
             readCaptureUseCase: ReadCaptureUseCase(
                 recognizer: FakeCaptureTextRecognizer(results: results),
+                timeReader: ExifCaptureTimeReader(),
                 captureTextPolicy: CaptureTextPolicy(),
                 rereadLinePolicy: RereadLinePolicy()
             ),
@@ -62,7 +63,7 @@ final class CaptureViewModelTests: XCTestCase {
         XCTAssertTrue(viewModel.uiState.isReading)
         await waitUntilRead(viewModel)
 
-        if case .success(let products, _) = viewModel.uiState.items.first?.result {
+        if case .success(let products, _, _) = viewModel.uiState.items.first?.result {
             XCTAssertEqual(products.map { $0.value.salePrice?.int64Value }, [41_930])
         } else {
             XCTFail("성공이어야 한다")

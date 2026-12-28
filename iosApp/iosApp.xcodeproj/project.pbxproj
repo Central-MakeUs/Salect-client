@@ -30,9 +30,12 @@
 		A1010027AABBCCDDEEFF0027 /* CaptureViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011027AABBCCDDEEFF0027 /* CaptureViewModel.swift */; };
 		A1010030AABBCCDDEEFF0030 /* CaptureEvent.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011030AABBCCDDEEFF0030 /* CaptureEvent.swift */; };
 		A1010031AABBCCDDEEFF0031 /* CaptureTemporaryStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011031AABBCCDDEEFF0031 /* CaptureTemporaryStore.swift */; };
+		A1010031AABBCCDDEEFF0131 /* ExifCaptureTimeReader.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011031AABBCCDDEEFF0131 /* ExifCaptureTimeReader.swift */; };
 		A1010032AABBCCDDEEFF0032 /* SalectPriceFormatter.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011032AABBCCDDEEFF0032 /* SalectPriceFormatter.swift */; };
+		A1010032AABBCCDDEEFF0132 /* SalectDateTimeFormatter.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011032AABBCCDDEEFF0132 /* SalectDateTimeFormatter.swift */; };
 		A1010033AABBCCDDEEFF0033 /* CaptureViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011033AABBCCDDEEFF0033 /* CaptureViewModelTests.swift */; };
 		A1010034AABBCCDDEEFF0034 /* FakeCaptureTextRecognizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011034AABBCCDDEEFF0034 /* FakeCaptureTextRecognizer.swift */; };
+		A1010034AABBCCDDEEFF0134 /* ExifCaptureTimeReaderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011034AABBCCDDEEFF0134 /* ExifCaptureTimeReaderTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -74,9 +77,12 @@
 		A1011027AABBCCDDEEFF0027 /* CaptureViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureViewModel.swift; sourceTree = "<group>"; };
 		A1011030AABBCCDDEEFF0030 /* CaptureEvent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureEvent.swift; sourceTree = "<group>"; };
 		A1011031AABBCCDDEEFF0031 /* CaptureTemporaryStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureTemporaryStore.swift; sourceTree = "<group>"; };
+		A1011031AABBCCDDEEFF0131 /* ExifCaptureTimeReader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExifCaptureTimeReader.swift; sourceTree = "<group>"; };
 		A1011032AABBCCDDEEFF0032 /* SalectPriceFormatter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SalectPriceFormatter.swift; sourceTree = "<group>"; };
+		A1011032AABBCCDDEEFF0132 /* SalectDateTimeFormatter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SalectDateTimeFormatter.swift; sourceTree = "<group>"; };
 		A1011033AABBCCDDEEFF0033 /* CaptureViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureViewModelTests.swift; sourceTree = "<group>"; };
 		A1011034AABBCCDDEEFF0034 /* FakeCaptureTextRecognizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FakeCaptureTextRecognizer.swift; sourceTree = "<group>"; };
+		A1011034AABBCCDDEEFF0134 /* ExifCaptureTimeReaderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExifCaptureTimeReaderTests.swift; sourceTree = "<group>"; };
 		A1012042AABBCCDDEEFF0042 /* iosAppTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = iosAppTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -222,6 +228,7 @@
 			isa = PBXGroup;
 			children = (
 				A1011031AABBCCDDEEFF0031 /* CaptureTemporaryStore.swift */,
+				A1011031AABBCCDDEEFF0131 /* ExifCaptureTimeReader.swift */,
 			);
 			path = Storage;
 			sourceTree = "<group>";
@@ -231,6 +238,7 @@
 			children = (
 				A1011121AABBCCDDEEFF0121 /* SalectPhotoPicker.swift */,
 				A1011032AABBCCDDEEFF0032 /* SalectPriceFormatter.swift */,
+				A1011032AABBCCDDEEFF0132 /* SalectDateTimeFormatter.swift */,
 			);
 			path = Component;
 			sourceTree = "<group>";
@@ -254,6 +262,7 @@
 			children = (
 				A1011033AABBCCDDEEFF0033 /* CaptureViewModelTests.swift */,
 				A1011034AABBCCDDEEFF0034 /* FakeCaptureTextRecognizer.swift */,
+				A1011034AABBCCDDEEFF0134 /* ExifCaptureTimeReaderTests.swift */,
 			);
 			path = iosAppTests;
 			sourceTree = "<group>";
@@ -442,7 +451,9 @@
 				A1010012AABBCCDDEEFF0012 /* TextExtensions.swift in Sources */,
 				A1010013AABBCCDDEEFF0013 /* SalectSpacing.swift in Sources */,
 				A1010032AABBCCDDEEFF0032 /* SalectPriceFormatter.swift in Sources */,
+				A1010032AABBCCDDEEFF0132 /* SalectDateTimeFormatter.swift in Sources */,
 				A1010031AABBCCDDEEFF0031 /* CaptureTemporaryStore.swift in Sources */,
+				A1010031AABBCCDDEEFF0131 /* ExifCaptureTimeReader.swift in Sources */,
 				A1010030AABBCCDDEEFF0030 /* CaptureEvent.swift in Sources */,
 				A1010027AABBCCDDEEFF0027 /* CaptureViewModel.swift in Sources */,
 				A1010026AABBCCDDEEFF0026 /* CaptureView.swift in Sources */,
@@ -461,6 +472,7 @@
 			files = (
 				A1010033AABBCCDDEEFF0033 /* CaptureViewModelTests.swift in Sources */,
 				A1010034AABBCCDDEEFF0034 /* FakeCaptureTextRecognizer.swift in Sources */,
+				A1010034AABBCCDDEEFF0134 /* ExifCaptureTimeReaderTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

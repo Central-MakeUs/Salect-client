@@ -82,13 +82,18 @@ private struct CaptureItemSection: View {
     let item: CaptureItem
 
     private var productCount: Int {
-        if case .success(let products, _) = item.result { return products.count } else { return 0 }
+        if case .success(let products, _, _) = item.result { return products.count } else { return 0 }
     }
 
     var body: some View {
         Section {
             switch item.result {
-            case .success(let products, let text):
+            case .success(let products, let text, let capturedAt):
+                CaptureFieldRow(
+                    label: CaptureStrings.capturedAt,
+                    value: capturedAt.map(SalectDateTimeFormatter.dateTime),
+                    missing: CaptureStrings.noCapturedAt
+                )
                 if products.isEmpty {
                     Text(CaptureStrings.noProduct)
                 }

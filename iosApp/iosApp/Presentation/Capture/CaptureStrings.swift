@@ -21,6 +21,10 @@ enum CaptureStrings {
 
     static let displayedDiscountRate = "표시 할인율"
 
+    static let capturedAt = "캡처한 시각"
+
+    static let noCapturedAt = "알 수 없음"
+
     static let noDiscount = "표시 없음"
 
     static let missing = "못 읽음"

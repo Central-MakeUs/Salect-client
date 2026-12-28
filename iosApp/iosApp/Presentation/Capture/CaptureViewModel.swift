@@ -34,7 +34,11 @@ final class CaptureViewModel: ObservableObject {
 
     private func toItemResult(_ result: any AppResult) -> CaptureItem.Result {
         if let reading = (result as? AppResultSuccess<CaptureReading>)?.data {
-            return .success(products: reading.products.map(CaptureItem.Product.init(value:)), text: reading.text)
+            return .success(
+                products: reading.products.map(CaptureItem.Product.init(value:)),
+                text: reading.text,
+                capturedAt: reading.capturedAt.map { Date(timeIntervalSince1970: TimeInterval($0.epochSeconds)) }
+            )
         } else {
             return toFailure(result)
         }

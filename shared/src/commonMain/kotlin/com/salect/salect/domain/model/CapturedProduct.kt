@@ -1,6 +1,11 @@
 package com.salect.salect.domain.model
 
-/** 캡처에서 읽은 상품 정보. 읽지 못한 값은 null이다. */
+/**
+ * 캡처에서 읽은 상품 정보. 읽지 못한 값은 null이다.
+ *
+ * [name]이나 [salePrice]가 null이면 담기 요청에 넣지 않고 먼저 입력을 받는다.
+ * 서버는 둘 다 필수로 받고, 한 상품이라도 빠지면 함께 보낸 상품을 모두 담지 않는다.
+ */
 data class CapturedProduct(
     /**
      * 무신사가 줄여 보여 준 이름과 둘째 줄을 못 읽은 이름은 "..."으로 끝난다.

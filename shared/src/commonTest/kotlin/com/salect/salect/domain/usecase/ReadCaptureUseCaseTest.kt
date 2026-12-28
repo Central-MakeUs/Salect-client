@@ -16,12 +16,15 @@ import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertIs
+import kotlin.test.assertNull
+import kotlin.time.Instant
 
 class ReadCaptureUseCaseTest {
     private val rereadAreas = mutableListOf<CaptureArea>()
 
     private fun useCase(
         reread: AppResult<List<String>> = AppResult.Success(emptyList()),
+        capturedAt: Instant? = null,
         recognize: () -> AppResult<RecognizedText>
     ) = ReadCaptureUseCase(
         recognizer = object : CaptureTextRecognizer {
@@ -32,6 +35,7 @@ class ReadCaptureUseCaseTest {
                 return reread
             }
         },
+        timeReader = { capturedAt },
         captureTextPolicy = CaptureTextPolicy(),
         rereadLinePolicy = RereadLinePolicy()
     )
@@ -51,6 +55,17 @@ class ReadCaptureUseCaseTest {
         assertIs<AppResult.Success<*>>(result)
         assertEquals(41_930, (result as AppResult.Success).data.products.single().salePrice)
         assertEquals(text, result.data.text)
+    }
+
+    @Test
+    fun `캡처한 시각을 함께 돌려주고 모르면 비운다`() = runTest {
+        val capturedAt = Instant.parse("2026-12-28T03:36:00Z")
+        val text = RecognizedText(emptyList(), imageWidth = 1179)
+        val known = useCase(capturedAt = capturedAt) { AppResult.Success(text) }("capture.png")
+        val unknown = useCase { AppResult.Success(text) }("capture.png")
+
+        assertEquals(capturedAt, assertIs<AppResult.Success<CaptureReading>>(known).data.capturedAt)
+        assertNull(assertIs<AppResult.Success<CaptureReading>>(unknown).data.capturedAt)
     }
 
     @Test

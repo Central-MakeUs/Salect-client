@@ -9,6 +9,7 @@ struct iOSApp: App {
                 viewModel: CaptureViewModel(
                     readCaptureUseCase: ReadCaptureUseCase(
                         recognizer: OcrCaptureTextRecognizer(),
+                        timeReader: ExifCaptureTimeReader(),
                         captureTextPolicy: CaptureTextPolicy(),
                         rereadLinePolicy: RereadLinePolicy()
                     ),
