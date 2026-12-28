@@ -8,7 +8,7 @@ package com.salect.salect.domain.model
  */
 data class CapturedProduct(
     /**
-     * 무신사가 줄여 보여 준 이름과 둘째 줄을 못 읽은 이름은 "..."으로 끝난다.
+     * 무신사가 줄여 보여 준 이름과 뒷부분이 잘리거나 인식되지 않은 이름은 "..."으로 끝난다.
      * 서버가 이 표기로 전체 이름인지 판단한다.
      */
     val name: String?,

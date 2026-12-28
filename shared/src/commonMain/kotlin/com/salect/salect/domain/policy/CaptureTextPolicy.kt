@@ -292,6 +292,20 @@ class CaptureTextPolicy {
         return cells.filter { it.size > 1 }
     }
 
+    /** 아래가 잘려 이름이 더 있을 수 있으면 "..."을 붙인다. "..."이 없으면 서버가 전체 이름으로 본다. */
+    private fun toUnpricedProduct(cell: List<Row>, lines: List<RecognizedLine>, columnWidth: Int): CapturedProduct {
+        val name = toLikedName(cell.drop(1), columnWidth)
+        val isNamePartial = !hasLikeCountBelow(lines, cell.last())
+
+        return CapturedProduct(
+            name = if (isNamePartial) name.removeSuffix(ELLIPSIS) + ELLIPSIS else name,
+            brand = cell.first().text,
+            salePrice = null,
+            displayedDiscountRate = null,
+            isNamePartial = isNamePartial
+        )
+    }
+
     private fun toLikedColumns(text: RecognizedText): List<LikedColumn> {
         val columnWidth = text.imageWidth / LIKED_LIST_COLUMNS
         val margin = (text.imageWidth * MIN_CELL_MARGIN)..(text.imageWidth * MAX_CELL_MARGIN)
@@ -319,15 +333,7 @@ class CaptureTextPolicy {
             }
 
             pricedCells + cellsWithoutPrice(column, used, text.imageWidth).map { cell ->
-                val product = CapturedProduct(
-                    name = toLikedName(cell.drop(1), columnWidth),
-                    brand = cell.first().text,
-                    salePrice = null,
-                    displayedDiscountRate = null,
-                    isNamePartial = !hasLikeCountBelow(column.lines, cell.last())
-                )
-
-                Triple(cell.last(), column.index, product)
+                Triple(cell.last(), column.index, toUnpricedProduct(cell, column.lines, columnWidth))
             }
         }
 

@@ -244,7 +244,7 @@ class CaptureTextPolicyTest {
     }
 
     @Test
-    fun `아래가 잘린 상품은 읽은 상품명을 남기되 일부로 표시한다`() {
+    fun `아래가 잘린 상품은 읽은 상품명에 줄임표를 붙이고 일부로 표시한다`() {
         val products = policy.parse(CutLikedListCaptures.bottomCut)
 
         assertEquals(
@@ -255,9 +255,9 @@ class CaptureTextPolicyTest {
                 product("컷 오프 래글런 롱 슬리브, 레드", 78_000),
                 product("울 투턱 트라우저, 차콜", 278_000),
                 product("스테디 셔츠, 차콜", 198_000),
-                CapturedProduct("빈티지 코든 블루종, 네", "브라운야드", null, null, isNamePartial = true),
-                CapturedProduct("핸드메이드 하프 코트,", "브라운야드", null, null, isNamePartial = true),
-                CapturedProduct("스웨이드 스퀘어 백, 차", "브라운야드", null, null, isNamePartial = true)
+                CapturedProduct("빈티지 코든 블루종, 네...", "브라운야드", null, null, isNamePartial = true),
+                CapturedProduct("핸드메이드 하프 코트,...", "브라운야드", null, null, isNamePartial = true),
+                CapturedProduct("스웨이드 스퀘어 백, 차...", "브라운야드", null, null, isNamePartial = true)
             ),
             products
         )
