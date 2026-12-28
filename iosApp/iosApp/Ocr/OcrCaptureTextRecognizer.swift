@@ -22,7 +22,26 @@ final class OcrCaptureTextRecognizer: CaptureTextRecognizer {
     }
 
     private var nextIndex = 0
+#else
+    /// ML Kit은 "HM00509KT1016"처럼 영문과 숫자가 섞인 줄을 자주 놓친다.
+    /// 같은 줄을 네 번 쌓고 가로로 늘리면 읽힌다. 여러 배율을 실제 기기에서 비교해 정한 값이다.
+    private static let rereadCount = 4
 
+    private static let rereadScale = CGSize(width: 2.25, height: 1.5)
+
+    /// 화면 배율과 상관없이 1포인트를 1픽셀로 그린다.
+    private static let pixelFormat: UIGraphicsImageRendererFormat = {
+        let format = UIGraphicsImageRendererFormat()
+
+        format.scale = 1
+        format.opaque = true
+        return format
+    }()
+
+    private let recognizer = TextRecognizer.textRecognizer(options: KoreanTextRecognizerOptions())
+#endif
+
+#if targetEnvironment(simulator)
     private func nextSample() -> Sample {
         let fixed = ProcessInfo.processInfo.environment["FAKE_OCR_CASE"].flatMap(Sample.init(rawValue:))
         let sample = Sample.allCases[nextIndex % Sample.allCases.count]
@@ -78,23 +97,6 @@ final class OcrCaptureTextRecognizer: CaptureTextRecognizer {
         AppResultSuccess<NSArray>(data: [])
     }
 #else
-    /// ML Kit은 "HM00509KT1016"처럼 영문과 숫자가 섞인 줄을 자주 놓친다.
-    /// 같은 줄을 네 번 쌓고 가로로 늘리면 읽힌다. 여러 배율을 실제 기기에서 비교해 정한 값이다.
-    private static let rereadCount = 4
-
-    private static let rereadScale = CGSize(width: 2.25, height: 1.5)
-
-    /// 화면 배율과 상관없이 1포인트를 1픽셀로 그린다.
-    private static let pixelFormat: UIGraphicsImageRendererFormat = {
-        let format = UIGraphicsImageRendererFormat()
-
-        format.scale = 1
-        format.opaque = true
-        return format
-    }()
-
-    private let recognizer = TextRecognizer.textRecognizer(options: KoreanTextRecognizerOptions())
-
     private func toRecognizedLines(_ text: Text) -> [RecognizedLine] {
         text.blocks.flatMap(\.lines).map { line in
             RecognizedLine(
