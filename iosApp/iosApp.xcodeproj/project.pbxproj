@@ -12,6 +12,15 @@
 		A1010003AABBCCDDEEFF0003 /* GreetingViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011003AABBCCDDEEFF0003 /* GreetingViewModel.swift */; };
 		A1010004AABBCCDDEEFF0004 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A1011004AABBCCDDEEFF0004 /* Assets.xcassets */; };
 		A1010005AABBCCDDEEFF0005 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A1011005AABBCCDDEEFF0005 /* Preview Assets.xcassets */; };
+		A1010010AABBCCDDEEFF0010 /* SalectColors.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011010AABBCCDDEEFF0010 /* SalectColors.swift */; };
+		A1010011AABBCCDDEEFF0011 /* SalectTypography.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011011AABBCCDDEEFF0011 /* SalectTypography.swift */; };
+		A1010012AABBCCDDEEFF0012 /* TextExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011012AABBCCDDEEFF0012 /* TextExtensions.swift */; };
+		A1010013AABBCCDDEEFF0013 /* SalectSpacing.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011013AABBCCDDEEFF0013 /* SalectSpacing.swift */; };
+		A1010020AABBCCDDEEFF0020 /* Pretendard-Regular.otf in Resources */ = {isa = PBXBuildFile; fileRef = A1011020AABBCCDDEEFF0020 /* Pretendard-Regular.otf */; };
+		A1010021AABBCCDDEEFF0021 /* Pretendard-Medium.otf in Resources */ = {isa = PBXBuildFile; fileRef = A1011021AABBCCDDEEFF0021 /* Pretendard-Medium.otf */; };
+		A1010022AABBCCDDEEFF0022 /* SpaceGrotesk-Medium.otf in Resources */ = {isa = PBXBuildFile; fileRef = A1011022AABBCCDDEEFF0022 /* SpaceGrotesk-Medium.otf */; };
+		A1010023AABBCCDDEEFF0023 /* Pretendard-LICENSE.txt in Resources */ = {isa = PBXBuildFile; fileRef = A1011023AABBCCDDEEFF0023 /* Pretendard-LICENSE.txt */; };
+		A1010024AABBCCDDEEFF0024 /* SpaceGrotesk-LICENSE.txt in Resources */ = {isa = PBXBuildFile; fileRef = A1011024AABBCCDDEEFF0024 /* SpaceGrotesk-LICENSE.txt */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -22,6 +31,15 @@
 		A1011004AABBCCDDEEFF0004 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		A1011005AABBCCDDEEFF0005 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
 		A1011006AABBCCDDEEFF0006 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A1011010AABBCCDDEEFF0010 /* SalectColors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SalectColors.swift; sourceTree = "<group>"; };
+		A1011011AABBCCDDEEFF0011 /* SalectTypography.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SalectTypography.swift; sourceTree = "<group>"; };
+		A1011012AABBCCDDEEFF0012 /* TextExtensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextExtensions.swift; sourceTree = "<group>"; };
+		A1011013AABBCCDDEEFF0013 /* SalectSpacing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SalectSpacing.swift; sourceTree = "<group>"; };
+		A1011020AABBCCDDEEFF0020 /* Pretendard-Regular.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Pretendard-Regular.otf"; sourceTree = "<group>"; };
+		A1011021AABBCCDDEEFF0021 /* Pretendard-Medium.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Pretendard-Medium.otf"; sourceTree = "<group>"; };
+		A1011022AABBCCDDEEFF0022 /* SpaceGrotesk-Medium.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "SpaceGrotesk-Medium.otf"; sourceTree = "<group>"; };
+		A1011023AABBCCDDEEFF0023 /* Pretendard-LICENSE.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "Pretendard-LICENSE.txt"; sourceTree = "<group>"; };
+		A1011024AABBCCDDEEFF0024 /* SpaceGrotesk-LICENSE.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "SpaceGrotesk-LICENSE.txt"; sourceTree = "<group>"; };
 		FEA9D4AD37B8EF9BE110840A /* Salect.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Salect.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -44,6 +62,8 @@
 				A1011003AABBCCDDEEFF0003 /* GreetingViewModel.swift */,
 				A1011004AABBCCDDEEFF0004 /* Assets.xcassets */,
 				A1011006AABBCCDDEEFF0006 /* Info.plist */,
+				A1012001AABBCCDDEEFF0001 /* Presentation */,
+				A1012003AABBCCDDEEFF0003 /* Resources */,
 				A1012000AABBCCDDEEFF0000 /* Preview Content */,
 			);
 			path = iosApp;
@@ -63,6 +83,45 @@
 				A1011005AABBCCDDEEFF0005 /* Preview Assets.xcassets */,
 			);
 			path = "Preview Content";
+			sourceTree = "<group>";
+		};
+		A1012001AABBCCDDEEFF0001 /* Presentation */ = {
+			isa = PBXGroup;
+			children = (
+				A1012002AABBCCDDEEFF0002 /* Theme */,
+			);
+			path = Presentation;
+			sourceTree = "<group>";
+		};
+		A1012002AABBCCDDEEFF0002 /* Theme */ = {
+			isa = PBXGroup;
+			children = (
+				A1011010AABBCCDDEEFF0010 /* SalectColors.swift */,
+				A1011011AABBCCDDEEFF0011 /* SalectTypography.swift */,
+				A1011012AABBCCDDEEFF0012 /* TextExtensions.swift */,
+				A1011013AABBCCDDEEFF0013 /* SalectSpacing.swift */,
+			);
+			path = Theme;
+			sourceTree = "<group>";
+		};
+		A1012003AABBCCDDEEFF0003 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				A1012004AABBCCDDEEFF0004 /* Fonts */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		A1012004AABBCCDDEEFF0004 /* Fonts */ = {
+			isa = PBXGroup;
+			children = (
+				A1011020AABBCCDDEEFF0020 /* Pretendard-Regular.otf */,
+				A1011021AABBCCDDEEFF0021 /* Pretendard-Medium.otf */,
+				A1011022AABBCCDDEEFF0022 /* SpaceGrotesk-Medium.otf */,
+				A1011023AABBCCDDEEFF0023 /* Pretendard-LICENSE.txt */,
+				A1011024AABBCCDDEEFF0024 /* SpaceGrotesk-LICENSE.txt */,
+			);
+			path = Fonts;
 			sourceTree = "<group>";
 		};
 		C98E98B4AE0F51EAF578C098 /* Configuration */ = {
@@ -145,6 +204,11 @@
 			files = (
 				A1010004AABBCCDDEEFF0004 /* Assets.xcassets in Resources */,
 				A1010005AABBCCDDEEFF0005 /* Preview Assets.xcassets in Resources */,
+				A1010020AABBCCDDEEFF0020 /* Pretendard-Regular.otf in Resources */,
+				A1010021AABBCCDDEEFF0021 /* Pretendard-Medium.otf in Resources */,
+				A1010022AABBCCDDEEFF0022 /* SpaceGrotesk-Medium.otf in Resources */,
+				A1010023AABBCCDDEEFF0023 /* Pretendard-LICENSE.txt in Resources */,
+				A1010024AABBCCDDEEFF0024 /* SpaceGrotesk-LICENSE.txt in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -180,6 +244,10 @@
 				A1010001AABBCCDDEEFF0001 /* ContentView.swift in Sources */,
 				A1010002AABBCCDDEEFF0002 /* iOSApp.swift in Sources */,
 				A1010003AABBCCDDEEFF0003 /* GreetingViewModel.swift in Sources */,
+				A1010010AABBCCDDEEFF0010 /* SalectColors.swift in Sources */,
+				A1010011AABBCCDDEEFF0011 /* SalectTypography.swift in Sources */,
+				A1010012AABBCCDDEEFF0012 /* TextExtensions.swift in Sources */,
+				A1010013AABBCCDDEEFF0013 /* SalectSpacing.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
