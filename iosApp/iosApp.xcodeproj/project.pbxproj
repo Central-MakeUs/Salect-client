@@ -21,6 +21,27 @@
 		A1010022AABBCCDDEEFF0022 /* SpaceGrotesk-Medium.otf in Resources */ = {isa = PBXBuildFile; fileRef = A1011022AABBCCDDEEFF0022 /* SpaceGrotesk-Medium.otf */; };
 		A1010023AABBCCDDEEFF0023 /* Pretendard-LICENSE.txt in Resources */ = {isa = PBXBuildFile; fileRef = A1011023AABBCCDDEEFF0023 /* Pretendard-LICENSE.txt */; };
 		A1010024AABBCCDDEEFF0024 /* SpaceGrotesk-LICENSE.txt in Resources */ = {isa = PBXBuildFile; fileRef = A1011024AABBCCDDEEFF0024 /* SpaceGrotesk-LICENSE.txt */; };
+		A1010201AABBCCDDEEFF0201 /* SocialSignInClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011201AABBCCDDEEFF0201 /* SocialSignInClient.swift */; };
+		A1010202AABBCCDDEEFF0202 /* SocialSignInProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011202AABBCCDDEEFF0202 /* SocialSignInProvider.swift */; };
+		A1010203AABBCCDDEEFF0203 /* SocialSignInResult.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011203AABBCCDDEEFF0203 /* SocialSignInResult.swift */; };
+		A1010204AABBCCDDEEFF0204 /* UnconnectedSocialSignInClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011204AABBCCDDEEFF0204 /* UnconnectedSocialSignInClient.swift */; };
+		A1010208AABBCCDDEEFF0208 /* SalectEntrance.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011208AABBCCDDEEFF0208 /* SalectEntrance.swift */; };
+		A1010209AABBCCDDEEFF0209 /* SalectEntranceModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011209AABBCCDDEEFF0209 /* SalectEntranceModifier.swift */; };
+		A1010211AABBCCDDEEFF0211 /* SalectProductImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011211AABBCCDDEEFF0211 /* SalectProductImage.swift */; };
+		A1010212AABBCCDDEEFF0212 /* SalectToast.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011212AABBCCDDEEFF0212 /* SalectToast.swift */; };
+		A1010213AABBCCDDEEFF0213 /* ViewExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011213AABBCCDDEEFF0213 /* ViewExtensions.swift */; };
+		A1010217AABBCCDDEEFF0217 /* NavigationAction.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011217AABBCCDDEEFF0217 /* NavigationAction.swift */; };
+		A1010232AABBCCDDEEFF0232 /* SignInAction.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011232AABBCCDDEEFF0232 /* SignInAction.swift */; };
+		A1010233AABBCCDDEEFF0233 /* SignInButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011233AABBCCDDEEFF0233 /* SignInButton.swift */; };
+		A1010234AABBCCDDEEFF0234 /* SignInEvent.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011234AABBCCDDEEFF0234 /* SignInEvent.swift */; };
+		A1010235AABBCCDDEEFF0235 /* SignInGalleryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011235AABBCCDDEEFF0235 /* SignInGalleryView.swift */; };
+		A1010236AABBCCDDEEFF0236 /* SignInLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011236AABBCCDDEEFF0236 /* SignInLayout.swift */; };
+		A1010237AABBCCDDEEFF0237 /* SignInMotion.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011237AABBCCDDEEFF0237 /* SignInMotion.swift */; };
+		A1010238AABBCCDDEEFF0238 /* SignInProduct.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011238AABBCCDDEEFF0238 /* SignInProduct.swift */; };
+		A1010239AABBCCDDEEFF0239 /* SignInStrings.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011239AABBCCDDEEFF0239 /* SignInStrings.swift */; };
+		A1010240AABBCCDDEEFF0240 /* SignInUiState.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011240AABBCCDDEEFF0240 /* SignInUiState.swift */; };
+		A1010241AABBCCDDEEFF0241 /* SignInView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011241AABBCCDDEEFF0241 /* SignInView.swift */; };
+		A1010242AABBCCDDEEFF0242 /* SignInViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011242AABBCCDDEEFF0242 /* SignInViewModel.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -41,6 +62,27 @@
 		A1011023AABBCCDDEEFF0023 /* Pretendard-LICENSE.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "Pretendard-LICENSE.txt"; sourceTree = "<group>"; };
 		A1011024AABBCCDDEEFF0024 /* SpaceGrotesk-LICENSE.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "SpaceGrotesk-LICENSE.txt"; sourceTree = "<group>"; };
 		FEA9D4AD37B8EF9BE110840A /* Salect.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Salect.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		A1011201AABBCCDDEEFF0201 /* SocialSignInClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SocialSignInClient.swift; sourceTree = "<group>"; };
+		A1011202AABBCCDDEEFF0202 /* SocialSignInProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SocialSignInProvider.swift; sourceTree = "<group>"; };
+		A1011203AABBCCDDEEFF0203 /* SocialSignInResult.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SocialSignInResult.swift; sourceTree = "<group>"; };
+		A1011204AABBCCDDEEFF0204 /* UnconnectedSocialSignInClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UnconnectedSocialSignInClient.swift; sourceTree = "<group>"; };
+		A1011208AABBCCDDEEFF0208 /* SalectEntrance.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SalectEntrance.swift; sourceTree = "<group>"; };
+		A1011209AABBCCDDEEFF0209 /* SalectEntranceModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SalectEntranceModifier.swift; sourceTree = "<group>"; };
+		A1011211AABBCCDDEEFF0211 /* SalectProductImage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SalectProductImage.swift; sourceTree = "<group>"; };
+		A1011212AABBCCDDEEFF0212 /* SalectToast.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SalectToast.swift; sourceTree = "<group>"; };
+		A1011213AABBCCDDEEFF0213 /* ViewExtensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewExtensions.swift; sourceTree = "<group>"; };
+		A1011217AABBCCDDEEFF0217 /* NavigationAction.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavigationAction.swift; sourceTree = "<group>"; };
+		A1011232AABBCCDDEEFF0232 /* SignInAction.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignInAction.swift; sourceTree = "<group>"; };
+		A1011233AABBCCDDEEFF0233 /* SignInButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignInButton.swift; sourceTree = "<group>"; };
+		A1011234AABBCCDDEEFF0234 /* SignInEvent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignInEvent.swift; sourceTree = "<group>"; };
+		A1011235AABBCCDDEEFF0235 /* SignInGalleryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignInGalleryView.swift; sourceTree = "<group>"; };
+		A1011236AABBCCDDEEFF0236 /* SignInLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignInLayout.swift; sourceTree = "<group>"; };
+		A1011237AABBCCDDEEFF0237 /* SignInMotion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignInMotion.swift; sourceTree = "<group>"; };
+		A1011238AABBCCDDEEFF0238 /* SignInProduct.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignInProduct.swift; sourceTree = "<group>"; };
+		A1011239AABBCCDDEEFF0239 /* SignInStrings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignInStrings.swift; sourceTree = "<group>"; };
+		A1011240AABBCCDDEEFF0240 /* SignInUiState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignInUiState.swift; sourceTree = "<group>"; };
+		A1011241AABBCCDDEEFF0241 /* SignInView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignInView.swift; sourceTree = "<group>"; };
+		A1011242AABBCCDDEEFF0242 /* SignInViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignInViewModel.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -62,6 +104,7 @@
 				A1011003AABBCCDDEEFF0003 /* GreetingViewModel.swift */,
 				A1011004AABBCCDDEEFF0004 /* Assets.xcassets */,
 				A1011006AABBCCDDEEFF0006 /* Info.plist */,
+				A1012201AABBCCDDEEFF0201 /* Auth */,
 				A1012001AABBCCDDEEFF0001 /* Presentation */,
 				A1012003AABBCCDDEEFF0003 /* Resources */,
 				A1012000AABBCCDDEEFF0000 /* Preview Content */,
@@ -88,6 +131,9 @@
 		A1012001AABBCCDDEEFF0001 /* Presentation */ = {
 			isa = PBXGroup;
 			children = (
+				A1012202AABBCCDDEEFF0202 /* Component */,
+				A1012204AABBCCDDEEFF0204 /* Navigation */,
+				A1012206AABBCCDDEEFF0206 /* SignIn */,
 				A1012002AABBCCDDEEFF0002 /* Theme */,
 			);
 			path = Presentation;
@@ -139,6 +185,55 @@
 				1030E2EB8EFBD5F27A20D64D /* iosApp */,
 				7332ACCB08708982CBFABD2D /* Products */,
 			);
+			sourceTree = "<group>";
+		};
+		A1012201AABBCCDDEEFF0201 /* Auth */ = {
+			isa = PBXGroup;
+			children = (
+				A1011201AABBCCDDEEFF0201 /* SocialSignInClient.swift */,
+				A1011202AABBCCDDEEFF0202 /* SocialSignInProvider.swift */,
+				A1011203AABBCCDDEEFF0203 /* SocialSignInResult.swift */,
+				A1011204AABBCCDDEEFF0204 /* UnconnectedSocialSignInClient.swift */,
+			);
+			path = Auth;
+			sourceTree = "<group>";
+		};
+		A1012202AABBCCDDEEFF0202 /* Component */ = {
+			isa = PBXGroup;
+			children = (
+				A1011208AABBCCDDEEFF0208 /* SalectEntrance.swift */,
+				A1011209AABBCCDDEEFF0209 /* SalectEntranceModifier.swift */,
+				A1011211AABBCCDDEEFF0211 /* SalectProductImage.swift */,
+				A1011212AABBCCDDEEFF0212 /* SalectToast.swift */,
+				A1011213AABBCCDDEEFF0213 /* ViewExtensions.swift */,
+			);
+			path = Component;
+			sourceTree = "<group>";
+		};
+		A1012204AABBCCDDEEFF0204 /* Navigation */ = {
+			isa = PBXGroup;
+			children = (
+				A1011217AABBCCDDEEFF0217 /* NavigationAction.swift */,
+			);
+			path = Navigation;
+			sourceTree = "<group>";
+		};
+		A1012206AABBCCDDEEFF0206 /* SignIn */ = {
+			isa = PBXGroup;
+			children = (
+				A1011232AABBCCDDEEFF0232 /* SignInAction.swift */,
+				A1011233AABBCCDDEEFF0233 /* SignInButton.swift */,
+				A1011234AABBCCDDEEFF0234 /* SignInEvent.swift */,
+				A1011235AABBCCDDEEFF0235 /* SignInGalleryView.swift */,
+				A1011236AABBCCDDEEFF0236 /* SignInLayout.swift */,
+				A1011237AABBCCDDEEFF0237 /* SignInMotion.swift */,
+				A1011238AABBCCDDEEFF0238 /* SignInProduct.swift */,
+				A1011239AABBCCDDEEFF0239 /* SignInStrings.swift */,
+				A1011240AABBCCDDEEFF0240 /* SignInUiState.swift */,
+				A1011241AABBCCDDEEFF0241 /* SignInView.swift */,
+				A1011242AABBCCDDEEFF0242 /* SignInViewModel.swift */,
+			);
+			path = SignIn;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -248,6 +343,27 @@
 				A1010011AABBCCDDEEFF0011 /* SalectTypography.swift in Sources */,
 				A1010012AABBCCDDEEFF0012 /* TextExtensions.swift in Sources */,
 				A1010013AABBCCDDEEFF0013 /* SalectSpacing.swift in Sources */,
+				A1010201AABBCCDDEEFF0201 /* SocialSignInClient.swift in Sources */,
+				A1010202AABBCCDDEEFF0202 /* SocialSignInProvider.swift in Sources */,
+				A1010203AABBCCDDEEFF0203 /* SocialSignInResult.swift in Sources */,
+				A1010204AABBCCDDEEFF0204 /* UnconnectedSocialSignInClient.swift in Sources */,
+				A1010208AABBCCDDEEFF0208 /* SalectEntrance.swift in Sources */,
+				A1010209AABBCCDDEEFF0209 /* SalectEntranceModifier.swift in Sources */,
+				A1010211AABBCCDDEEFF0211 /* SalectProductImage.swift in Sources */,
+				A1010212AABBCCDDEEFF0212 /* SalectToast.swift in Sources */,
+				A1010213AABBCCDDEEFF0213 /* ViewExtensions.swift in Sources */,
+				A1010217AABBCCDDEEFF0217 /* NavigationAction.swift in Sources */,
+				A1010232AABBCCDDEEFF0232 /* SignInAction.swift in Sources */,
+				A1010233AABBCCDDEEFF0233 /* SignInButton.swift in Sources */,
+				A1010234AABBCCDDEEFF0234 /* SignInEvent.swift in Sources */,
+				A1010235AABBCCDDEEFF0235 /* SignInGalleryView.swift in Sources */,
+				A1010236AABBCCDDEEFF0236 /* SignInLayout.swift in Sources */,
+				A1010237AABBCCDDEEFF0237 /* SignInMotion.swift in Sources */,
+				A1010238AABBCCDDEEFF0238 /* SignInProduct.swift in Sources */,
+				A1010239AABBCCDDEEFF0239 /* SignInStrings.swift in Sources */,
+				A1010240AABBCCDDEEFF0240 /* SignInUiState.swift in Sources */,
+				A1010241AABBCCDDEEFF0241 /* SignInView.swift in Sources */,
+				A1010242AABBCCDDEEFF0242 /* SignInViewModel.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
