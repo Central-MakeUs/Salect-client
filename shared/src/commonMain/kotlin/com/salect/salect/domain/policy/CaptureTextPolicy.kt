@@ -14,7 +14,7 @@ import kotlin.math.abs
  *   실제 상세 캡처로 맞추기 전의 1차 규칙이다.
  */
 class CaptureTextPolicy {
-    private data class Row(val text: String, val left: Int, val top: Int, val bottom: Int) {
+    private data class Row(val text: String, val left: Int, val top: Int, val right: Int, val bottom: Int) {
         val height: Int
             get() = bottom - top
 
@@ -42,6 +42,7 @@ class CaptureTextPolicy {
                 text = group.sortedBy { it.left }.joinToString(" ") { it.text.trim() },
                 left = group.minOf { it.left },
                 top = group.minOf { it.top },
+                right = group.maxOf { it.right },
                 bottom = group.maxOf { it.bottom }
             )
         }
@@ -144,6 +145,19 @@ class CaptureTextPolicy {
             if (isSyllable(joined.substringAfterLast(' ')) || isNextSplit) joined + next else "$joined $next"
         }
 
+    /**
+     * 무신사가 줄인 상품명 끝을 "..."으로 통일한다. OCR은 같은 표기를 "..", ".…", "."처럼 다르게 읽는다.
+     * 점 하나는 원래 마침표일 수 있어, 둘째 줄이 칸 너비를 거의 채운 경우만 줄어든 이름으로 본다.
+     */
+    private fun toLikedName(nameRows: List<Row>, columnWidth: Int): String {
+        val name = joinWrapped(nameRows.map { it.text })
+        val tail = NAME_TAIL_DOTS.find(name)?.value.orEmpty()
+        val isFilled = nameRows.size > 1 && nameRows.last().right % columnWidth >= columnWidth * MIN_FILLED_RATIO
+        val isShortened = tail.count { it == '.' } > 1 || '…' in tail || (tail.isNotEmpty() && isFilled)
+
+        return if (isShortened) name.dropLast(tail.length) + ELLIPSIS else name
+    }
+
     /** 상단 탭과 카테고리 줄은 칸 글자와 왼쪽 끝이 비슷해 미리 뺀다. 화면 아래에도 "전체"가 있어 왼쪽 끝 것만 본다. */
     private fun withoutHeader(text: RecognizedText): List<RecognizedLine> {
         val headerBottom = text.lines
@@ -187,7 +201,7 @@ class CaptureTextPolicy {
 
         // 브랜드가 없으면 칸 위쪽이 잘린 것이라 상품명도 일부일 수 있다. 직접 입력받는다.
         return CapturedProduct(
-            name = if (hasBrand) joinWrapped(titles.drop(1).map { it.text }) else null,
+            name = if (hasBrand) toLikedName(titles.drop(1), imageWidth / LIKED_LIST_COLUMNS) else null,
             brand = if (hasBrand) titles.first().text else null,
             salePrice = pricesIn(priceRow.text).last(),
             displayedDiscountRate = DISCOUNT_RATE.find(priceRow.text)?.let { it.groupValues[1].toInt() },
@@ -229,7 +243,7 @@ class CaptureTextPolicy {
                 priceRows.map { Triple(it, column, toLikedProduct(rows, it, text.imageWidth)) } +
                     cellsWithoutPrice(rows, used, text.imageWidth).map { cell ->
                         val product = CapturedProduct(
-                            name = joinWrapped(cell.drop(1).map { it.text }),
+                            name = toLikedName(cell.drop(1), columnWidth),
                             brand = cell.first().text,
                             salePrice = null,
                             displayedDiscountRate = null,
@@ -294,6 +308,13 @@ class CaptureTextPolicy {
         const val MIN_BRAND_GAP_RATIO = 0.84
 
         const val MAX_GRID_ROW_RATIO = 4
+
+        /** 줄어든 상품명의 오른쪽 끝은 칸 너비의 85~93%에 있다. 점을 덜 읽으면 조금 짧아진다. */
+        const val MIN_FILLED_RATIO = 0.82
+
+        const val ELLIPSIS = "..."
+
+        val NAME_TAIL_DOTS = Regex("[.…][.… ]*$")
 
         val ONE_SYLLABLE_WORDS = setOf("백", "톱", "탑", "캡", "햇", "진", "숄", "팩", "힐")
 

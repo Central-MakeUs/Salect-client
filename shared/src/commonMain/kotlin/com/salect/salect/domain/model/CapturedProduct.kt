@@ -2,6 +2,7 @@ package com.salect.salect.domain.model
 
 /** 캡처에서 읽은 상품 정보. 읽지 못한 값은 null이다. */
 data class CapturedProduct(
+    /** 무신사가 줄여 보여 준 이름은 "..."으로 끝난다. 서버가 이 표기로 줄어든 이름인지 판단한다. */
     val name: String?,
     val brand: String?,
     val salePrice: Long?,
@@ -12,8 +13,4 @@ data class CapturedProduct(
     /** 상품명이나 판매가를 온전히 못 읽어 사용자가 직접 입력해야 하는지 (7-1장) */
     val isInputRequired: Boolean
         get() = name == null || isNamePartial || salePrice == null
-
-    /** 화면에서 상품명 끝이 "..."로 잘렸는지. 잘린 이름은 온전한 이름이 아니므로 나중에 채워야 한다. */
-    val isNameTruncated: Boolean
-        get() = name?.trimEnd()?.let { it.endsWith("..") || it.endsWith("…") } ?: false
 }

@@ -35,6 +35,16 @@ class CaptureTextPolicyTest {
     private fun product(name: String?, price: Long, rate: Int? = null, brand: String? = "브라운야드") =
         CapturedProduct(name, brand, price, rate)
 
+    /** 와기 상품의 상품명 둘째 줄만 바꿔 읽은 이름 */
+    private fun likedName(secondLine: String, right: Int): String? {
+        val text = EllipsisLikedListCaptures.withMissedLine
+        val lines = text.lines.map { line ->
+            if (line.text.startsWith("Architect Pants")) line.copy(text = secondLine, right = right) else line
+        }
+
+        return policy.parse(text.copy(lines = lines)).first { it.brand == "와기" }.name
+    }
+
     @Test
     fun `할인 상품은 할인율 뒤의 금액을 판매가로 읽는다`() {
         val product = parseDetail(
@@ -198,11 +208,20 @@ class CaptureTextPolicyTest {
     }
 
     @Test
-    fun `끝이 잘린 상품명을 구분한다`() {
-        assertTrue(product("남성 코듀로이 유...", 269_000).isNameTruncated)
-        assertTrue(product("남성 코듀로이 유…", 269_000).isNameTruncated)
-        assertFalse(knit.isNameTruncated)
-        assertFalse(product(null, 269_000).isNameTruncated)
+    fun `무신사가 줄인 상품명은 점을 어떻게 읽어도 점 세 개로 끝난다`() {
+        listOf("(C.", "(C..", "(C...", "(C…", "(C.…", "(C. ..").forEach { tail ->
+            assertEquals("Flannel Wool Architect Pants (C...", likedName("Architect Pants $tail", right = 744))
+        }
+    }
+
+    @Test
+    fun `칸을 채우지 않은 줄 끝의 마침표는 원래 이름으로 둔다`() {
+        assertEquals("Flannel Wool Pants No.", likedName("Pants No.", right = 600))
+    }
+
+    @Test
+    fun `점이 없으면 칸을 채운 이름에도 점을 붙이지 않는다`() {
+        assertEquals("Flannel Wool HM00509KT1016 5", likedName("HM00509KT1016 5", right = 744))
     }
 
     @Test
@@ -294,19 +313,19 @@ class CaptureTextPolicyTest {
 
     @Test
     fun `사진 위의 할인 배지를 브랜드로 읽지 않는다`() {
-        // "아들리에"와 끝의 점 개수는 OCR이 읽은 그대로다.
+        // "아들리에"와 "Standard f"는 OCR이 읽은 그대로다. 화면에는 "아틀리에", "Standard fl..."이다.
         assertEquals(
             listOf(
-                product("[AW] Santiago Slacks Standard f..", 178_000, brand = "어나더 오피스"),
-                product("울 솔로텍스 멀티 플리 티드 팬츠 (CHARCO.…", 138_600, 30, brand = "아들리에 델디오"),
-                product("[AW] Santiago Slacks flexible 30L..", 178_000, brand = "어나더 오피스")
+                product("[AW] Santiago Slacks Standard f...", 178_000, brand = "어나더 오피스"),
+                product("울 솔로텍스 멀티 플리 티드 팬츠 (CHARCO...", 138_600, 30, brand = "아들리에 델디오"),
+                product("[AW] Santiago Slacks flexible 30L...", 178_000, brand = "어나더 오피스")
             ),
             policy.parse(EllipsisLikedListCaptures.withBadge)
         )
         assertEquals(
             listOf(
-                product("SUMMER WOOL CLASSIC TROUSE.", 193_680, 28, brand = "비헤비어"),
-                product("Flannel Wool Architect Pants (C.", 238_000, brand = "와기"),
+                product("SUMMER WOOL CLASSIC TROUSE...", 193_680, 28, brand = "비헤비어"),
+                product("Flannel Wool Architect Pants (C...", 238_000, brand = "와기"),
                 CapturedProduct("칠랙스 폭스 후드 티셔", "메종 키츠네", 117_000, 73, isNamePartial = true)
             ),
             policy.parse(EllipsisLikedListCaptures.withMissedLine)
