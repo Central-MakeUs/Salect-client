@@ -153,17 +153,21 @@ class CaptureTextPolicy {
         return text.lines.filter { it.top >= headerBottom }
     }
 
-    /** 두 줄 사이가 한 줄이 더 들어갈 만큼 벌어졌는지. OCR은 "랙"처럼 한 글자만 있는 줄을 자주 놓친다. */
-    private fun isLineMissing(upper: Row, lower: Row, priceRow: Row): Boolean =
-        lower.top - upper.bottom > priceRow.height
+    /** 상품명과 판매가 사이가 한 줄이 더 들어갈 만큼 벌어졌는지. OCR은 "랙"처럼 한 글자만 있는 줄을 자주 놓친다. */
+    private fun isLineMissing(nameRow: Row, priceRow: Row): Boolean =
+        priceRow.top - nameRow.bottom > priceRow.height
 
-    /** 판매가 위에 왼쪽 끝을 맞춰 있는 줄을 위에서 아래 순서로 모은다. 중간에 한 줄을 놓쳐도 이어서 모은다. */
+    /**
+     * 판매가 위에 왼쪽 끝을 맞춰 있는 줄을 위에서 아래 순서로 모은다. 판매가 바로 위 한 줄은 놓쳐도 이어서 모은다.
+     * 브랜드 위의 "결산 빅세일" 같은 사진 배지도 한 줄 거리에 있어, 다른 줄 사이가 벌어지면 멈춘다.
+     */
     private fun cellRowsAbove(rows: List<Row>, priceRow: Row, imageWidth: Int): List<Row> {
         val cell = mutableListOf(priceRow)
 
         for (row in rows.filter { it.center < priceRow.center }.asReversed()) {
             val isAligned = abs(row.left - priceRow.left) <= imageWidth * MAX_LEFT_DRIFT
-            val isNear = cell.last().top - row.bottom <= priceRow.height * MAX_CELL_GAP_RATIO
+            val maxGap = priceRow.height * (if (cell.size == 1) MAX_PRICE_GAP_RATIO else MAX_TITLE_GAP_RATIO)
+            val isNear = cell.last().top - row.bottom <= maxGap
 
             if (!isAligned || !isNear) break
             cell.add(row)
@@ -173,12 +177,10 @@ class CaptureTextPolicy {
 
     private fun toLikedProduct(rows: List<Row>, priceRow: Row, imageWidth: Int): CapturedProduct {
         val titles = cellRowsAbove(rows, priceRow, imageWidth)
-        val hasMissingLine = (titles + priceRow).zipWithNext().any { (upper, lower) ->
-            isLineMissing(upper, lower, priceRow)
-        }
+        val hasMissingLine = titles.isNotEmpty() && isLineMissing(titles.last(), priceRow)
         // 브랜드와 상품명 사이는 상품명끼리의 줄 간격보다 넓다. 판매가 위에서 한 줄을 놓쳤으면 그만큼 간격을 줄여 비교한다.
         val hasBrand = titles.size > 1 && (priceRow.center - titles.last().center).let { gap ->
-            val priceGap = if (isLineMissing(titles.last(), priceRow, priceRow)) gap / MISSING_LINE_GAP_RATIO else gap.toDouble()
+            val priceGap = if (hasMissingLine) gap / MISSING_LINE_GAP_RATIO else gap.toDouble()
 
             titles[1].center - titles[0].center > priceGap * MIN_BRAND_GAP_RATIO
         }
@@ -276,8 +278,11 @@ class CaptureTextPolicy {
 
         const val MAX_LEFT_DRIFT = 0.006
 
-        /** 한 줄을 놓친 칸의 줄 사이는 판매가 높이의 약 2.1배, 칸과 칸 사이는 4배 이상이다. */
-        const val MAX_CELL_GAP_RATIO = 2.5
+        /** 상품명 둘째 줄을 놓치면 판매가까지의 간격이 판매가 높이의 약 2.1배, 칸과 칸 사이는 4배 이상이다. */
+        const val MAX_PRICE_GAP_RATIO = 2.5
+
+        /** 브랜드와 상품명 사이는 판매가 높이의 약 0.8배, 사진 배지와 브랜드 사이는 약 2배다. */
+        const val MAX_TITLE_GAP_RATIO = 1.0
 
         /** 상품명과 좋아요 수 사이에는 판매가 한 줄이 있어, 상품명 높이의 약 2.8배다. */
         const val MAX_LIKE_COUNT_GAP_RATIO = 4

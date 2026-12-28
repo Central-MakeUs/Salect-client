@@ -291,4 +291,25 @@ class CaptureTextPolicyTest {
 
         assertTrue(products.groupingBy { it }.eachCount().containsValue(2))
     }
+
+    @Test
+    fun `사진 위의 할인 배지를 브랜드로 읽지 않는다`() {
+        // "아들리에"와 끝의 점 개수는 OCR이 읽은 그대로다.
+        assertEquals(
+            listOf(
+                product("[AW] Santiago Slacks Standard f..", 178_000, brand = "어나더 오피스"),
+                product("울 솔로텍스 멀티 플리 티드 팬츠 (CHARCO.…", 138_600, 30, brand = "아들리에 델디오"),
+                product("[AW] Santiago Slacks flexible 30L..", 178_000, brand = "어나더 오피스")
+            ),
+            policy.parse(EllipsisLikedListCaptures.withBadge)
+        )
+        assertEquals(
+            listOf(
+                product("SUMMER WOOL CLASSIC TROUSE.", 193_680, 28, brand = "비헤비어"),
+                product("Flannel Wool Architect Pants (C.", 238_000, brand = "와기"),
+                CapturedProduct("칠랙스 폭스 후드 티셔", "메종 키츠네", 117_000, 73, isNamePartial = true)
+            ),
+            policy.parse(EllipsisLikedListCaptures.withMissedLine)
+        )
+    }
 }
