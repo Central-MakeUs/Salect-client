@@ -14,9 +14,6 @@ only_rules:
 excluded:
   - build
   - DerivedData
-  # KMP 템플릿 샘플. 첫 화면을 만들며 파일을 지울 때 이 두 줄도 지운다(2장).
-  - iosApp/ContentView.swift
-  - iosApp/GreetingViewModel.swift
 
 # 4장: 파일명은 대표 타입명과 같게
 file_name:

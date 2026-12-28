@@ -10,6 +10,13 @@
 		<string>Pretendard-Medium.otf</string>
 		<string>SpaceGrotesk-Medium.otf</string>
 	</array>
+	<key>UILaunchScreen</key>
+	<dict>
+		<key>UIColorName</key>
+		<string>LaunchBackground</string>
+		<key>UIImageName</key>
+		<string>LogoOnDark</string>
+	</dict>
 	<key>UIUserInterfaceStyle</key>
 	<string>Light</string>
 </dict>

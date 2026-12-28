@@ -7,9 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		A1010001AABBCCDDEEFF0001 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011001AABBCCDDEEFF0001 /* ContentView.swift */; };
 		A1010002AABBCCDDEEFF0002 /* iOSApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011002AABBCCDDEEFF0002 /* iOSApp.swift */; };
-		A1010003AABBCCDDEEFF0003 /* GreetingViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011003AABBCCDDEEFF0003 /* GreetingViewModel.swift */; };
 		A1010004AABBCCDDEEFF0004 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A1011004AABBCCDDEEFF0004 /* Assets.xcassets */; };
 		A1010005AABBCCDDEEFF0005 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A1011005AABBCCDDEEFF0005 /* Preview Assets.xcassets */; };
 		A1010010AABBCCDDEEFF0010 /* SalectColors.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011010AABBCCDDEEFF0010 /* SalectColors.swift */; };
@@ -25,12 +23,33 @@
 		A1010202AABBCCDDEEFF0202 /* SocialSignInProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011202AABBCCDDEEFF0202 /* SocialSignInProvider.swift */; };
 		A1010203AABBCCDDEEFF0203 /* SocialSignInResult.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011203AABBCCDDEEFF0203 /* SocialSignInResult.swift */; };
 		A1010204AABBCCDDEEFF0204 /* UnconnectedSocialSignInClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011204AABBCCDDEEFF0204 /* UnconnectedSocialSignInClient.swift */; };
+		A1010205AABBCCDDEEFF0205 /* NavigationStackCompat.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011205AABBCCDDEEFF0205 /* NavigationStackCompat.swift */; };
+		A1010206AABBCCDDEEFF0206 /* SalectActionButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011206AABBCCDDEEFF0206 /* SalectActionButton.swift */; };
+		A1010207AABBCCDDEEFF0207 /* SalectBudgetMeter.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011207AABBCCDDEEFF0207 /* SalectBudgetMeter.swift */; };
 		A1010208AABBCCDDEEFF0208 /* SalectEntrance.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011208AABBCCDDEEFF0208 /* SalectEntrance.swift */; };
 		A1010209AABBCCDDEEFF0209 /* SalectEntranceModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011209AABBCCDDEEFF0209 /* SalectEntranceModifier.swift */; };
+		A1010210AABBCCDDEEFF0210 /* SalectPriceFormatter.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011210AABBCCDDEEFF0210 /* SalectPriceFormatter.swift */; };
 		A1010211AABBCCDDEEFF0211 /* SalectProductImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011211AABBCCDDEEFF0211 /* SalectProductImage.swift */; };
 		A1010212AABBCCDDEEFF0212 /* SalectToast.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011212AABBCCDDEEFF0212 /* SalectToast.swift */; };
 		A1010213AABBCCDDEEFF0213 /* ViewExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011213AABBCCDDEEFF0213 /* ViewExtensions.swift */; };
+		A1010214AABBCCDDEEFF0214 /* EntryStrings.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011214AABBCCDDEEFF0214 /* EntryStrings.swift */; };
+		A1010215AABBCCDDEEFF0215 /* EntryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011215AABBCCDDEEFF0215 /* EntryView.swift */; };
+		A1010216AABBCCDDEEFF0216 /* AppRootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011216AABBCCDDEEFF0216 /* AppRootView.swift */; };
 		A1010217AABBCCDDEEFF0217 /* NavigationAction.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011217AABBCCDDEEFF0217 /* NavigationAction.swift */; };
+		A1010218AABBCCDDEEFF0218 /* Route.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011218AABBCCDDEEFF0218 /* Route.swift */; };
+		A1010219AABBCCDDEEFF0219 /* OnboardingAction.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011219AABBCCDDEEFF0219 /* OnboardingAction.swift */; };
+		A1010220AABBCCDDEEFF0220 /* OnboardingEvent.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011220AABBCCDDEEFF0220 /* OnboardingEvent.swift */; };
+		A1010221AABBCCDDEEFF0221 /* OnboardingLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011221AABBCCDDEEFF0221 /* OnboardingLayout.swift */; };
+		A1010222AABBCCDDEEFF0222 /* OnboardingMessageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011222AABBCCDDEEFF0222 /* OnboardingMessageView.swift */; };
+		A1010223AABBCCDDEEFF0223 /* OnboardingMotion.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011223AABBCCDDEEFF0223 /* OnboardingMotion.swift */; };
+		A1010224AABBCCDDEEFF0224 /* OnboardingPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011224AABBCCDDEEFF0224 /* OnboardingPage.swift */; };
+		A1010225AABBCCDDEEFF0225 /* OnboardingRealView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011225AABBCCDDEEFF0225 /* OnboardingRealView.swift */; };
+		A1010226AABBCCDDEEFF0226 /* OnboardingSample.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011226AABBCCDDEEFF0226 /* OnboardingSample.swift */; };
+		A1010227AABBCCDDEEFF0227 /* OnboardingSelectView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011227AABBCCDDEEFF0227 /* OnboardingSelectView.swift */; };
+		A1010228AABBCCDDEEFF0228 /* OnboardingStrings.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011228AABBCCDDEEFF0228 /* OnboardingStrings.swift */; };
+		A1010229AABBCCDDEEFF0229 /* OnboardingUiState.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011229AABBCCDDEEFF0229 /* OnboardingUiState.swift */; };
+		A1010230AABBCCDDEEFF0230 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011230AABBCCDDEEFF0230 /* OnboardingView.swift */; };
+		A1010231AABBCCDDEEFF0231 /* OnboardingViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011231AABBCCDDEEFF0231 /* OnboardingViewModel.swift */; };
 		A1010232AABBCCDDEEFF0232 /* SignInAction.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011232AABBCCDDEEFF0232 /* SignInAction.swift */; };
 		A1010233AABBCCDDEEFF0233 /* SignInButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011233AABBCCDDEEFF0233 /* SignInButton.swift */; };
 		A1010234AABBCCDDEEFF0234 /* SignInEvent.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011234AABBCCDDEEFF0234 /* SignInEvent.swift */; };
@@ -46,9 +65,7 @@
 
 /* Begin PBXFileReference section */
 		A1011000AABBCCDDEEFF0000 /* Config.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config.xcconfig; sourceTree = "<group>"; };
-		A1011001AABBCCDDEEFF0001 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		A1011002AABBCCDDEEFF0002 /* iOSApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = iOSApp.swift; sourceTree = "<group>"; };
-		A1011003AABBCCDDEEFF0003 /* GreetingViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GreetingViewModel.swift; sourceTree = "<group>"; };
 		A1011004AABBCCDDEEFF0004 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		A1011005AABBCCDDEEFF0005 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
 		A1011006AABBCCDDEEFF0006 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
@@ -66,12 +83,33 @@
 		A1011202AABBCCDDEEFF0202 /* SocialSignInProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SocialSignInProvider.swift; sourceTree = "<group>"; };
 		A1011203AABBCCDDEEFF0203 /* SocialSignInResult.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SocialSignInResult.swift; sourceTree = "<group>"; };
 		A1011204AABBCCDDEEFF0204 /* UnconnectedSocialSignInClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UnconnectedSocialSignInClient.swift; sourceTree = "<group>"; };
+		A1011205AABBCCDDEEFF0205 /* NavigationStackCompat.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavigationStackCompat.swift; sourceTree = "<group>"; };
+		A1011206AABBCCDDEEFF0206 /* SalectActionButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SalectActionButton.swift; sourceTree = "<group>"; };
+		A1011207AABBCCDDEEFF0207 /* SalectBudgetMeter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SalectBudgetMeter.swift; sourceTree = "<group>"; };
 		A1011208AABBCCDDEEFF0208 /* SalectEntrance.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SalectEntrance.swift; sourceTree = "<group>"; };
 		A1011209AABBCCDDEEFF0209 /* SalectEntranceModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SalectEntranceModifier.swift; sourceTree = "<group>"; };
+		A1011210AABBCCDDEEFF0210 /* SalectPriceFormatter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SalectPriceFormatter.swift; sourceTree = "<group>"; };
 		A1011211AABBCCDDEEFF0211 /* SalectProductImage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SalectProductImage.swift; sourceTree = "<group>"; };
 		A1011212AABBCCDDEEFF0212 /* SalectToast.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SalectToast.swift; sourceTree = "<group>"; };
 		A1011213AABBCCDDEEFF0213 /* ViewExtensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewExtensions.swift; sourceTree = "<group>"; };
+		A1011214AABBCCDDEEFF0214 /* EntryStrings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EntryStrings.swift; sourceTree = "<group>"; };
+		A1011215AABBCCDDEEFF0215 /* EntryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EntryView.swift; sourceTree = "<group>"; };
+		A1011216AABBCCDDEEFF0216 /* AppRootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppRootView.swift; sourceTree = "<group>"; };
 		A1011217AABBCCDDEEFF0217 /* NavigationAction.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavigationAction.swift; sourceTree = "<group>"; };
+		A1011218AABBCCDDEEFF0218 /* Route.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Route.swift; sourceTree = "<group>"; };
+		A1011219AABBCCDDEEFF0219 /* OnboardingAction.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingAction.swift; sourceTree = "<group>"; };
+		A1011220AABBCCDDEEFF0220 /* OnboardingEvent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingEvent.swift; sourceTree = "<group>"; };
+		A1011221AABBCCDDEEFF0221 /* OnboardingLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingLayout.swift; sourceTree = "<group>"; };
+		A1011222AABBCCDDEEFF0222 /* OnboardingMessageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingMessageView.swift; sourceTree = "<group>"; };
+		A1011223AABBCCDDEEFF0223 /* OnboardingMotion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingMotion.swift; sourceTree = "<group>"; };
+		A1011224AABBCCDDEEFF0224 /* OnboardingPage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingPage.swift; sourceTree = "<group>"; };
+		A1011225AABBCCDDEEFF0225 /* OnboardingRealView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingRealView.swift; sourceTree = "<group>"; };
+		A1011226AABBCCDDEEFF0226 /* OnboardingSample.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingSample.swift; sourceTree = "<group>"; };
+		A1011227AABBCCDDEEFF0227 /* OnboardingSelectView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingSelectView.swift; sourceTree = "<group>"; };
+		A1011228AABBCCDDEEFF0228 /* OnboardingStrings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingStrings.swift; sourceTree = "<group>"; };
+		A1011229AABBCCDDEEFF0229 /* OnboardingUiState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingUiState.swift; sourceTree = "<group>"; };
+		A1011230AABBCCDDEEFF0230 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
+		A1011231AABBCCDDEEFF0231 /* OnboardingViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingViewModel.swift; sourceTree = "<group>"; };
 		A1011232AABBCCDDEEFF0232 /* SignInAction.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignInAction.swift; sourceTree = "<group>"; };
 		A1011233AABBCCDDEEFF0233 /* SignInButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignInButton.swift; sourceTree = "<group>"; };
 		A1011234AABBCCDDEEFF0234 /* SignInEvent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignInEvent.swift; sourceTree = "<group>"; };
@@ -99,9 +137,7 @@
 		1030E2EB8EFBD5F27A20D64D /* iosApp */ = {
 			isa = PBXGroup;
 			children = (
-				A1011001AABBCCDDEEFF0001 /* ContentView.swift */,
 				A1011002AABBCCDDEEFF0002 /* iOSApp.swift */,
-				A1011003AABBCCDDEEFF0003 /* GreetingViewModel.swift */,
 				A1011004AABBCCDDEEFF0004 /* Assets.xcassets */,
 				A1011006AABBCCDDEEFF0006 /* Info.plist */,
 				A1012201AABBCCDDEEFF0201 /* Auth */,
@@ -132,7 +168,9 @@
 			isa = PBXGroup;
 			children = (
 				A1012202AABBCCDDEEFF0202 /* Component */,
+				A1012203AABBCCDDEEFF0203 /* Entry */,
 				A1012204AABBCCDDEEFF0204 /* Navigation */,
+				A1012205AABBCCDDEEFF0205 /* Onboarding */,
 				A1012206AABBCCDDEEFF0206 /* SignIn */,
 				A1012002AABBCCDDEEFF0002 /* Theme */,
 			);
@@ -201,8 +239,12 @@
 		A1012202AABBCCDDEEFF0202 /* Component */ = {
 			isa = PBXGroup;
 			children = (
+				A1011205AABBCCDDEEFF0205 /* NavigationStackCompat.swift */,
+				A1011206AABBCCDDEEFF0206 /* SalectActionButton.swift */,
+				A1011207AABBCCDDEEFF0207 /* SalectBudgetMeter.swift */,
 				A1011208AABBCCDDEEFF0208 /* SalectEntrance.swift */,
 				A1011209AABBCCDDEEFF0209 /* SalectEntranceModifier.swift */,
+				A1011210AABBCCDDEEFF0210 /* SalectPriceFormatter.swift */,
 				A1011211AABBCCDDEEFF0211 /* SalectProductImage.swift */,
 				A1011212AABBCCDDEEFF0212 /* SalectToast.swift */,
 				A1011213AABBCCDDEEFF0213 /* ViewExtensions.swift */,
@@ -210,12 +252,43 @@
 			path = Component;
 			sourceTree = "<group>";
 		};
+		A1012203AABBCCDDEEFF0203 /* Entry */ = {
+			isa = PBXGroup;
+			children = (
+				A1011214AABBCCDDEEFF0214 /* EntryStrings.swift */,
+				A1011215AABBCCDDEEFF0215 /* EntryView.swift */,
+			);
+			path = Entry;
+			sourceTree = "<group>";
+		};
 		A1012204AABBCCDDEEFF0204 /* Navigation */ = {
 			isa = PBXGroup;
 			children = (
+				A1011216AABBCCDDEEFF0216 /* AppRootView.swift */,
 				A1011217AABBCCDDEEFF0217 /* NavigationAction.swift */,
+				A1011218AABBCCDDEEFF0218 /* Route.swift */,
 			);
 			path = Navigation;
+			sourceTree = "<group>";
+		};
+		A1012205AABBCCDDEEFF0205 /* Onboarding */ = {
+			isa = PBXGroup;
+			children = (
+				A1011219AABBCCDDEEFF0219 /* OnboardingAction.swift */,
+				A1011220AABBCCDDEEFF0220 /* OnboardingEvent.swift */,
+				A1011221AABBCCDDEEFF0221 /* OnboardingLayout.swift */,
+				A1011222AABBCCDDEEFF0222 /* OnboardingMessageView.swift */,
+				A1011223AABBCCDDEEFF0223 /* OnboardingMotion.swift */,
+				A1011224AABBCCDDEEFF0224 /* OnboardingPage.swift */,
+				A1011225AABBCCDDEEFF0225 /* OnboardingRealView.swift */,
+				A1011226AABBCCDDEEFF0226 /* OnboardingSample.swift */,
+				A1011227AABBCCDDEEFF0227 /* OnboardingSelectView.swift */,
+				A1011228AABBCCDDEEFF0228 /* OnboardingStrings.swift */,
+				A1011229AABBCCDDEEFF0229 /* OnboardingUiState.swift */,
+				A1011230AABBCCDDEEFF0230 /* OnboardingView.swift */,
+				A1011231AABBCCDDEEFF0231 /* OnboardingViewModel.swift */,
+			);
+			path = Onboarding;
 			sourceTree = "<group>";
 		};
 		A1012206AABBCCDDEEFF0206 /* SignIn */ = {
@@ -336,9 +409,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				A1010001AABBCCDDEEFF0001 /* ContentView.swift in Sources */,
 				A1010002AABBCCDDEEFF0002 /* iOSApp.swift in Sources */,
-				A1010003AABBCCDDEEFF0003 /* GreetingViewModel.swift in Sources */,
 				A1010010AABBCCDDEEFF0010 /* SalectColors.swift in Sources */,
 				A1010011AABBCCDDEEFF0011 /* SalectTypography.swift in Sources */,
 				A1010012AABBCCDDEEFF0012 /* TextExtensions.swift in Sources */,
@@ -347,12 +418,33 @@
 				A1010202AABBCCDDEEFF0202 /* SocialSignInProvider.swift in Sources */,
 				A1010203AABBCCDDEEFF0203 /* SocialSignInResult.swift in Sources */,
 				A1010204AABBCCDDEEFF0204 /* UnconnectedSocialSignInClient.swift in Sources */,
+				A1010205AABBCCDDEEFF0205 /* NavigationStackCompat.swift in Sources */,
+				A1010206AABBCCDDEEFF0206 /* SalectActionButton.swift in Sources */,
+				A1010207AABBCCDDEEFF0207 /* SalectBudgetMeter.swift in Sources */,
 				A1010208AABBCCDDEEFF0208 /* SalectEntrance.swift in Sources */,
 				A1010209AABBCCDDEEFF0209 /* SalectEntranceModifier.swift in Sources */,
+				A1010210AABBCCDDEEFF0210 /* SalectPriceFormatter.swift in Sources */,
 				A1010211AABBCCDDEEFF0211 /* SalectProductImage.swift in Sources */,
 				A1010212AABBCCDDEEFF0212 /* SalectToast.swift in Sources */,
 				A1010213AABBCCDDEEFF0213 /* ViewExtensions.swift in Sources */,
+				A1010214AABBCCDDEEFF0214 /* EntryStrings.swift in Sources */,
+				A1010215AABBCCDDEEFF0215 /* EntryView.swift in Sources */,
+				A1010216AABBCCDDEEFF0216 /* AppRootView.swift in Sources */,
 				A1010217AABBCCDDEEFF0217 /* NavigationAction.swift in Sources */,
+				A1010218AABBCCDDEEFF0218 /* Route.swift in Sources */,
+				A1010219AABBCCDDEEFF0219 /* OnboardingAction.swift in Sources */,
+				A1010220AABBCCDDEEFF0220 /* OnboardingEvent.swift in Sources */,
+				A1010221AABBCCDDEEFF0221 /* OnboardingLayout.swift in Sources */,
+				A1010222AABBCCDDEEFF0222 /* OnboardingMessageView.swift in Sources */,
+				A1010223AABBCCDDEEFF0223 /* OnboardingMotion.swift in Sources */,
+				A1010224AABBCCDDEEFF0224 /* OnboardingPage.swift in Sources */,
+				A1010225AABBCCDDEEFF0225 /* OnboardingRealView.swift in Sources */,
+				A1010226AABBCCDDEEFF0226 /* OnboardingSample.swift in Sources */,
+				A1010227AABBCCDDEEFF0227 /* OnboardingSelectView.swift in Sources */,
+				A1010228AABBCCDDEEFF0228 /* OnboardingStrings.swift in Sources */,
+				A1010229AABBCCDDEEFF0229 /* OnboardingUiState.swift in Sources */,
+				A1010230AABBCCDDEEFF0230 /* OnboardingView.swift in Sources */,
+				A1010231AABBCCDDEEFF0231 /* OnboardingViewModel.swift in Sources */,
 				A1010232AABBCCDDEEFF0232 /* SignInAction.swift in Sources */,
 				A1010233AABBCCDDEEFF0233 /* SignInButton.swift in Sources */,
 				A1010234AABBCCDDEEFF0234 /* SignInEvent.swift in Sources */,
@@ -510,7 +602,7 @@
 				INFOPLIST_FILE = iosApp/Info.plist;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = NO;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -547,7 +639,7 @@
 				INFOPLIST_FILE = iosApp/Info.plist;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = NO;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				LD_RUNPATH_SEARCH_PATHS = (
