@@ -10,12 +10,21 @@
 		A1010002AABBCCDDEEFF0002 /* iOSApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011002AABBCCDDEEFF0002 /* iOSApp.swift */; };
 		A1010004AABBCCDDEEFF0004 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A1011004AABBCCDDEEFF0004 /* Assets.xcassets */; };
 		A1010005AABBCCDDEEFF0005 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A1011005AABBCCDDEEFF0005 /* Preview Assets.xcassets */; };
+		A1010010AABBCCDDEEFF0010 /* SalectColors.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011010AABBCCDDEEFF0010 /* SalectColors.swift */; };
+		A1010011AABBCCDDEEFF0011 /* SalectTypography.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011011AABBCCDDEEFF0011 /* SalectTypography.swift */; };
+		A1010012AABBCCDDEEFF0012 /* TextExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011012AABBCCDDEEFF0012 /* TextExtensions.swift */; };
+		A1010013AABBCCDDEEFF0013 /* SalectSpacing.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011013AABBCCDDEEFF0013 /* SalectSpacing.swift */; };
+		A1010020AABBCCDDEEFF0020 /* Pretendard-Regular.otf in Resources */ = {isa = PBXBuildFile; fileRef = A1011020AABBCCDDEEFF0020 /* Pretendard-Regular.otf */; };
+		A1010021AABBCCDDEEFF0021 /* Pretendard-Medium.otf in Resources */ = {isa = PBXBuildFile; fileRef = A1011021AABBCCDDEEFF0021 /* Pretendard-Medium.otf */; };
+		A1010022AABBCCDDEEFF0022 /* SpaceGrotesk-Medium.otf in Resources */ = {isa = PBXBuildFile; fileRef = A1011022AABBCCDDEEFF0022 /* SpaceGrotesk-Medium.otf */; };
+		A1010023AABBCCDDEEFF0023 /* Pretendard-LICENSE.txt in Resources */ = {isa = PBXBuildFile; fileRef = A1011023AABBCCDDEEFF0023 /* Pretendard-LICENSE.txt */; };
+		A1010024AABBCCDDEEFF0024 /* SpaceGrotesk-LICENSE.txt in Resources */ = {isa = PBXBuildFile; fileRef = A1011024AABBCCDDEEFF0024 /* SpaceGrotesk-LICENSE.txt */; };
 		D9F6E3D3CFBAD5BE151EED69 /* Pods_iosApp.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = EBFA57A1136EB99ED08D0227 /* Pods_iosApp.framework */; };
-		A1010020AABBCCDDEEFF0020 /* OcrCaptureTextRecognizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011020AABBCCDDEEFF0020 /* OcrCaptureTextRecognizer.swift */; };
-		A1010021AABBCCDDEEFF0021 /* SalectPhotoPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011021AABBCCDDEEFF0021 /* SalectPhotoPicker.swift */; };
-		A1010022AABBCCDDEEFF0022 /* CaptureAction.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011022AABBCCDDEEFF0022 /* CaptureAction.swift */; };
-		A1010023AABBCCDDEEFF0023 /* CaptureItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011023AABBCCDDEEFF0023 /* CaptureItem.swift */; };
-		A1010024AABBCCDDEEFF0024 /* CaptureStrings.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011024AABBCCDDEEFF0024 /* CaptureStrings.swift */; };
+		A1010120AABBCCDDEEFF0120 /* OcrCaptureTextRecognizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011120AABBCCDDEEFF0120 /* OcrCaptureTextRecognizer.swift */; };
+		A1010121AABBCCDDEEFF0121 /* SalectPhotoPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011121AABBCCDDEEFF0121 /* SalectPhotoPicker.swift */; };
+		A1010122AABBCCDDEEFF0122 /* CaptureAction.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011122AABBCCDDEEFF0122 /* CaptureAction.swift */; };
+		A1010123AABBCCDDEEFF0123 /* CaptureItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011123AABBCCDDEEFF0123 /* CaptureItem.swift */; };
+		A1010124AABBCCDDEEFF0124 /* CaptureStrings.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011124AABBCCDDEEFF0124 /* CaptureStrings.swift */; };
 		A1010025AABBCCDDEEFF0025 /* CaptureUiState.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011025AABBCCDDEEFF0025 /* CaptureUiState.swift */; };
 		A1010026AABBCCDDEEFF0026 /* CaptureView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011026AABBCCDDEEFF0026 /* CaptureView.swift */; };
 		A1010027AABBCCDDEEFF0027 /* CaptureViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011027AABBCCDDEEFF0027 /* CaptureViewModel.swift */; };
@@ -42,15 +51,24 @@
 		A1011004AABBCCDDEEFF0004 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		A1011005AABBCCDDEEFF0005 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
 		A1011006AABBCCDDEEFF0006 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A1011010AABBCCDDEEFF0010 /* SalectColors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SalectColors.swift; sourceTree = "<group>"; };
+		A1011011AABBCCDDEEFF0011 /* SalectTypography.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SalectTypography.swift; sourceTree = "<group>"; };
+		A1011012AABBCCDDEEFF0012 /* TextExtensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextExtensions.swift; sourceTree = "<group>"; };
+		A1011013AABBCCDDEEFF0013 /* SalectSpacing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SalectSpacing.swift; sourceTree = "<group>"; };
+		A1011020AABBCCDDEEFF0020 /* Pretendard-Regular.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Pretendard-Regular.otf"; sourceTree = "<group>"; };
+		A1011021AABBCCDDEEFF0021 /* Pretendard-Medium.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Pretendard-Medium.otf"; sourceTree = "<group>"; };
+		A1011022AABBCCDDEEFF0022 /* SpaceGrotesk-Medium.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "SpaceGrotesk-Medium.otf"; sourceTree = "<group>"; };
+		A1011023AABBCCDDEEFF0023 /* Pretendard-LICENSE.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "Pretendard-LICENSE.txt"; sourceTree = "<group>"; };
+		A1011024AABBCCDDEEFF0024 /* SpaceGrotesk-LICENSE.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "SpaceGrotesk-LICENSE.txt"; sourceTree = "<group>"; };
 		FEA9D4AD37B8EF9BE110840A /* Salect.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Salect.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		E8826845AA52179C7D024E2C /* Pods-iosApp.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-iosApp.release.xcconfig"; path = "Target Support Files/Pods-iosApp/Pods-iosApp.release.xcconfig"; sourceTree = "<group>"; };
 		EBFA57A1136EB99ED08D0227 /* Pods_iosApp.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_iosApp.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		FB31DD81F937480E4C5C663D /* Pods-iosApp.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-iosApp.debug.xcconfig"; path = "Target Support Files/Pods-iosApp/Pods-iosApp.debug.xcconfig"; sourceTree = "<group>"; };
-		A1011020AABBCCDDEEFF0020 /* OcrCaptureTextRecognizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OcrCaptureTextRecognizer.swift; sourceTree = "<group>"; };
-		A1011021AABBCCDDEEFF0021 /* SalectPhotoPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SalectPhotoPicker.swift; sourceTree = "<group>"; };
-		A1011022AABBCCDDEEFF0022 /* CaptureAction.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureAction.swift; sourceTree = "<group>"; };
-		A1011023AABBCCDDEEFF0023 /* CaptureItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureItem.swift; sourceTree = "<group>"; };
-		A1011024AABBCCDDEEFF0024 /* CaptureStrings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureStrings.swift; sourceTree = "<group>"; };
+		A1011120AABBCCDDEEFF0120 /* OcrCaptureTextRecognizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OcrCaptureTextRecognizer.swift; sourceTree = "<group>"; };
+		A1011121AABBCCDDEEFF0121 /* SalectPhotoPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SalectPhotoPicker.swift; sourceTree = "<group>"; };
+		A1011122AABBCCDDEEFF0122 /* CaptureAction.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureAction.swift; sourceTree = "<group>"; };
+		A1011123AABBCCDDEEFF0123 /* CaptureItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureItem.swift; sourceTree = "<group>"; };
+		A1011124AABBCCDDEEFF0124 /* CaptureStrings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureStrings.swift; sourceTree = "<group>"; };
 		A1011025AABBCCDDEEFF0025 /* CaptureUiState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureUiState.swift; sourceTree = "<group>"; };
 		A1011026AABBCCDDEEFF0026 /* CaptureView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureView.swift; sourceTree = "<group>"; };
 		A1011027AABBCCDDEEFF0027 /* CaptureViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureViewModel.swift; sourceTree = "<group>"; };
@@ -86,10 +104,11 @@
 			children = (
 				A1011002AABBCCDDEEFF0002 /* iOSApp.swift */,
 				A1012011AABBCCDDEEFF0011 /* Ocr */,
-				A1012001AABBCCDDEEFF0001 /* Presentation */,
 				A1012015AABBCCDDEEFF0015 /* Storage */,
 				A1011004AABBCCDDEEFF0004 /* Assets.xcassets */,
 				A1011006AABBCCDDEEFF0006 /* Info.plist */,
+				A1012001AABBCCDDEEFF0001 /* Presentation */,
+				A1012003AABBCCDDEEFF0003 /* Resources */,
 				A1012000AABBCCDDEEFF0000 /* Preview Content */,
 			);
 			path = iosApp;
@@ -110,6 +129,47 @@
 				A1011005AABBCCDDEEFF0005 /* Preview Assets.xcassets */,
 			);
 			path = "Preview Content";
+			sourceTree = "<group>";
+		};
+		A1012001AABBCCDDEEFF0001 /* Presentation */ = {
+			isa = PBXGroup;
+			children = (
+				A1012013AABBCCDDEEFF0013 /* Capture */,
+				A1012012AABBCCDDEEFF0012 /* Component */,
+				A1012002AABBCCDDEEFF0002 /* Theme */,
+			);
+			path = Presentation;
+			sourceTree = "<group>";
+		};
+		A1012002AABBCCDDEEFF0002 /* Theme */ = {
+			isa = PBXGroup;
+			children = (
+				A1011010AABBCCDDEEFF0010 /* SalectColors.swift */,
+				A1011011AABBCCDDEEFF0011 /* SalectTypography.swift */,
+				A1011012AABBCCDDEEFF0012 /* TextExtensions.swift */,
+				A1011013AABBCCDDEEFF0013 /* SalectSpacing.swift */,
+			);
+			path = Theme;
+			sourceTree = "<group>";
+		};
+		A1012003AABBCCDDEEFF0003 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				A1012004AABBCCDDEEFF0004 /* Fonts */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		A1012004AABBCCDDEEFF0004 /* Fonts */ = {
+			isa = PBXGroup;
+			children = (
+				A1011020AABBCCDDEEFF0020 /* Pretendard-Regular.otf */,
+				A1011021AABBCCDDEEFF0021 /* Pretendard-Medium.otf */,
+				A1011022AABBCCDDEEFF0022 /* SpaceGrotesk-Medium.otf */,
+				A1011023AABBCCDDEEFF0023 /* Pretendard-LICENSE.txt */,
+				A1011024AABBCCDDEEFF0024 /* SpaceGrotesk-LICENSE.txt */,
+			);
+			path = Fonts;
 			sourceTree = "<group>";
 		};
 		C98E98B4AE0F51EAF578C098 /* Configuration */ = {
@@ -153,7 +213,7 @@
 		A1012011AABBCCDDEEFF0011 /* Ocr */ = {
 			isa = PBXGroup;
 			children = (
-				A1011020AABBCCDDEEFF0020 /* OcrCaptureTextRecognizer.swift */,
+				A1011120AABBCCDDEEFF0120 /* OcrCaptureTextRecognizer.swift */,
 			);
 			path = Ocr;
 			sourceTree = "<group>";
@@ -169,7 +229,7 @@
 		A1012012AABBCCDDEEFF0012 /* Component */ = {
 			isa = PBXGroup;
 			children = (
-				A1011021AABBCCDDEEFF0021 /* SalectPhotoPicker.swift */,
+				A1011121AABBCCDDEEFF0121 /* SalectPhotoPicker.swift */,
 				A1011032AABBCCDDEEFF0032 /* SalectPriceFormatter.swift */,
 			);
 			path = Component;
@@ -178,24 +238,15 @@
 		A1012013AABBCCDDEEFF0013 /* Capture */ = {
 			isa = PBXGroup;
 			children = (
-				A1011022AABBCCDDEEFF0022 /* CaptureAction.swift */,
+				A1011122AABBCCDDEEFF0122 /* CaptureAction.swift */,
 				A1011030AABBCCDDEEFF0030 /* CaptureEvent.swift */,
-				A1011023AABBCCDDEEFF0023 /* CaptureItem.swift */,
-				A1011024AABBCCDDEEFF0024 /* CaptureStrings.swift */,
+				A1011123AABBCCDDEEFF0123 /* CaptureItem.swift */,
+				A1011124AABBCCDDEEFF0124 /* CaptureStrings.swift */,
 				A1011025AABBCCDDEEFF0025 /* CaptureUiState.swift */,
 				A1011026AABBCCDDEEFF0026 /* CaptureView.swift */,
 				A1011027AABBCCDDEEFF0027 /* CaptureViewModel.swift */,
 			);
 			path = Capture;
-			sourceTree = "<group>";
-		};
-		A1012001AABBCCDDEEFF0001 /* Presentation */ = {
-			isa = PBXGroup;
-			children = (
-				A1012013AABBCCDDEEFF0013 /* Capture */,
-				A1012012AABBCCDDEEFF0012 /* Component */,
-			);
-			path = Presentation;
 			sourceTree = "<group>";
 		};
 		A1012040AABBCCDDEEFF0040 /* iosAppTests */ = {
@@ -294,6 +345,11 @@
 			files = (
 				A1010004AABBCCDDEEFF0004 /* Assets.xcassets in Resources */,
 				A1010005AABBCCDDEEFF0005 /* Preview Assets.xcassets in Resources */,
+				A1010020AABBCCDDEEFF0020 /* Pretendard-Regular.otf in Resources */,
+				A1010021AABBCCDDEEFF0021 /* Pretendard-Medium.otf in Resources */,
+				A1010022AABBCCDDEEFF0022 /* SpaceGrotesk-Medium.otf in Resources */,
+				A1010023AABBCCDDEEFF0023 /* Pretendard-LICENSE.txt in Resources */,
+				A1010024AABBCCDDEEFF0024 /* SpaceGrotesk-LICENSE.txt in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -381,17 +437,21 @@
 			buildActionMask = 2147483647;
 			files = (
 				A1010002AABBCCDDEEFF0002 /* iOSApp.swift in Sources */,
+				A1010010AABBCCDDEEFF0010 /* SalectColors.swift in Sources */,
+				A1010011AABBCCDDEEFF0011 /* SalectTypography.swift in Sources */,
+				A1010012AABBCCDDEEFF0012 /* TextExtensions.swift in Sources */,
+				A1010013AABBCCDDEEFF0013 /* SalectSpacing.swift in Sources */,
 				A1010032AABBCCDDEEFF0032 /* SalectPriceFormatter.swift in Sources */,
 				A1010031AABBCCDDEEFF0031 /* CaptureTemporaryStore.swift in Sources */,
 				A1010030AABBCCDDEEFF0030 /* CaptureEvent.swift in Sources */,
 				A1010027AABBCCDDEEFF0027 /* CaptureViewModel.swift in Sources */,
 				A1010026AABBCCDDEEFF0026 /* CaptureView.swift in Sources */,
 				A1010025AABBCCDDEEFF0025 /* CaptureUiState.swift in Sources */,
-				A1010024AABBCCDDEEFF0024 /* CaptureStrings.swift in Sources */,
-				A1010023AABBCCDDEEFF0023 /* CaptureItem.swift in Sources */,
-				A1010022AABBCCDDEEFF0022 /* CaptureAction.swift in Sources */,
-				A1010021AABBCCDDEEFF0021 /* SalectPhotoPicker.swift in Sources */,
-				A1010020AABBCCDDEEFF0020 /* OcrCaptureTextRecognizer.swift in Sources */,
+				A1010124AABBCCDDEEFF0124 /* CaptureStrings.swift in Sources */,
+				A1010123AABBCCDDEEFF0123 /* CaptureItem.swift in Sources */,
+				A1010122AABBCCDDEEFF0122 /* CaptureAction.swift in Sources */,
+				A1010121AABBCCDDEEFF0121 /* SalectPhotoPicker.swift in Sources */,
+				A1010120AABBCCDDEEFF0120 /* OcrCaptureTextRecognizer.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -1,0 +1,183 @@
+# docs/코드패턴규칙.md 에서 자동으로 검사할 수 있는 규칙만 모은 설정이다.
+# 문서에 없는 취향 규칙을 섞지 않도록 only_rules로 명시한 규칙만 켠다.
+# 문서의 규칙을 바꾸면 이 파일도 같이 고친다.
+#
+# 꼭 필요한 예외(외부 브랜드 색상 등)는 이유를 적고 그 줄만 끈다.
+#   // 카카오 브랜드 색상
+#   // swiftlint:disable:next salect_hex_color
+
+only_rules:
+  - custom_rules
+  - file_name
+  - type_contents_order
+
+excluded:
+  - build
+  - DerivedData
+  # KMP 템플릿 샘플. 첫 화면을 만들며 파일을 지울 때 이 두 줄도 지운다(2장).
+  - iosApp/ContentView.swift
+  - iosApp/GreetingViewModel.swift
+
+# 4장: 파일명은 대표 타입명과 같게
+file_name:
+  severity: error
+  excluded:
+    - iOSApp.swift
+  excluded_paths:
+    - '.*Extensions\.swift'
+
+# 13장: 프로퍼티 -> 메서드 -> init
+# private/public 메서드 순서는 아래 salect_private_method_first가 본다.
+type_contents_order:
+  severity: error
+  order:
+    - [case, type_alias, associated_type, subtype]
+    - [type_property, instance_property, ib_inspectable, ib_outlet]
+    - [type_method, view_life_cycle_method, ib_action, ib_segue_action, other_method, subscript]
+    - [initializer]
+    - [deinitializer]
+
+custom_rules:
+  # ---- 4, 5, 13장: 네이밍과 배치 ----
+  salect_private_method_first:
+    name: "private 메서드 먼저 (13장)"
+    regex: '^    (?!private\b|fileprivate\b)(?:@\w+(?:\([^)\n]*\))?[ \n]+)*(?:\w+ )*func (?:(?!^\}).)*?^    (?:@\w+ )*(?:private|fileprivate) (?:\w+ )*func '
+    message: "private 메서드를 public 메서드보다 위에 둔다."
+    severity: error
+  salect_one_type_per_file:
+    name: "파일당 타입 1개 (4장)"
+    regex: '^(?:(?:public|internal|final|indirect|@\w+) )*(?:class|struct|enum|protocol|actor) \w+.*^(?:(?:public|internal|final|indirect|@\w+) )*(?:class|struct|enum|protocol|actor) (?!\w+_Previews\b)\w+'
+    message: "한 파일에는 private이 아닌 타입을 하나만 둔다."
+    severity: error
+  salect_property_spacing:
+    name: "프로퍼티 사이 빈 줄 (13장)"
+    regex: '^    (?:@\w+(?:\([^)\n]*\))? )*(?:(?:private|fileprivate|internal|public|static|lazy|weak|final|override)(?:\(set\))? )*(?:let|var) (\w+)\b[^\n]*\n    (?:@\w+(?:\([^)\n]*\))? )*(?:(?:private|fileprivate|internal|public|static|lazy|weak|final|override)(?:\(set\))? )*(?:let|var) (?![^\n]*\b\1\b)'
+    message: "프로퍼티 사이를 한 줄 띄운다. backing property 쌍만 붙여 쓴다."
+    severity: error
+  salect_boolean_prefix:
+    name: "Boolean 접두어 (5장)"
+    regex: '\b(?:let|var) (?!(?:is|has|can)[A-Z])\w+(?:: Bool\b(?!\s*\))| = (?:true|false)\b)'
+    message: "Boolean 이름은 is/has/can으로 시작한다."
+    severity: error
+  salect_component_prefix:
+    name: "공통 UI 이름 (5장)"
+    included: ['.*/Presentation/Component/.*\.swift']
+    regex: '^(?:public |internal )?struct (?!Salect|\w+Compat\b)\w+[^\n{]*: [^\n{]*\bView\b'
+    message: "공통 UI는 Salect + 역할로 이름 짓는다. iOS 버전 호환 래퍼는 이름을 Compat으로 끝낸다."
+    severity: error
+
+  # ---- 8, 10장: ViewModel ----
+  salect_viewmodel_public_api:
+    name: "ViewModel 공개 멤버 (8장)"
+    included: ['.*ViewModel\.swift']
+    regex: '^    (?:@\w+(?:\([^)\n]*\))?[ \n]+)*(?!private |fileprivate )(?:(?!private |fileprivate )\w+(?:\(set\))? )*(?:let|var|func) (?!(?:uiState|event|onAction)\b)\w+'
+    message: "ViewModel은 uiState, event, onAction만 공개한다. 나머지는 private으로 둔다."
+    severity: error
+  salect_viewmodel_uistate_setter:
+    name: "uiState는 읽기 전용 (8장)"
+    included: ['.*ViewModel\.swift']
+    regex: '^    @Published (?!private)[^\n]*\bvar uiState\b'
+    message: "@Published private(set) var uiState로 선언한다."
+    severity: error
+  salect_viewmodel_main_actor:
+    name: "ViewModel은 @MainActor (10장)"
+    regex: '(?<!@MainActor\n)^(?:public |internal )?(?:final )?class \w+ViewModel\b'
+    message: "ViewModel 선언 바로 위에 @MainActor를 붙인다."
+    severity: error
+  salect_viewmodel_observable_object:
+    name: "ViewModel은 ObservableObject (12-4장)"
+    regex: '\bclass \w+ViewModel\b(?![^{]*\bObservableObject\b)'
+    message: "ViewModel은 ObservableObject를 사용한다."
+    severity: error
+
+  # ---- 12-2장: 컨테이너와 콘텐츠 ----
+  salect_content_view_private:
+    name: "콘텐츠는 private (12-2장)"
+    regex: '^(?:public |internal )?struct \w+ContentView\b'
+    message: "콘텐츠 View는 private으로 선언한다."
+    severity: error
+  salect_content_view_no_viewmodel:
+    name: "콘텐츠의 ViewModel 참조 (12-2장)"
+    regex: 'struct \w+ContentView\b(?:(?!^\}).)*?\b(?:\w+ViewModel|viewModel)\b'
+    message: "콘텐츠 View는 ViewModel을 참조하지 않고 uiState와 onAction만 받는다."
+    severity: error
+  salect_content_view_no_overlay:
+    name: "콘텐츠의 시트/다이얼로그 (12-2장)"
+    regex: 'struct \w+ContentView\b(?:(?!^\}).)*?\.(?:sheet|fullScreenCover|alert|confirmationDialog|popover)\('
+    message: "시트와 다이얼로그는 컨테이너 View가 소유한다."
+    severity: error
+
+  # ---- 3, 7, 12장: 직접 쓰지 않는 API ----
+  salect_hex_color:
+    name: "색상 직접 사용 (12-3장)"
+    excluded: ['.*/Presentation/Theme/.*\.swift']
+    regex: '\b(?:Color|UIColor)\((?:hex|red|displayP3Red|\.sRGB|\.displayP3)\b|\b0x(?:[0-9A-Fa-f]{8}|[0-9A-Fa-f]{6})\b|"#(?:[0-9A-Fa-f]{8}|[0-9A-Fa-f]{6})"'
+    message: "SalectColors 토큰을 사용한다."
+    severity: error
+  salect_ios16_api:
+    name: "iOS 16 이상 API (3-1, 12-4장)"
+    excluded: ['.*/Presentation/Component/.*\.swift']
+    regex: '\b(?:NavigationStack|NavigationPath|Grid|ViewThatFits|PhotosPicker|ShareLink|ContentUnavailableView)\b|\.presentationDetents\b|@Observable\b|\bimport (?:Charts|SwiftData|Observation)\b'
+    match_kinds: [identifier, typeidentifier, keyword, attribute.id, attribute.builtin]
+    message: "iOS 15.5에서 쓸 수 없는 API다. Component의 호환 래퍼를 사용한다."
+    severity: error
+  salect_availability_check:
+    name: "iOS 버전 분기 위치 (12-4장)"
+    excluded: ['.*/Presentation/Component/.*\.swift']
+    regex: '[#@](?:un)?available\(iOS'
+    message: "iOS 버전 분기는 Component의 호환 래퍼에만 둔다."
+    severity: error
+  salect_ocr_boundary:
+    name: "ML Kit과 시뮬레이터 분기 위치 (12-4장)"
+    excluded: ['.*/\w*(?:OCR|Ocr|TextRecognizer)\w*\.swift']
+    regex: '\bimport (?:MLKit\w*|GoogleMLKit)\b|\btargetEnvironment\(simulator\)'
+    message: "ML Kit import와 시뮬레이터 분기는 OCR 구현 파일(이름에 Ocr 또는 TextRecognizer)에만 둔다."
+    severity: error
+  salect_apple_vision:
+    name: "Apple Vision 금지 (12-4장)"
+    regex: '\bimport (?:Vision|VisionKit)\b'
+    message: "한글 인식은 ML Kit을 사용한다."
+    severity: error
+  salect_direct_data_access:
+    name: "네트워크/DB 직접 호출 (2, 16장)"
+    regex: '\bURLSession\b|\bimport (?:Alamofire|CoreData|SQLite3|GRDB|RealmSwift)\b'
+    message: "네트워크와 DB는 shared의 UseCase로 접근한다."
+    severity: error
+
+  # ---- 10-1장: 페이징 ----
+  salect_paging_source_in_swift:
+    name: "Swift PagingSource 금지 (10-1장)"
+    regex: '\b(?:class|struct) \w+[^{\n]*:[^{\n]*\bPagingSource\b'
+    message: "PagingSource는 shared에 한 번만 작성한다."
+    severity: error
+  salect_paging_items_owner:
+    name: "LazyPagingItems 소유 위치 (10-1장)"
+    included: ['.*(?:ViewModel|UiState)\.swift']
+    regex: '\bLazyPagingItems\b'
+    message: "LazyPagingItems는 View가 @StateObject로 소유한다."
+    severity: error
+  salect_paging_data_let:
+    name: "pagingData는 let (10-1장)"
+    regex: '\bvar pagingData\b'
+    message: "pagingData는 let으로 선언하고 ViewModel init에서 한 번만 만든다."
+    severity: error
+  salect_paging_bridge_lifecycle:
+    name: "페이징 브리지 직접 제어 (10-1장)"
+    excluded: ['.*/KmpPagingBridgeAdapter\.swift']
+    regex: '\b(?:pagingData|\w*[bB]ridge)\.(?:start|dispose)\('
+    message: "브리지의 start()와 dispose()는 직접 호출하지 않는다."
+    severity: error
+  salect_index_key:
+    name: "인덱스 key 금지 (10-1장)"
+    regex: '\bForEach\([^{\n]*(?:\.indices\b|\.enumerated\(\)|\b0\s*\.\.<)'
+    message: "목록 key로 인덱스 대신 고유 id를 사용한다."
+    severity: error
+
+  # ---- 오탐이 있을 수 있어 경고로만 둔다 ----
+  salect_hardcoded_korean:
+    name: "하드코딩 문구 (1장)"
+    excluded: ['.*/\w*Strings\.swift']
+    regex: '"[^"\n]*[가-힣][^"\n]*"'
+    match_kinds: [string]
+    message: "화면 문구는 리소스나 상수로 분리한다."
+    severity: warning
