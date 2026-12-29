@@ -1,0 +1,42 @@
+platform :ios, '15.5'
+
+# iOS용 ML Kit은 arm64 시뮬레이터를 지원하지 않는다(docs/코드패턴규칙.md 7-1, 12-4).
+# 시뮬레이터 빌드에서는 아래 프레임워크를 링크하지 않고 Fake OCR을 쓴다.
+DEVICE_ONLY_FRAMEWORKS = /\A(?:MLKit\w*|MLImage)\z/
+
+target 'iosApp' do
+  use_frameworks! :linkage => :static
+
+  pod 'GoogleMLKit/TextRecognitionKorean', '9.0.0'
+end
+
+post_install do |installer|
+  # ML Kit이 넣는 EXCLUDED_ARCHS를 지워 arm64 시뮬레이터 빌드를 유지한다.
+  Dir.glob(File.join(installer.sandbox.target_support_files_root, '**', '*.xcconfig')).each do |path|
+    lines = File.readlines(path)
+    kept = lines.reject { |line| line.start_with?('EXCLUDED_ARCHS[sdk=iphonesimulator*]') }
+    File.write(path, kept.join) if kept != lines
+  end
+
+  installer.pods_project.targets.each do |target|
+    target.build_configurations.each do |config|
+      config.build_settings.delete('EXCLUDED_ARCHS[sdk=iphonesimulator*]')
+    end
+  end
+
+  # 앱 타깃의 공통 링크 설정에서 ML Kit을 빼고 실기기(iphoneos)에서만 더한다.
+  installer.aggregate_targets.each do |target|
+    target.xcconfigs.each_key do |name|
+      path = target.xcconfig_path(name)
+      device_flags = []
+      content = File.read(path).sub(/^OTHER_LDFLAGS = .*$/) do |line|
+        line.gsub(/ -framework "([^"]+)"/) do |flag|
+          DEVICE_ONLY_FRAMEWORKS.match?(Regexp.last_match(1)) ? (device_flags << flag; '') : flag
+        end
+      end
+      raise "ML Kit 링크 설정을 찾지 못했습니다: #{path}" if device_flags.empty?
+
+      File.write(path, "#{content}OTHER_LDFLAGS[sdk=iphoneos*] = $(inherited)#{device_flags.join}\n")
+    end
+  end
+end
