@@ -21,6 +21,9 @@ kotlin {
         androidMain.dependencies {
             implementation(libs.compose.uiToolingPreview)
             implementation(libs.androidx.activity.compose)
+            implementation(libs.androidx.exifinterface)
+            implementation(libs.kotlinx.coroutines.playServices)
+            implementation(libs.mlkit.textRecognitionKorean)
         }
         commonMain.dependencies {
             implementation(libs.compose.runtime)
@@ -30,10 +33,12 @@ kotlin {
             implementation(libs.compose.components.resources)
             implementation(libs.compose.uiToolingPreview)
             implementation(libs.jetbrains.lifecycle.viewmodel.compose)
+            implementation(libs.kotlinx.coroutines.core)
             implementation(projects.shared)
         }
         commonTest.dependencies {
             implementation(libs.kotlin.test)
+            implementation(libs.kotlinx.coroutines.test)
         }
         jvmMain.dependencies {
             implementation(compose.desktop.currentOs)
@@ -62,6 +67,10 @@ android {
         getByName("release") {
             isMinifyEnabled = false
         }
+    }
+    testOptions {
+        // 단위 테스트에서 android.util.Log를 불러도 실패하지 않게 한다.
+        unitTests.isReturnDefaultValues = true
     }
     compileOptions {
         sourceCompatibility = JavaVersion.VERSION_11
