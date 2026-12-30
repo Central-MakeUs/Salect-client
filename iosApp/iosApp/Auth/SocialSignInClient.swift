@@ -1,5 +1,5 @@
-/// 간편 가입 화면과 실제 로그인을 잇는 자리.
-/// 로그인 API를 연동할 때 소셜 SDK로 ID 토큰을 받고 `shared`의 로그인 UseCase를 부르는 구현을 넣는다.
+/// 소셜 SDK로 로그인해 서버에 보낼 증명을 받는다. 그 뒤의 서버 로그인은 `shared`의 `SignInUseCase`가 한다.
+@MainActor
 protocol SocialSignInClient {
-    func signIn(with provider: SocialSignInProvider) async -> SocialSignInResult
+    func requestCredential(from provider: SocialSignInProvider) async -> SocialSignInResult
 }

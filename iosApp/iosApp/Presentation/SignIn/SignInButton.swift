@@ -1,23 +1,18 @@
 import SwiftUI
 
-/// 간편 가입 버튼. 진행 중이면 문구 자리에 로딩을 보여 준다.
+/// 간편 가입과 로그인 버튼. 진행 중이면 문구 자리에 로딩을 보여 준다.
 struct SignInButton: View {
     private static let logoSize: CGFloat = 24
 
     private static let appleSymbolSize: CGFloat = 20
+
+    let title: String
 
     let provider: SocialSignInProvider
 
     let isLoading: Bool
 
     let onClick: () -> Void
-
-    private var title: String {
-        switch provider {
-        case .apple: SignInStrings.startWithApple
-        case .kakao: SignInStrings.startWithKakao
-        }
-    }
 
     private var foreground: Color {
         switch provider {

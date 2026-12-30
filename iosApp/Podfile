@@ -8,6 +8,11 @@ target 'iosApp' do
   use_frameworks! :linkage => :static
 
   pod 'GoogleMLKit/TextRecognitionKorean', '9.0.0'
+  pod 'KakaoSDKUser', '2.9.1'
+
+  target 'iosAppTests' do
+    inherit! :search_paths
+  end
 end
 
 post_install do |installer|
@@ -18,14 +23,17 @@ post_install do |installer|
     File.write(path, kept.join) if kept != lines
   end
 
+  # 카카오 SDK는 최소 버전이 낮게 잡혀 있어 최신 Xcode에서 컴파일되지 않는다. Pod도 앱의 최소 버전으로 맞춘다.
   installer.pods_project.targets.each do |target|
     target.build_configurations.each do |config|
+      config.build_settings['IPHONEOS_DEPLOYMENT_TARGET'] = '15.5'
       config.build_settings.delete('EXCLUDED_ARCHS[sdk=iphonesimulator*]')
     end
   end
 
   # 앱 타깃의 공통 링크 설정에서 ML Kit을 빼고 실기기(iphoneos)에서만 더한다.
-  installer.aggregate_targets.each do |target|
+  # 테스트 타깃은 Pod을 찾기만 하고 링크하지 않으므로 건드리지 않는다.
+  installer.aggregate_targets.select { |target| target.name == 'Pods-iosApp' }.each do |target|
     target.xcconfigs.each_key do |name|
       path = target.xcconfig_path(name)
       device_flags = []

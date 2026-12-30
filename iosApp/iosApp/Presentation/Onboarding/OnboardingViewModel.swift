@@ -14,7 +14,7 @@ final class OnboardingViewModel: ObservableObject {
         case .clickAddFirstItem:
             eventSubject.send(.navigateToCapture)
         case .clickSignIn:
-            eventSubject.send(.navigateToSignIn)
+            eventSubject.send(.presentSignInSheet)
         }
     }
 }

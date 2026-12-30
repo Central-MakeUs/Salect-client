@@ -23,8 +23,11 @@ struct SignInView: View {
                 onNavigationAction(.navigateBack)
             case .finishSignIn:
                 onNavigationAction(.finishSignIn)
-            case .showSignInFailure:
-                toastMessage = SignInStrings.signInFailure
+            case .showSignUpRequired:
+                // 약관 동의 화면이 생기면 가입으로 잇는다.
+                toastMessage = SignInStrings.signUpRequired
+            case .showSignInFailure(let error):
+                toastMessage = SignInStrings.failure(error)
             }
         }
     }
@@ -68,23 +71,15 @@ private struct SignInContentView: View {
     }
 
     private var closeButton: some View {
-        Button {
-            onAction(.clickClose)
-        } label: {
-            Image("IconClose")
-                .foregroundColor(SalectColors.iconPrimary)
-                .frame(width: SalectSpacing.sizeTouchTarget, height: SalectSpacing.sizeTouchTarget)
-                .contentShape(Rectangle())
-        }
+        SalectCloseButton(label: SignInStrings.close) { onAction(.clickClose) }
         .padding(.top, SalectSpacing.space4)
         .padding(.trailing, SalectSpacing.space8)
-        .accessibilityLabel(SignInStrings.close)
     }
 
     private var signInButtons: some View {
         VStack(spacing: SalectSpacing.space12) {
-            signInButton(for: .apple)
-            signInButton(for: .kakao)
+            signInButton(SignInStrings.startWithApple, for: .apple)
+            signInButton(SignInStrings.startWithKakao, for: .kakao)
         }
         .disabled(uiState.loadingProvider != nil)
         .padding(.bottom, SignInLayout.bottomSpacing)
@@ -118,8 +113,8 @@ private struct SignInContentView: View {
         .accessibilityElement(children: .combine)
     }
 
-    private func signInButton(for provider: SocialSignInProvider) -> some View {
-        SignInButton(provider: provider, isLoading: uiState.loadingProvider == provider) {
+    private func signInButton(_ title: String, for provider: SocialSignInProvider) -> some View {
+        SignInButton(title: title, provider: provider, isLoading: uiState.loadingProvider == provider) {
             onAction(.clickSignIn(provider))
         }
     }

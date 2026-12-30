@@ -1,16 +1,33 @@
-import Shared
 import SwiftUI
 
 struct AppRootView: View {
+    let container: AppContainer
+
     @State private var root = Route.entry
 
     @State private var path: [Route] = []
+
+    @State private var isSignInSheetPresented = false
+
+    @State private var toastMessage: String?
 
     var body: some View {
         NavigationStackCompat(path: $path) {
             destination(for: root)
         } destination: { route in
             destination(for: route)
+        }
+        .overlay {
+            SignInSheetView(
+                isPresented: isSignInSheetPresented,
+                viewModel: container.makeSignInViewModel(),
+                onNavigationAction: navigate
+            )
+        }
+        .overlay(alignment: .bottom) {
+            SalectToast(message: $toastMessage)
+                .padding(.horizontal, SalectSpacing.layoutMargin)
+                .padding(.bottom, SalectSpacing.space12)
         }
     }
 
@@ -24,23 +41,16 @@ struct AppRootView: View {
             _ = path.popLast()
         case .navigateToCapture:
             path.append(.capture)
+        case .presentSignInSheet:
+            isSignInSheetPresented = true
+        case .dismissSignInSheet:
+            isSignInSheetPresented = false
         case .finishSignIn:
-            // 약관 동의와 메인 화면이 생기면 연결한다.
-            break
+            // 메인 화면이 생기면 그리로 옮긴다. 그 전까지는 처음 화면으로 돌아가 알리기만 한다.
+            isSignInSheetPresented = false
+            path = []
+            toastMessage = SignInStrings.signInSuccess
         }
-    }
-
-    private func makeCaptureViewModel() -> CaptureViewModel {
-        CaptureViewModel(
-            readCaptureUseCase: ReadCaptureUseCase(
-                recognizer: OcrCaptureTextRecognizer(),
-                timeReader: ExifCaptureTimeReader(),
-                captureTextPolicy: CaptureTextPolicy(),
-                rereadLinePolicy: RereadLinePolicy()
-            ),
-            captureCountPolicy: CaptureCountPolicy(),
-            captureFileStore: CaptureTemporaryStore()
-        )
     }
 
     @ViewBuilder
@@ -55,14 +65,11 @@ struct AppRootView: View {
             )
         case .signIn:
             SignInView(
-                viewModel: SignInViewModel(
-                    savedProducts: [],
-                    signInClient: UnconnectedSocialSignInClient()
-                ),
+                viewModel: container.makeSignInViewModel(),
                 onNavigationAction: navigate
             )
         case .capture:
-            CaptureView(viewModel: makeCaptureViewModel())
+            CaptureView(viewModel: container.makeCaptureViewModel())
         }
     }
 }

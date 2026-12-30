@@ -6,6 +6,11 @@ enum NavigationAction {
 
     case navigateToSignIn
 
+    /// 서비스 소개 위에 기존 계정 로그인 시트를 띄운다.
+    case presentSignInSheet
+
+    case dismissSignInSheet
+
     /// 로그인을 마친 뒤의 이동. 신규 회원은 약관 동의로, 기존 회원은 메인으로 이어진다.
     case finishSignIn
 

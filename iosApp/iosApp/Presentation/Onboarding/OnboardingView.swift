@@ -14,8 +14,8 @@ struct OnboardingView: View {
             switch event {
             case .navigateToCapture:
                 onNavigationAction(.navigateToCapture)
-            case .navigateToSignIn:
-                onNavigationAction(.navigateToSignIn)
+            case .presentSignInSheet:
+                onNavigationAction(.presentSignInSheet)
             }
         }
     }
