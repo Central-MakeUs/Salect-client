@@ -9,6 +9,9 @@ internal class AuthRemoteDataSource(private val client: HttpClient) {
     suspend fun signIn(request: SocialLoginRequestDto): SocialLoginResponseDto =
         client.post("auth/social/login") { setBody(request) }.body()
 
+    suspend fun signUp(request: SignUpRequestDto): TokenDto =
+        client.post("auth/signup") { setBody(request) }.body()
+
     suspend fun refresh(request: RefreshTokenRequestDto): TokenDto =
         client.post("auth/refresh") { setBody(request) }.body()
 }

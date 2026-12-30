@@ -9,6 +9,7 @@ import com.salect.salect.domain.common.AppResult
 import com.salect.salect.domain.model.SignInResult
 import com.salect.salect.domain.model.SocialCredential
 import com.salect.salect.domain.model.SocialProvider
+import com.salect.salect.domain.model.Terms
 import io.ktor.client.engine.mock.MockEngine
 import io.ktor.client.engine.mock.respond
 import io.ktor.client.engine.mock.toByteArray
@@ -139,6 +140,33 @@ class AuthRepositoryImplTest {
     fun `모르는 응답은 로그인으로 보지 않는다`() = runTest {
         assertIs<AppError.Unknown>(errorOf(respondWith("""{"status":"LOGGED_IN"}""")))
         assertIs<AppError.Unknown>(errorOf(respondWith("""{"unexpected":true}""")))
+        assertTrue(savedTokens.isEmpty())
+    }
+
+    @Test
+    fun `동의한 약관으로 가입하면 받은 토큰을 저장한다`() = runTest {
+        val terms = listOf(Terms("SERVICE", "1", "이용약관", "https://example.com", isRequired = true))
+        val engine = respondWith(
+            """
+                {"accessToken":"new-access","accessTokenExpiresAt":"2026-12-30T06:00:00Z",
+                "refreshToken":"new-refresh","refreshTokenExpiresAt":"2027-01-29T05:00:00Z"}
+            """.trimIndent()
+        )
+
+        assertEquals(AppResult.Success(Unit), repository(engine = engine).signUp("signup", terms, name = null))
+        assertEquals("/api/v1/auth/signup", engine.requestHistory.single().url.encodedPath)
+        assertEquals(
+            """{"signupToken":"signup","agreements":[{"type":"SERVICE","version":"1"}],"name":null}""",
+            engine.requestHistory.single().body.toByteArray().decodeToString()
+        )
+        assertEquals("new-access", savedTokens.single().accessToken)
+    }
+
+    @Test
+    fun `가입 시간이 지나면 다시 로그인하도록 알린다`() = runTest {
+        val result = repository(engine = problem(401, "A006")).signUp("signup", emptyList(), name = "이름")
+
+        assertIs<AppError.Unauthorized>(assertIs<AppResult.Failure>(result).error)
         assertTrue(savedTokens.isEmpty())
     }
 

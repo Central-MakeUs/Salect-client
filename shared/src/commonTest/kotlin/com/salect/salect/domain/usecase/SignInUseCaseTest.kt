@@ -5,6 +5,7 @@ import com.salect.salect.domain.common.AppResult
 import com.salect.salect.domain.model.SignInResult
 import com.salect.salect.domain.model.SocialCredential
 import com.salect.salect.domain.model.SocialProvider
+import com.salect.salect.domain.model.Terms
 import com.salect.salect.domain.repository.AuthRepository
 import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
@@ -22,6 +23,12 @@ class SignInUseCaseTest {
                 requested.add(credential)
                 return result
             }
+
+            override suspend fun signUp(
+                signUpToken: String,
+                agreedTerms: List<Terms>,
+                name: String?
+            ): AppResult<Unit> = AppResult.Success(Unit)
 
             override suspend fun restoreSession(now: Instant): AppResult<Boolean> = AppResult.Success(false)
         }

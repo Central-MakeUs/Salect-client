@@ -2,16 +2,19 @@ package com.salect.salect.data.repository
 
 import com.salect.salect.data.local.AuthTokenStore
 import com.salect.salect.data.local.AuthTokens
+import com.salect.salect.data.mapper.toAgreementDto
 import com.salect.salect.data.mapper.toAppError
 import com.salect.salect.data.mapper.toDto
 import com.salect.salect.data.mapper.toSignInResult
 import com.salect.salect.data.mapper.toTokens
 import com.salect.salect.data.remote.AuthRemoteDataSource
 import com.salect.salect.data.remote.RefreshTokenRequestDto
+import com.salect.salect.data.remote.SignUpRequestDto
 import com.salect.salect.domain.common.AppError
 import com.salect.salect.domain.common.AppResult
 import com.salect.salect.domain.model.SignInResult
 import com.salect.salect.domain.model.SocialCredential
+import com.salect.salect.domain.model.Terms
 import com.salect.salect.domain.repository.AuthRepository
 import kotlinx.coroutines.CancellationException
 import kotlin.time.Instant
@@ -63,6 +66,20 @@ internal class AuthRepositoryImpl(
             val response = remoteDataSource.signIn(credential.toDto())
 
             saveSession(response.tokens?.toTokens(), response.toSignInResult())
+        } catch (e: CancellationException) {
+            throw e
+        } catch (e: Exception) {
+            AppResult.Failure(e.toAppError())
+        }
+
+    override suspend fun signUp(signUpToken: String, agreedTerms: List<Terms>, name: String?): AppResult<Unit> =
+        try {
+            val request = SignUpRequestDto(signUpToken, agreedTerms.map { it.toAgreementDto() }, name)
+
+            when (val saved = tokenStore.save(remoteDataSource.signUp(request).toTokens())) {
+                is AppResult.Success -> AppResult.Success(Unit)
+                is AppResult.Failure -> saved
+            }
         } catch (e: CancellationException) {
             throw e
         } catch (e: Exception) {
