@@ -5,4 +5,6 @@ enum Route: Hashable {
     case onboarding
 
     case signIn
+
+    case capture
 }

@@ -7,4 +7,8 @@ struct iOSApp: App {
             AppRootView()
         }
     }
+
+    init() {
+        CaptureTemporaryStore.removeAll()
+    }
 }

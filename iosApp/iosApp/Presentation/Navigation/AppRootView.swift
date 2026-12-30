@@ -1,3 +1,4 @@
+import Shared
 import SwiftUI
 
 struct AppRootView: View {
@@ -21,10 +22,25 @@ struct AppRootView: View {
             path.append(.signIn)
         case .navigateBack:
             _ = path.popLast()
-        case .navigateToCapture, .finishSignIn:
-            // 담기, 약관 동의, 메인 화면이 생기면 연결한다.
+        case .navigateToCapture:
+            path.append(.capture)
+        case .finishSignIn:
+            // 약관 동의와 메인 화면이 생기면 연결한다.
             break
         }
+    }
+
+    private func makeCaptureViewModel() -> CaptureViewModel {
+        CaptureViewModel(
+            readCaptureUseCase: ReadCaptureUseCase(
+                recognizer: OcrCaptureTextRecognizer(),
+                timeReader: ExifCaptureTimeReader(),
+                captureTextPolicy: CaptureTextPolicy(),
+                rereadLinePolicy: RereadLinePolicy()
+            ),
+            captureCountPolicy: CaptureCountPolicy(),
+            captureFileStore: CaptureTemporaryStore()
+        )
     }
 
     @ViewBuilder
@@ -45,6 +61,8 @@ struct AppRootView: View {
                 ),
                 onNavigationAction: navigate
             )
+        case .capture:
+            CaptureView(viewModel: makeCaptureViewModel())
         }
     }
 }
