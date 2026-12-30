@@ -9,16 +9,12 @@ import kotlin.test.fail
 
 const val ROOT_PACKAGE = "com.salect.salect"
 
-// KMP 템플릿 샘플. 첫 화면을 만들며 파일을 지울 때 이 목록도 지운다(2장).
-private val templateFiles = setOf("App.kt", "Greeting.kt", "GreetingViewModel.kt")
-
 val projectRoot = File(Konsist.projectRootPath)
 
 private fun productionFiles(module: String): List<KoFileDeclaration> =
     Konsist.scopeFromDirectory("$module/src")
         .files
-        .filterNot { it.projectPath.contains(Regex("/src/\\w*Test/")) }
-        .filterNot { it.path.substringAfterLast('/') in templateFiles }
+        .filterNot { it.projectPath.contains(Regex("[/\\\\]src[/\\\\]\\w*Test[/\\\\]")) }
 
 val sharedFiles: List<KoFileDeclaration> by lazy { productionFiles("shared") }
 
@@ -30,7 +26,7 @@ val KoFileDeclaration.packageName: String
     get() = packagee?.name.orEmpty()
 
 val KoFileDeclaration.fileName: String
-    get() = path.substringAfterLast('/')
+    get() = path.replace('\\', '/').substringAfterLast('/')
 
 fun KoFileDeclaration.isIn(layer: String): Boolean =
     packageName == "$ROOT_PACKAGE.$layer" || packageName.startsWith("$ROOT_PACKAGE.$layer.")
