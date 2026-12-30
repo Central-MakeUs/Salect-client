@@ -11,6 +11,14 @@ struct AppRootView: View {
 
     @State private var toastMessage: String?
 
+    /// 로그인할 때마다 올려서 메인 화면이 새 계정의 데이터로 다시 시작하게 한다.
+    @State private var signInCount = 0
+
+    /// 메인 화면에서는 안내가 하단 바를 가리지 않게 띄운다.
+    private var toastBottom: CGFloat {
+        root == .main && path.isEmpty ? SalectTabBar.height + SalectSpacing.space12 : SalectSpacing.space12
+    }
+
     var body: some View {
         NavigationStackCompat(path: $path) {
             destination(for: root)
@@ -27,7 +35,7 @@ struct AppRootView: View {
         .overlay(alignment: .bottom) {
             SalectToast(message: $toastMessage)
                 .padding(.horizontal, SalectSpacing.layoutMargin)
-                .padding(.bottom, SalectSpacing.space12)
+                .padding(.bottom, toastBottom)
         }
     }
 
@@ -46,9 +54,10 @@ struct AppRootView: View {
         case .dismissSignInSheet:
             isSignInSheetPresented = false
         case .finishSignIn:
-            // 메인 화면이 생기면 그리로 옮긴다. 그 전까지는 처음 화면으로 돌아가 알리기만 한다.
             isSignInSheetPresented = false
             path = []
+            root = .main
+            signInCount += 1
             toastMessage = SignInStrings.signInSuccess
         }
     }
@@ -68,6 +77,9 @@ struct AppRootView: View {
                 viewModel: container.makeSignInViewModel(),
                 onNavigationAction: navigate
             )
+        case .main:
+            MainView(container: container, onNavigationAction: navigate)
+                .id(signInCount)
         case .capture:
             CaptureView(viewModel: container.makeCaptureViewModel())
         }

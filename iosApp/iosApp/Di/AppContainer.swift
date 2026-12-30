@@ -34,6 +34,18 @@ final class AppContainer {
         )
     }
 
+    func makeWishlistViewModel() -> WishlistViewModel {
+        let repository = sharedContainer.wishlistRepository
+
+        return WishlistViewModel(
+            getWishlistUseCase: GetWishlistUseCase(wishlistRepository: repository),
+            updateWishlistPinUseCase: UpdateWishlistPinUseCase(wishlistRepository: repository),
+            deleteWishlistItemsUseCase: DeleteWishlistItemsUseCase(wishlistRepository: repository),
+            wishlistListPolicy: WishlistListPolicy(),
+            priceSignalPolicy: PriceSignalPolicy()
+        )
+    }
+
     init() {
         sharedContainer = SharedContainer(
             apiHost: Self.configurationValue("API_HOST"),
