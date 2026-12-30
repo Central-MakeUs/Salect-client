@@ -19,12 +19,6 @@
 		A1010022AABBCCDDEEFF0022 /* SpaceGrotesk-Medium.otf in Resources */ = {isa = PBXBuildFile; fileRef = A1011022AABBCCDDEEFF0022 /* SpaceGrotesk-Medium.otf */; };
 		A1010023AABBCCDDEEFF0023 /* Pretendard-LICENSE.txt in Resources */ = {isa = PBXBuildFile; fileRef = A1011023AABBCCDDEEFF0023 /* Pretendard-LICENSE.txt */; };
 		A1010024AABBCCDDEEFF0024 /* SpaceGrotesk-LICENSE.txt in Resources */ = {isa = PBXBuildFile; fileRef = A1011024AABBCCDDEEFF0024 /* SpaceGrotesk-LICENSE.txt */; };
-		D9F6E3D3CFBAD5BE151EED69 /* Pods_iosApp.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = EBFA57A1136EB99ED08D0227 /* Pods_iosApp.framework */; };
-		A1010120AABBCCDDEEFF0120 /* OcrCaptureTextRecognizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011120AABBCCDDEEFF0120 /* OcrCaptureTextRecognizer.swift */; };
-		A1010121AABBCCDDEEFF0121 /* SalectPhotoPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011121AABBCCDDEEFF0121 /* SalectPhotoPicker.swift */; };
-		A1010122AABBCCDDEEFF0122 /* CaptureAction.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011122AABBCCDDEEFF0122 /* CaptureAction.swift */; };
-		A1010123AABBCCDDEEFF0123 /* CaptureItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011123AABBCCDDEEFF0123 /* CaptureItem.swift */; };
-		A1010124AABBCCDDEEFF0124 /* CaptureStrings.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011124AABBCCDDEEFF0124 /* CaptureStrings.swift */; };
 		A1010025AABBCCDDEEFF0025 /* CaptureUiState.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011025AABBCCDDEEFF0025 /* CaptureUiState.swift */; };
 		A1010026AABBCCDDEEFF0026 /* CaptureView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011026AABBCCDDEEFF0026 /* CaptureView.swift */; };
 		A1010027AABBCCDDEEFF0027 /* CaptureViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011027AABBCCDDEEFF0027 /* CaptureViewModel.swift */; };
@@ -36,6 +30,69 @@
 		A1010033AABBCCDDEEFF0033 /* CaptureViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011033AABBCCDDEEFF0033 /* CaptureViewModelTests.swift */; };
 		A1010034AABBCCDDEEFF0034 /* FakeCaptureTextRecognizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011034AABBCCDDEEFF0034 /* FakeCaptureTextRecognizer.swift */; };
 		A1010034AABBCCDDEEFF0134 /* ExifCaptureTimeReaderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011034AABBCCDDEEFF0134 /* ExifCaptureTimeReaderTests.swift */; };
+		A1010120AABBCCDDEEFF0120 /* OcrCaptureTextRecognizer.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011120AABBCCDDEEFF0120 /* OcrCaptureTextRecognizer.swift */; };
+		A1010121AABBCCDDEEFF0121 /* SalectPhotoPicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011121AABBCCDDEEFF0121 /* SalectPhotoPicker.swift */; };
+		A1010122AABBCCDDEEFF0122 /* CaptureAction.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011122AABBCCDDEEFF0122 /* CaptureAction.swift */; };
+		A1010123AABBCCDDEEFF0123 /* CaptureItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011123AABBCCDDEEFF0123 /* CaptureItem.swift */; };
+		A1010124AABBCCDDEEFF0124 /* CaptureStrings.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011124AABBCCDDEEFF0124 /* CaptureStrings.swift */; };
+		A1010201AABBCCDDEEFF0201 /* SocialSignInClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011201AABBCCDDEEFF0201 /* SocialSignInClient.swift */; };
+		A1010202AABBCCDDEEFF0202 /* SocialSignInProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011202AABBCCDDEEFF0202 /* SocialSignInProvider.swift */; };
+		A1010203AABBCCDDEEFF0203 /* SocialSignInResult.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011203AABBCCDDEEFF0203 /* SocialSignInResult.swift */; };
+		A1010205AABBCCDDEEFF0205 /* NavigationStackCompat.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011205AABBCCDDEEFF0205 /* NavigationStackCompat.swift */; };
+		A1010206AABBCCDDEEFF0206 /* SalectActionButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011206AABBCCDDEEFF0206 /* SalectActionButton.swift */; };
+		A1010207AABBCCDDEEFF0207 /* SalectBudgetMeter.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011207AABBCCDDEEFF0207 /* SalectBudgetMeter.swift */; };
+		A1010208AABBCCDDEEFF0208 /* SalectEntrance.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011208AABBCCDDEEFF0208 /* SalectEntrance.swift */; };
+		A1010209AABBCCDDEEFF0209 /* SalectEntranceModifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011209AABBCCDDEEFF0209 /* SalectEntranceModifier.swift */; };
+		A1010211AABBCCDDEEFF0211 /* SalectProductImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011211AABBCCDDEEFF0211 /* SalectProductImage.swift */; };
+		A1010212AABBCCDDEEFF0212 /* SalectToast.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011212AABBCCDDEEFF0212 /* SalectToast.swift */; };
+		A1010213AABBCCDDEEFF0213 /* ViewExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011213AABBCCDDEEFF0213 /* ViewExtensions.swift */; };
+		A1010214AABBCCDDEEFF0214 /* EntryStrings.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011214AABBCCDDEEFF0214 /* EntryStrings.swift */; };
+		A1010215AABBCCDDEEFF0215 /* EntryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011215AABBCCDDEEFF0215 /* EntryView.swift */; };
+		A1010216AABBCCDDEEFF0216 /* AppRootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011216AABBCCDDEEFF0216 /* AppRootView.swift */; };
+		A1010217AABBCCDDEEFF0217 /* NavigationAction.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011217AABBCCDDEEFF0217 /* NavigationAction.swift */; };
+		A1010218AABBCCDDEEFF0218 /* Route.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011218AABBCCDDEEFF0218 /* Route.swift */; };
+		A1010219AABBCCDDEEFF0219 /* OnboardingAction.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011219AABBCCDDEEFF0219 /* OnboardingAction.swift */; };
+		A1010220AABBCCDDEEFF0220 /* OnboardingEvent.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011220AABBCCDDEEFF0220 /* OnboardingEvent.swift */; };
+		A1010221AABBCCDDEEFF0221 /* OnboardingLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011221AABBCCDDEEFF0221 /* OnboardingLayout.swift */; };
+		A1010222AABBCCDDEEFF0222 /* OnboardingMessageView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011222AABBCCDDEEFF0222 /* OnboardingMessageView.swift */; };
+		A1010223AABBCCDDEEFF0223 /* OnboardingMotion.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011223AABBCCDDEEFF0223 /* OnboardingMotion.swift */; };
+		A1010224AABBCCDDEEFF0224 /* OnboardingPage.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011224AABBCCDDEEFF0224 /* OnboardingPage.swift */; };
+		A1010225AABBCCDDEEFF0225 /* OnboardingRealView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011225AABBCCDDEEFF0225 /* OnboardingRealView.swift */; };
+		A1010226AABBCCDDEEFF0226 /* OnboardingSample.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011226AABBCCDDEEFF0226 /* OnboardingSample.swift */; };
+		A1010227AABBCCDDEEFF0227 /* OnboardingSelectView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011227AABBCCDDEEFF0227 /* OnboardingSelectView.swift */; };
+		A1010228AABBCCDDEEFF0228 /* OnboardingStrings.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011228AABBCCDDEEFF0228 /* OnboardingStrings.swift */; };
+		A1010229AABBCCDDEEFF0229 /* OnboardingUiState.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011229AABBCCDDEEFF0229 /* OnboardingUiState.swift */; };
+		A1010230AABBCCDDEEFF0230 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011230AABBCCDDEEFF0230 /* OnboardingView.swift */; };
+		A1010231AABBCCDDEEFF0231 /* OnboardingViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011231AABBCCDDEEFF0231 /* OnboardingViewModel.swift */; };
+		A1010232AABBCCDDEEFF0232 /* SignInAction.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011232AABBCCDDEEFF0232 /* SignInAction.swift */; };
+		A1010233AABBCCDDEEFF0233 /* SignInButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011233AABBCCDDEEFF0233 /* SignInButton.swift */; };
+		A1010234AABBCCDDEEFF0234 /* SignInEvent.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011234AABBCCDDEEFF0234 /* SignInEvent.swift */; };
+		A1010235AABBCCDDEEFF0235 /* SignInGalleryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011235AABBCCDDEEFF0235 /* SignInGalleryView.swift */; };
+		A1010236AABBCCDDEEFF0236 /* SignInLayout.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011236AABBCCDDEEFF0236 /* SignInLayout.swift */; };
+		A1010237AABBCCDDEEFF0237 /* SignInMotion.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011237AABBCCDDEEFF0237 /* SignInMotion.swift */; };
+		A1010238AABBCCDDEEFF0238 /* SignInProduct.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011238AABBCCDDEEFF0238 /* SignInProduct.swift */; };
+		A1010239AABBCCDDEEFF0239 /* SignInStrings.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011239AABBCCDDEEFF0239 /* SignInStrings.swift */; };
+		A1010240AABBCCDDEEFF0240 /* SignInUiState.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011240AABBCCDDEEFF0240 /* SignInUiState.swift */; };
+		A1010241AABBCCDDEEFF0241 /* SignInView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011241AABBCCDDEEFF0241 /* SignInView.swift */; };
+		A1010242AABBCCDDEEFF0242 /* SignInViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011242AABBCCDDEEFF0242 /* SignInViewModel.swift */; };
+		A1010243AABBCCDDEEFF0243 /* SalectSkeleton.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011243AABBCCDDEEFF0243 /* SalectSkeleton.swift */; };
+		A1010244AABBCCDDEEFF0244 /* SalectProductImageState.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011244AABBCCDDEEFF0244 /* SalectProductImageState.swift */; };
+		A1010251AABBCCDDEEFF0251 /* AppContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011251AABBCCDDEEFF0251 /* AppContainer.swift */; };
+		A1010252AABBCCDDEEFF0252 /* DefaultSocialSignInClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011252AABBCCDDEEFF0252 /* DefaultSocialSignInClient.swift */; };
+		A1010253AABBCCDDEEFF0253 /* AppleSignInClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011253AABBCCDDEEFF0253 /* AppleSignInClient.swift */; };
+		A1010254AABBCCDDEEFF0254 /* KakaoSignInClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011254AABBCCDDEEFF0254 /* KakaoSignInClient.swift */; };
+		A1010255AABBCCDDEEFF0255 /* KeychainItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011255AABBCCDDEEFF0255 /* KeychainItem.swift */; };
+		A1010256AABBCCDDEEFF0256 /* KeychainAuthTokenStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011256AABBCCDDEEFF0256 /* KeychainAuthTokenStore.swift */; };
+		A1010257AABBCCDDEEFF0257 /* KeychainAppleNameStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011257AABBCCDDEEFF0257 /* KeychainAppleNameStore.swift */; };
+		A1010258AABBCCDDEEFF0258 /* SalectBottomSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011258AABBCCDDEEFF0258 /* SalectBottomSheet.swift */; };
+		A10102A0AABBCCDDEEFF02A0 /* SalectCloseButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10112A0AABBCCDDEEFF02A0 /* SalectCloseButton.swift */; };
+		A1010259AABBCCDDEEFF0259 /* SignInSheetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011259AABBCCDDEEFF0259 /* SignInSheetView.swift */; };
+		A101025AAABBCCDDEEFF025A /* FakeAuthRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = A101125AAABBCCDDEEFF025A /* FakeAuthRepository.swift */; };
+		A101025BAABBCCDDEEFF025B /* FakeSocialSignInClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = A101125BAABBCCDDEEFF025B /* FakeSocialSignInClient.swift */; };
+		A101025CAABBCCDDEEFF025C /* SignInViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A101125CAABBCCDDEEFF025C /* SignInViewModelTests.swift */; };
+		A101025DAABBCCDDEEFF025D /* KeychainAuthTokenStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A101125DAABBCCDDEEFF025D /* KeychainAuthTokenStoreTests.swift */; };
+		D9F6E3D3CFBAD5BE151EED69 /* Pods_iosApp.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = EBFA57A1136EB99ED08D0227 /* Pods_iosApp.framework */; };
+		E63B8A44993EE8CEBF917E49 /* Pods_iosAppTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4B7E1E53CD0F96FF5D49F77D /* Pods_iosAppTests.framework */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -49,6 +106,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		4B7E1E53CD0F96FF5D49F77D /* Pods_iosAppTests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_iosAppTests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
 		A1011000AABBCCDDEEFF0000 /* Config.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config.xcconfig; sourceTree = "<group>"; };
 		A1011002AABBCCDDEEFF0002 /* iOSApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = iOSApp.swift; sourceTree = "<group>"; };
 		A1011004AABBCCDDEEFF0004 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -63,15 +121,6 @@
 		A1011022AABBCCDDEEFF0022 /* SpaceGrotesk-Medium.otf */ = {isa = PBXFileReference; lastKnownFileType = file; path = "SpaceGrotesk-Medium.otf"; sourceTree = "<group>"; };
 		A1011023AABBCCDDEEFF0023 /* Pretendard-LICENSE.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "Pretendard-LICENSE.txt"; sourceTree = "<group>"; };
 		A1011024AABBCCDDEEFF0024 /* SpaceGrotesk-LICENSE.txt */ = {isa = PBXFileReference; lastKnownFileType = text; path = "SpaceGrotesk-LICENSE.txt"; sourceTree = "<group>"; };
-		FEA9D4AD37B8EF9BE110840A /* Salect.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Salect.app; sourceTree = BUILT_PRODUCTS_DIR; };
-		E8826845AA52179C7D024E2C /* Pods-iosApp.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-iosApp.release.xcconfig"; path = "Target Support Files/Pods-iosApp/Pods-iosApp.release.xcconfig"; sourceTree = "<group>"; };
-		EBFA57A1136EB99ED08D0227 /* Pods_iosApp.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_iosApp.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		FB31DD81F937480E4C5C663D /* Pods-iosApp.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-iosApp.debug.xcconfig"; path = "Target Support Files/Pods-iosApp/Pods-iosApp.debug.xcconfig"; sourceTree = "<group>"; };
-		A1011120AABBCCDDEEFF0120 /* OcrCaptureTextRecognizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OcrCaptureTextRecognizer.swift; sourceTree = "<group>"; };
-		A1011121AABBCCDDEEFF0121 /* SalectPhotoPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SalectPhotoPicker.swift; sourceTree = "<group>"; };
-		A1011122AABBCCDDEEFF0122 /* CaptureAction.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureAction.swift; sourceTree = "<group>"; };
-		A1011123AABBCCDDEEFF0123 /* CaptureItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureItem.swift; sourceTree = "<group>"; };
-		A1011124AABBCCDDEEFF0124 /* CaptureStrings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureStrings.swift; sourceTree = "<group>"; };
 		A1011025AABBCCDDEEFF0025 /* CaptureUiState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureUiState.swift; sourceTree = "<group>"; };
 		A1011026AABBCCDDEEFF0026 /* CaptureView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureView.swift; sourceTree = "<group>"; };
 		A1011027AABBCCDDEEFF0027 /* CaptureViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureViewModel.swift; sourceTree = "<group>"; };
@@ -83,7 +132,75 @@
 		A1011033AABBCCDDEEFF0033 /* CaptureViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureViewModelTests.swift; sourceTree = "<group>"; };
 		A1011034AABBCCDDEEFF0034 /* FakeCaptureTextRecognizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FakeCaptureTextRecognizer.swift; sourceTree = "<group>"; };
 		A1011034AABBCCDDEEFF0134 /* ExifCaptureTimeReaderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExifCaptureTimeReaderTests.swift; sourceTree = "<group>"; };
+		A1011120AABBCCDDEEFF0120 /* OcrCaptureTextRecognizer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OcrCaptureTextRecognizer.swift; sourceTree = "<group>"; };
+		A1011121AABBCCDDEEFF0121 /* SalectPhotoPicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SalectPhotoPicker.swift; sourceTree = "<group>"; };
+		A1011122AABBCCDDEEFF0122 /* CaptureAction.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureAction.swift; sourceTree = "<group>"; };
+		A1011123AABBCCDDEEFF0123 /* CaptureItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureItem.swift; sourceTree = "<group>"; };
+		A1011124AABBCCDDEEFF0124 /* CaptureStrings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CaptureStrings.swift; sourceTree = "<group>"; };
+		A1011201AABBCCDDEEFF0201 /* SocialSignInClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SocialSignInClient.swift; sourceTree = "<group>"; };
+		A1011202AABBCCDDEEFF0202 /* SocialSignInProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SocialSignInProvider.swift; sourceTree = "<group>"; };
+		A1011203AABBCCDDEEFF0203 /* SocialSignInResult.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SocialSignInResult.swift; sourceTree = "<group>"; };
+		A1011205AABBCCDDEEFF0205 /* NavigationStackCompat.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavigationStackCompat.swift; sourceTree = "<group>"; };
+		A1011206AABBCCDDEEFF0206 /* SalectActionButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SalectActionButton.swift; sourceTree = "<group>"; };
+		A1011207AABBCCDDEEFF0207 /* SalectBudgetMeter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SalectBudgetMeter.swift; sourceTree = "<group>"; };
+		A1011208AABBCCDDEEFF0208 /* SalectEntrance.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SalectEntrance.swift; sourceTree = "<group>"; };
+		A1011209AABBCCDDEEFF0209 /* SalectEntranceModifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SalectEntranceModifier.swift; sourceTree = "<group>"; };
+		A1011211AABBCCDDEEFF0211 /* SalectProductImage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SalectProductImage.swift; sourceTree = "<group>"; };
+		A1011212AABBCCDDEEFF0212 /* SalectToast.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SalectToast.swift; sourceTree = "<group>"; };
+		A1011213AABBCCDDEEFF0213 /* ViewExtensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ViewExtensions.swift; sourceTree = "<group>"; };
+		A1011214AABBCCDDEEFF0214 /* EntryStrings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EntryStrings.swift; sourceTree = "<group>"; };
+		A1011215AABBCCDDEEFF0215 /* EntryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EntryView.swift; sourceTree = "<group>"; };
+		A1011216AABBCCDDEEFF0216 /* AppRootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppRootView.swift; sourceTree = "<group>"; };
+		A1011217AABBCCDDEEFF0217 /* NavigationAction.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavigationAction.swift; sourceTree = "<group>"; };
+		A1011218AABBCCDDEEFF0218 /* Route.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Route.swift; sourceTree = "<group>"; };
+		A1011219AABBCCDDEEFF0219 /* OnboardingAction.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingAction.swift; sourceTree = "<group>"; };
+		A1011220AABBCCDDEEFF0220 /* OnboardingEvent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingEvent.swift; sourceTree = "<group>"; };
+		A1011221AABBCCDDEEFF0221 /* OnboardingLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingLayout.swift; sourceTree = "<group>"; };
+		A1011222AABBCCDDEEFF0222 /* OnboardingMessageView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingMessageView.swift; sourceTree = "<group>"; };
+		A1011223AABBCCDDEEFF0223 /* OnboardingMotion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingMotion.swift; sourceTree = "<group>"; };
+		A1011224AABBCCDDEEFF0224 /* OnboardingPage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingPage.swift; sourceTree = "<group>"; };
+		A1011225AABBCCDDEEFF0225 /* OnboardingRealView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingRealView.swift; sourceTree = "<group>"; };
+		A1011226AABBCCDDEEFF0226 /* OnboardingSample.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingSample.swift; sourceTree = "<group>"; };
+		A1011227AABBCCDDEEFF0227 /* OnboardingSelectView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingSelectView.swift; sourceTree = "<group>"; };
+		A1011228AABBCCDDEEFF0228 /* OnboardingStrings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingStrings.swift; sourceTree = "<group>"; };
+		A1011229AABBCCDDEEFF0229 /* OnboardingUiState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingUiState.swift; sourceTree = "<group>"; };
+		A1011230AABBCCDDEEFF0230 /* OnboardingView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingView.swift; sourceTree = "<group>"; };
+		A1011231AABBCCDDEEFF0231 /* OnboardingViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingViewModel.swift; sourceTree = "<group>"; };
+		A1011232AABBCCDDEEFF0232 /* SignInAction.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignInAction.swift; sourceTree = "<group>"; };
+		A1011233AABBCCDDEEFF0233 /* SignInButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignInButton.swift; sourceTree = "<group>"; };
+		A1011234AABBCCDDEEFF0234 /* SignInEvent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignInEvent.swift; sourceTree = "<group>"; };
+		A1011235AABBCCDDEEFF0235 /* SignInGalleryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignInGalleryView.swift; sourceTree = "<group>"; };
+		A1011236AABBCCDDEEFF0236 /* SignInLayout.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignInLayout.swift; sourceTree = "<group>"; };
+		A1011237AABBCCDDEEFF0237 /* SignInMotion.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignInMotion.swift; sourceTree = "<group>"; };
+		A1011238AABBCCDDEEFF0238 /* SignInProduct.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignInProduct.swift; sourceTree = "<group>"; };
+		A1011239AABBCCDDEEFF0239 /* SignInStrings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignInStrings.swift; sourceTree = "<group>"; };
+		A1011240AABBCCDDEEFF0240 /* SignInUiState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignInUiState.swift; sourceTree = "<group>"; };
+		A1011241AABBCCDDEEFF0241 /* SignInView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignInView.swift; sourceTree = "<group>"; };
+		A1011242AABBCCDDEEFF0242 /* SignInViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignInViewModel.swift; sourceTree = "<group>"; };
+		A1011243AABBCCDDEEFF0243 /* SalectSkeleton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SalectSkeleton.swift; sourceTree = "<group>"; };
+		A1011244AABBCCDDEEFF0244 /* SalectProductImageState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SalectProductImageState.swift; sourceTree = "<group>"; };
+		A1011251AABBCCDDEEFF0251 /* AppContainer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppContainer.swift; sourceTree = "<group>"; };
+		A1011252AABBCCDDEEFF0252 /* DefaultSocialSignInClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DefaultSocialSignInClient.swift; sourceTree = "<group>"; };
+		A1011253AABBCCDDEEFF0253 /* AppleSignInClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppleSignInClient.swift; sourceTree = "<group>"; };
+		A1011254AABBCCDDEEFF0254 /* KakaoSignInClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KakaoSignInClient.swift; sourceTree = "<group>"; };
+		A1011255AABBCCDDEEFF0255 /* KeychainItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainItem.swift; sourceTree = "<group>"; };
+		A1011256AABBCCDDEEFF0256 /* KeychainAuthTokenStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainAuthTokenStore.swift; sourceTree = "<group>"; };
+		A1011257AABBCCDDEEFF0257 /* KeychainAppleNameStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainAppleNameStore.swift; sourceTree = "<group>"; };
+		A1011258AABBCCDDEEFF0258 /* SalectBottomSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SalectBottomSheet.swift; sourceTree = "<group>"; };
+		A10112A0AABBCCDDEEFF02A0 /* SalectCloseButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SalectCloseButton.swift; sourceTree = "<group>"; };
+		A1011259AABBCCDDEEFF0259 /* SignInSheetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignInSheetView.swift; sourceTree = "<group>"; };
+		A101125AAABBCCDDEEFF025A /* FakeAuthRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FakeAuthRepository.swift; sourceTree = "<group>"; };
+		A101125BAABBCCDDEEFF025B /* FakeSocialSignInClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FakeSocialSignInClient.swift; sourceTree = "<group>"; };
+		A101125CAABBCCDDEEFF025C /* SignInViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignInViewModelTests.swift; sourceTree = "<group>"; };
+		A101125DAABBCCDDEEFF025D /* KeychainAuthTokenStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainAuthTokenStoreTests.swift; sourceTree = "<group>"; };
+		A101125EAABBCCDDEEFF025E /* iosApp.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = iosApp.entitlements; sourceTree = "<group>"; };
 		A1012042AABBCCDDEEFF0042 /* iosAppTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = iosAppTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		B26EC012BEDAF8265BE4BB54 /* Pods-iosAppTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-iosAppTests.debug.xcconfig"; path = "Target Support Files/Pods-iosAppTests/Pods-iosAppTests.debug.xcconfig"; sourceTree = "<group>"; };
+		E7E4AF0AB3FF870D98C1DEFA /* Pods-iosAppTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-iosAppTests.release.xcconfig"; path = "Target Support Files/Pods-iosAppTests/Pods-iosAppTests.release.xcconfig"; sourceTree = "<group>"; };
+		E8826845AA52179C7D024E2C /* Pods-iosApp.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-iosApp.release.xcconfig"; path = "Target Support Files/Pods-iosApp/Pods-iosApp.release.xcconfig"; sourceTree = "<group>"; };
+		EBFA57A1136EB99ED08D0227 /* Pods_iosApp.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_iosApp.framework; sourceTree = BUILT_PRODUCTS_DIR; };
+		FB31DD81F937480E4C5C663D /* Pods-iosApp.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-iosApp.debug.xcconfig"; path = "Target Support Files/Pods-iosApp/Pods-iosApp.debug.xcconfig"; sourceTree = "<group>"; };
+		FEA9D4AD37B8EF9BE110840A /* Salect.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Salect.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -99,6 +216,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				E63B8A44993EE8CEBF917E49 /* Pods_iosAppTests.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -108,11 +226,14 @@
 		1030E2EB8EFBD5F27A20D64D /* iosApp */ = {
 			isa = PBXGroup;
 			children = (
+				A101125EAABBCCDDEEFF025E /* iosApp.entitlements */,
 				A1011002AABBCCDDEEFF0002 /* iOSApp.swift */,
 				A1012011AABBCCDDEEFF0011 /* Ocr */,
 				A1012015AABBCCDDEEFF0015 /* Storage */,
 				A1011004AABBCCDDEEFF0004 /* Assets.xcassets */,
 				A1011006AABBCCDDEEFF0006 /* Info.plist */,
+				A1012201AABBCCDDEEFF0201 /* Auth */,
+				A1012250AABBCCDDEEFF0250 /* Di */,
 				A1012001AABBCCDDEEFF0001 /* Presentation */,
 				A1012003AABBCCDDEEFF0003 /* Resources */,
 				A1012000AABBCCDDEEFF0000 /* Preview Content */,
@@ -142,6 +263,10 @@
 			children = (
 				A1012013AABBCCDDEEFF0013 /* Capture */,
 				A1012012AABBCCDDEEFF0012 /* Component */,
+				A1012203AABBCCDDEEFF0203 /* Entry */,
+				A1012204AABBCCDDEEFF0204 /* Navigation */,
+				A1012205AABBCCDDEEFF0205 /* Onboarding */,
+				A1012206AABBCCDDEEFF0206 /* SignIn */,
 				A1012002AABBCCDDEEFF0002 /* Theme */,
 			);
 			path = Presentation;
@@ -178,40 +303,11 @@
 			path = Fonts;
 			sourceTree = "<group>";
 		};
-		C98E98B4AE0F51EAF578C098 /* Configuration */ = {
-			isa = PBXGroup;
-			children = (
-				A1011000AABBCCDDEEFF0000 /* Config.xcconfig */,
-			);
-			path = Configuration;
-			sourceTree = "<group>";
-		};
-		FBFDA0ED57CE363227DB6AC1 = {
-			isa = PBXGroup;
-			children = (
-				C98E98B4AE0F51EAF578C098 /* Configuration */,
-				1030E2EB8EFBD5F27A20D64D /* iosApp */,
-				A1012040AABBCCDDEEFF0040 /* iosAppTests */,
-				7332ACCB08708982CBFABD2D /* Products */,
-				FA337EF70D0EC84AF34FCD71 /* Pods */,
-				A1012010AABBCCDDEEFF0010 /* Frameworks */,
-			);
-			sourceTree = "<group>";
-		};
-		FA337EF70D0EC84AF34FCD71 /* Pods */ = {
-			isa = PBXGroup;
-			children = (
-				FB31DD81F937480E4C5C663D /* Pods-iosApp.debug.xcconfig */,
-				E8826845AA52179C7D024E2C /* Pods-iosApp.release.xcconfig */,
-			);
-			name = Pods;
-			path = Pods;
-			sourceTree = "<group>";
-		};
 		A1012010AABBCCDDEEFF0010 /* Frameworks */ = {
 			isa = PBXGroup;
 			children = (
 				EBFA57A1136EB99ED08D0227 /* Pods_iosApp.framework */,
+				4B7E1E53CD0F96FF5D49F77D /* Pods_iosAppTests.framework */,
 			);
 			name = Frameworks;
 			sourceTree = "<group>";
@@ -224,18 +320,21 @@
 			path = Ocr;
 			sourceTree = "<group>";
 		};
-		A1012015AABBCCDDEEFF0015 /* Storage */ = {
-			isa = PBXGroup;
-			children = (
-				A1011031AABBCCDDEEFF0031 /* CaptureTemporaryStore.swift */,
-				A1011031AABBCCDDEEFF0131 /* ExifCaptureTimeReader.swift */,
-			);
-			path = Storage;
-			sourceTree = "<group>";
-		};
 		A1012012AABBCCDDEEFF0012 /* Component */ = {
 			isa = PBXGroup;
 			children = (
+				A1011258AABBCCDDEEFF0258 /* SalectBottomSheet.swift */,
+				A10112A0AABBCCDDEEFF02A0 /* SalectCloseButton.swift */,
+				A1011205AABBCCDDEEFF0205 /* NavigationStackCompat.swift */,
+				A1011206AABBCCDDEEFF0206 /* SalectActionButton.swift */,
+				A1011207AABBCCDDEEFF0207 /* SalectBudgetMeter.swift */,
+				A1011208AABBCCDDEEFF0208 /* SalectEntrance.swift */,
+				A1011209AABBCCDDEEFF0209 /* SalectEntranceModifier.swift */,
+				A1011211AABBCCDDEEFF0211 /* SalectProductImage.swift */,
+				A1011244AABBCCDDEEFF0244 /* SalectProductImageState.swift */,
+				A1011243AABBCCDDEEFF0243 /* SalectSkeleton.swift */,
+				A1011212AABBCCDDEEFF0212 /* SalectToast.swift */,
+				A1011213AABBCCDDEEFF0213 /* ViewExtensions.swift */,
 				A1011121AABBCCDDEEFF0121 /* SalectPhotoPicker.swift */,
 				A1011032AABBCCDDEEFF0032 /* SalectPriceFormatter.swift */,
 				A1011032AABBCCDDEEFF0132 /* SalectDateTimeFormatter.swift */,
@@ -257,14 +356,141 @@
 			path = Capture;
 			sourceTree = "<group>";
 		};
+		A1012015AABBCCDDEEFF0015 /* Storage */ = {
+			isa = PBXGroup;
+			children = (
+				A1011257AABBCCDDEEFF0257 /* KeychainAppleNameStore.swift */,
+				A1011256AABBCCDDEEFF0256 /* KeychainAuthTokenStore.swift */,
+				A1011255AABBCCDDEEFF0255 /* KeychainItem.swift */,
+				A1011031AABBCCDDEEFF0031 /* CaptureTemporaryStore.swift */,
+				A1011031AABBCCDDEEFF0131 /* ExifCaptureTimeReader.swift */,
+			);
+			path = Storage;
+			sourceTree = "<group>";
+		};
 		A1012040AABBCCDDEEFF0040 /* iosAppTests */ = {
 			isa = PBXGroup;
 			children = (
+				A101125DAABBCCDDEEFF025D /* KeychainAuthTokenStoreTests.swift */,
+				A101125CAABBCCDDEEFF025C /* SignInViewModelTests.swift */,
+				A101125BAABBCCDDEEFF025B /* FakeSocialSignInClient.swift */,
+				A101125AAABBCCDDEEFF025A /* FakeAuthRepository.swift */,
 				A1011033AABBCCDDEEFF0033 /* CaptureViewModelTests.swift */,
 				A1011034AABBCCDDEEFF0034 /* FakeCaptureTextRecognizer.swift */,
 				A1011034AABBCCDDEEFF0134 /* ExifCaptureTimeReaderTests.swift */,
 			);
 			path = iosAppTests;
+			sourceTree = "<group>";
+		};
+		A1012201AABBCCDDEEFF0201 /* Auth */ = {
+			isa = PBXGroup;
+			children = (
+				A1011254AABBCCDDEEFF0254 /* KakaoSignInClient.swift */,
+				A1011253AABBCCDDEEFF0253 /* AppleSignInClient.swift */,
+				A1011252AABBCCDDEEFF0252 /* DefaultSocialSignInClient.swift */,
+				A1011201AABBCCDDEEFF0201 /* SocialSignInClient.swift */,
+				A1011202AABBCCDDEEFF0202 /* SocialSignInProvider.swift */,
+				A1011203AABBCCDDEEFF0203 /* SocialSignInResult.swift */,
+			);
+			path = Auth;
+			sourceTree = "<group>";
+		};
+		A1012203AABBCCDDEEFF0203 /* Entry */ = {
+			isa = PBXGroup;
+			children = (
+				A1011214AABBCCDDEEFF0214 /* EntryStrings.swift */,
+				A1011215AABBCCDDEEFF0215 /* EntryView.swift */,
+			);
+			path = Entry;
+			sourceTree = "<group>";
+		};
+		A1012204AABBCCDDEEFF0204 /* Navigation */ = {
+			isa = PBXGroup;
+			children = (
+				A1011216AABBCCDDEEFF0216 /* AppRootView.swift */,
+				A1011217AABBCCDDEEFF0217 /* NavigationAction.swift */,
+				A1011218AABBCCDDEEFF0218 /* Route.swift */,
+			);
+			path = Navigation;
+			sourceTree = "<group>";
+		};
+		A1012205AABBCCDDEEFF0205 /* Onboarding */ = {
+			isa = PBXGroup;
+			children = (
+				A1011219AABBCCDDEEFF0219 /* OnboardingAction.swift */,
+				A1011220AABBCCDDEEFF0220 /* OnboardingEvent.swift */,
+				A1011221AABBCCDDEEFF0221 /* OnboardingLayout.swift */,
+				A1011222AABBCCDDEEFF0222 /* OnboardingMessageView.swift */,
+				A1011223AABBCCDDEEFF0223 /* OnboardingMotion.swift */,
+				A1011224AABBCCDDEEFF0224 /* OnboardingPage.swift */,
+				A1011225AABBCCDDEEFF0225 /* OnboardingRealView.swift */,
+				A1011226AABBCCDDEEFF0226 /* OnboardingSample.swift */,
+				A1011227AABBCCDDEEFF0227 /* OnboardingSelectView.swift */,
+				A1011228AABBCCDDEEFF0228 /* OnboardingStrings.swift */,
+				A1011229AABBCCDDEEFF0229 /* OnboardingUiState.swift */,
+				A1011230AABBCCDDEEFF0230 /* OnboardingView.swift */,
+				A1011231AABBCCDDEEFF0231 /* OnboardingViewModel.swift */,
+			);
+			path = Onboarding;
+			sourceTree = "<group>";
+		};
+		A1012206AABBCCDDEEFF0206 /* SignIn */ = {
+			isa = PBXGroup;
+			children = (
+				A1011259AABBCCDDEEFF0259 /* SignInSheetView.swift */,
+				A1011232AABBCCDDEEFF0232 /* SignInAction.swift */,
+				A1011233AABBCCDDEEFF0233 /* SignInButton.swift */,
+				A1011234AABBCCDDEEFF0234 /* SignInEvent.swift */,
+				A1011235AABBCCDDEEFF0235 /* SignInGalleryView.swift */,
+				A1011236AABBCCDDEEFF0236 /* SignInLayout.swift */,
+				A1011237AABBCCDDEEFF0237 /* SignInMotion.swift */,
+				A1011238AABBCCDDEEFF0238 /* SignInProduct.swift */,
+				A1011239AABBCCDDEEFF0239 /* SignInStrings.swift */,
+				A1011240AABBCCDDEEFF0240 /* SignInUiState.swift */,
+				A1011241AABBCCDDEEFF0241 /* SignInView.swift */,
+				A1011242AABBCCDDEEFF0242 /* SignInViewModel.swift */,
+			);
+			path = SignIn;
+			sourceTree = "<group>";
+		};
+		A1012250AABBCCDDEEFF0250 /* Di */ = {
+			isa = PBXGroup;
+			children = (
+				A1011251AABBCCDDEEFF0251 /* AppContainer.swift */,
+			);
+			path = Di;
+			sourceTree = "<group>";
+		};
+		C98E98B4AE0F51EAF578C098 /* Configuration */ = {
+			isa = PBXGroup;
+			children = (
+				A1011000AABBCCDDEEFF0000 /* Config.xcconfig */,
+			);
+			path = Configuration;
+			sourceTree = "<group>";
+		};
+		FA337EF70D0EC84AF34FCD71 /* Pods */ = {
+			isa = PBXGroup;
+			children = (
+				FB31DD81F937480E4C5C663D /* Pods-iosApp.debug.xcconfig */,
+				E8826845AA52179C7D024E2C /* Pods-iosApp.release.xcconfig */,
+				B26EC012BEDAF8265BE4BB54 /* Pods-iosAppTests.debug.xcconfig */,
+				E7E4AF0AB3FF870D98C1DEFA /* Pods-iosAppTests.release.xcconfig */,
+			);
+			name = Pods;
+			path = Pods;
+			sourceTree = "<group>";
+		};
+		FBFDA0ED57CE363227DB6AC1 = {
+			isa = PBXGroup;
+			children = (
+				C98E98B4AE0F51EAF578C098 /* Configuration */,
+				1030E2EB8EFBD5F27A20D64D /* iosApp */,
+				A1012040AABBCCDDEEFF0040 /* iosAppTests */,
+				7332ACCB08708982CBFABD2D /* Products */,
+				FA337EF70D0EC84AF34FCD71 /* Pods */,
+				A1012010AABBCCDDEEFF0010 /* Frameworks */,
+			);
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -286,8 +512,6 @@
 			dependencies = (
 			);
 			name = iosApp;
-			packageProductDependencies = (
-			);
 			productName = iosApp;
 			productReference = FEA9D4AD37B8EF9BE110840A /* Salect.app */;
 			productType = "com.apple.product-type.application";
@@ -296,6 +520,7 @@
 			isa = PBXNativeTarget;
 			buildConfigurationList = A1012046AABBCCDDEEFF0046 /* Build configuration list for PBXNativeTarget "iosAppTests" */;
 			buildPhases = (
+				5A7D770B48B7384902215743 /* [CP] Check Pods Manifest.lock */,
 				A1012043AABBCCDDEEFF0043 /* Sources */,
 				A1012044AABBCCDDEEFF0044 /* Frameworks */,
 			);
@@ -365,25 +590,6 @@
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXShellScriptBuildPhase section */
-		CB971FB824FC4D3F47D62639 /* Compile Kotlin Framework */ = {
-			isa = PBXShellScriptBuildPhase;
-			alwaysOutOfDate = 1;
-			buildActionMask = 2147483647;
-			files = (
-			);
-			inputFileListPaths = (
-			);
-			inputPaths = (
-			);
-			name = "Compile Kotlin Framework";
-			outputFileListPaths = (
-			);
-			outputPaths = (
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-			shellPath = /bin/sh;
-			shellScript = "set -e\nif [ \"YES\" = \"$OVERRIDE_KOTLIN_BUILD_IDE_SUPPORTED\" ]; then\n  echo \"Skipping Gradle build task invocation due to OVERRIDE_KOTLIN_BUILD_IDE_SUPPORTED environment variable set to \\\"YES\\\"\"\n  exit 0\nfi\ncd \"$SRCROOT/..\"\nif [ -z \"$JAVA_HOME\" ]; then\n  export JAVA_HOME=\"$(/usr/libexec/java_home -v 17 2>/dev/null || /usr/libexec/java_home 2>/dev/null || true)\"\nfi\nchmod +x ./gradlew\n./gradlew :shared:embedAndSignAppleFrameworkForXcode --stacktrace\n";
-		};
 		38E0C9A30F7DAA74D8453EF0 /* [CP] Check Pods Manifest.lock */ = {
 			isa = PBXShellScriptBuildPhase;
 			buildActionMask = 2147483647;
@@ -413,6 +619,7 @@
 			);
 			inputPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-iosApp/Pods-iosApp-resources.sh",
+				"${PODS_CONFIGURATION_BUILD_DIR}/Alamofire/Alamofire.bundle",
 				"${PODS_CONFIGURATION_BUILD_DIR}/GTMSessionFetcher/GTMSessionFetcher_Core_Privacy.bundle",
 				"${PODS_CONFIGURATION_BUILD_DIR}/GoogleDataTransport/GoogleDataTransport_Privacy.bundle",
 				"${PODS_CONFIGURATION_BUILD_DIR}/GoogleToolboxForMac/GoogleToolboxForMac_Privacy.bundle",
@@ -424,6 +631,7 @@
 			);
 			name = "[CP] Copy Pods Resources";
 			outputPaths = (
+				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/Alamofire.bundle",
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/GTMSessionFetcher_Core_Privacy.bundle",
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/GoogleDataTransport_Privacy.bundle",
 				"${TARGET_BUILD_DIR}/${UNLOCALIZED_RESOURCES_FOLDER_PATH}/GoogleToolboxForMac_Privacy.bundle",
@@ -438,13 +646,120 @@
 			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-iosApp/Pods-iosApp-resources.sh\"\n";
 			showEnvVarsInLog = 0;
 		};
+		5A7D770B48B7384902215743 /* [CP] Check Pods Manifest.lock */ = {
+			isa = PBXShellScriptBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+				"${PODS_PODFILE_DIR_PATH}/Podfile.lock",
+				"${PODS_ROOT}/Manifest.lock",
+			);
+			name = "[CP] Check Pods Manifest.lock";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+				"$(DERIVED_FILE_DIR)/Pods-iosAppTests-checkManifestLockResult.txt",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "diff \"${PODS_PODFILE_DIR_PATH}/Podfile.lock\" \"${PODS_ROOT}/Manifest.lock\" > /dev/null\nif [ $? != 0 ] ; then\n    # print error to STDERR\n    echo \"error: The sandbox is not in sync with the Podfile.lock. Run 'pod install' or update your CocoaPods installation.\" >&2\n    exit 1\nfi\n# This output is used by Xcode 'outputs' to avoid re-running this script phase.\necho \"SUCCESS\" > \"${SCRIPT_OUTPUT_FILE_0}\"\n";
+			showEnvVarsInLog = 0;
+		};
+		CB971FB824FC4D3F47D62639 /* Compile Kotlin Framework */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			inputFileListPaths = (
+			);
+			inputPaths = (
+			);
+			name = "Compile Kotlin Framework";
+			outputFileListPaths = (
+			);
+			outputPaths = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "set -e\nif [ \"YES\" = \"$OVERRIDE_KOTLIN_BUILD_IDE_SUPPORTED\" ]; then\n  echo \"Skipping Gradle build task invocation due to OVERRIDE_KOTLIN_BUILD_IDE_SUPPORTED environment variable set to \\\"YES\\\"\"\n  exit 0\nfi\ncd \"$SRCROOT/..\"\nif [ -z \"$JAVA_HOME\" ]; then\n  export JAVA_HOME=\"$(/usr/libexec/java_home -v 17 2>/dev/null || /usr/libexec/java_home 2>/dev/null || true)\"\nfi\nchmod +x ./gradlew\n./gradlew :shared:embedAndSignAppleFrameworkForXcode --stacktrace\n";
+		};
 /* End PBXShellScriptBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		A1012043AABBCCDDEEFF0043 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A101025DAABBCCDDEEFF025D /* KeychainAuthTokenStoreTests.swift in Sources */,
+				A101025CAABBCCDDEEFF025C /* SignInViewModelTests.swift in Sources */,
+				A101025BAABBCCDDEEFF025B /* FakeSocialSignInClient.swift in Sources */,
+				A101025AAABBCCDDEEFF025A /* FakeAuthRepository.swift in Sources */,
+				A1010033AABBCCDDEEFF0033 /* CaptureViewModelTests.swift in Sources */,
+				A1010034AABBCCDDEEFF0034 /* FakeCaptureTextRecognizer.swift in Sources */,
+				A1010034AABBCCDDEEFF0134 /* ExifCaptureTimeReaderTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		DC56617BD6DD73C26DAD6C61 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A1010259AABBCCDDEEFF0259 /* SignInSheetView.swift in Sources */,
+				A1010258AABBCCDDEEFF0258 /* SalectBottomSheet.swift in Sources */,
+				A10102A0AABBCCDDEEFF02A0 /* SalectCloseButton.swift in Sources */,
+				A1010257AABBCCDDEEFF0257 /* KeychainAppleNameStore.swift in Sources */,
+				A1010256AABBCCDDEEFF0256 /* KeychainAuthTokenStore.swift in Sources */,
+				A1010255AABBCCDDEEFF0255 /* KeychainItem.swift in Sources */,
+				A1010254AABBCCDDEEFF0254 /* KakaoSignInClient.swift in Sources */,
+				A1010253AABBCCDDEEFF0253 /* AppleSignInClient.swift in Sources */,
+				A1010252AABBCCDDEEFF0252 /* DefaultSocialSignInClient.swift in Sources */,
+				A1010251AABBCCDDEEFF0251 /* AppContainer.swift in Sources */,
+				A1010201AABBCCDDEEFF0201 /* SocialSignInClient.swift in Sources */,
+				A1010202AABBCCDDEEFF0202 /* SocialSignInProvider.swift in Sources */,
+				A1010203AABBCCDDEEFF0203 /* SocialSignInResult.swift in Sources */,
+				A1010205AABBCCDDEEFF0205 /* NavigationStackCompat.swift in Sources */,
+				A1010206AABBCCDDEEFF0206 /* SalectActionButton.swift in Sources */,
+				A1010207AABBCCDDEEFF0207 /* SalectBudgetMeter.swift in Sources */,
+				A1010208AABBCCDDEEFF0208 /* SalectEntrance.swift in Sources */,
+				A1010209AABBCCDDEEFF0209 /* SalectEntranceModifier.swift in Sources */,
+				A1010211AABBCCDDEEFF0211 /* SalectProductImage.swift in Sources */,
+				A1010244AABBCCDDEEFF0244 /* SalectProductImageState.swift in Sources */,
+				A1010243AABBCCDDEEFF0243 /* SalectSkeleton.swift in Sources */,
+				A1010212AABBCCDDEEFF0212 /* SalectToast.swift in Sources */,
+				A1010213AABBCCDDEEFF0213 /* ViewExtensions.swift in Sources */,
+				A1010214AABBCCDDEEFF0214 /* EntryStrings.swift in Sources */,
+				A1010215AABBCCDDEEFF0215 /* EntryView.swift in Sources */,
+				A1010216AABBCCDDEEFF0216 /* AppRootView.swift in Sources */,
+				A1010217AABBCCDDEEFF0217 /* NavigationAction.swift in Sources */,
+				A1010218AABBCCDDEEFF0218 /* Route.swift in Sources */,
+				A1010219AABBCCDDEEFF0219 /* OnboardingAction.swift in Sources */,
+				A1010220AABBCCDDEEFF0220 /* OnboardingEvent.swift in Sources */,
+				A1010221AABBCCDDEEFF0221 /* OnboardingLayout.swift in Sources */,
+				A1010222AABBCCDDEEFF0222 /* OnboardingMessageView.swift in Sources */,
+				A1010223AABBCCDDEEFF0223 /* OnboardingMotion.swift in Sources */,
+				A1010224AABBCCDDEEFF0224 /* OnboardingPage.swift in Sources */,
+				A1010225AABBCCDDEEFF0225 /* OnboardingRealView.swift in Sources */,
+				A1010226AABBCCDDEEFF0226 /* OnboardingSample.swift in Sources */,
+				A1010227AABBCCDDEEFF0227 /* OnboardingSelectView.swift in Sources */,
+				A1010228AABBCCDDEEFF0228 /* OnboardingStrings.swift in Sources */,
+				A1010229AABBCCDDEEFF0229 /* OnboardingUiState.swift in Sources */,
+				A1010230AABBCCDDEEFF0230 /* OnboardingView.swift in Sources */,
+				A1010231AABBCCDDEEFF0231 /* OnboardingViewModel.swift in Sources */,
+				A1010232AABBCCDDEEFF0232 /* SignInAction.swift in Sources */,
+				A1010233AABBCCDDEEFF0233 /* SignInButton.swift in Sources */,
+				A1010234AABBCCDDEEFF0234 /* SignInEvent.swift in Sources */,
+				A1010235AABBCCDDEEFF0235 /* SignInGalleryView.swift in Sources */,
+				A1010236AABBCCDDEEFF0236 /* SignInLayout.swift in Sources */,
+				A1010237AABBCCDDEEFF0237 /* SignInMotion.swift in Sources */,
+				A1010238AABBCCDDEEFF0238 /* SignInProduct.swift in Sources */,
+				A1010239AABBCCDDEEFF0239 /* SignInStrings.swift in Sources */,
+				A1010240AABBCCDDEEFF0240 /* SignInUiState.swift in Sources */,
+				A1010241AABBCCDDEEFF0241 /* SignInView.swift in Sources */,
+				A1010242AABBCCDDEEFF0242 /* SignInViewModel.swift in Sources */,
 				A1010002AABBCCDDEEFF0002 /* iOSApp.swift in Sources */,
 				A1010010AABBCCDDEEFF0010 /* SalectColors.swift in Sources */,
 				A1010011AABBCCDDEEFF0011 /* SalectTypography.swift in Sources */,
@@ -463,16 +778,6 @@
 				A1010122AABBCCDDEEFF0122 /* CaptureAction.swift in Sources */,
 				A1010121AABBCCDDEEFF0121 /* SalectPhotoPicker.swift in Sources */,
 				A1010120AABBCCDDEEFF0120 /* OcrCaptureTextRecognizer.swift in Sources */,
-			);
-			runOnlyForDeploymentPostprocessing = 0;
-		};
-		A1012043AABBCCDDEEFF0043 /* Sources */ = {
-			isa = PBXSourcesBuildPhase;
-			buildActionMask = 2147483647;
-			files = (
-				A1010033AABBCCDDEEFF0033 /* CaptureViewModelTests.swift in Sources */,
-				A1010034AABBCCDDEEFF0034 /* FakeCaptureTextRecognizer.swift in Sources */,
-				A1010034AABBCCDDEEFF0134 /* ExifCaptureTimeReaderTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -615,6 +920,7 @@
 				ARCHS = "$(ARCHS_STANDARD)";
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = iosApp/iosApp.entitlements;
 				CODE_SIGN_IDENTITY = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				DEVELOPMENT_ASSET_PATHS = "\"iosApp/Preview Content\"";
@@ -628,7 +934,7 @@
 				INFOPLIST_FILE = iosApp/Info.plist;
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = NO;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				LD_RUNPATH_SEARCH_PATHS = (
@@ -646,46 +952,9 @@
 			};
 			name = Release;
 		};
-		D99B43725F1DF502B1C84AB0 /* Debug */ = {
-			isa = XCBuildConfiguration;
-			baseConfigurationReference = FB31DD81F937480E4C5C663D /* Pods-iosApp.debug.xcconfig */;
-			buildSettings = {
-				ARCHS = "$(ARCHS_STANDARD)";
-				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
-				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
-				CODE_SIGN_IDENTITY = "Apple Development";
-				CODE_SIGN_STYLE = Automatic;
-				DEVELOPMENT_ASSET_PATHS = "\"iosApp/Preview Content\"";
-				DEVELOPMENT_TEAM = 23ULXV7A5W;
-				ENABLE_PREVIEWS = YES;
-				FRAMEWORK_SEARCH_PATHS = (
-					"$(inherited)",
-					"$(SRCROOT)/../shared/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)",
-				);
-				GENERATE_INFOPLIST_FILE = YES;
-				INFOPLIST_FILE = iosApp/Info.plist;
-				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
-				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
-				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
-				LD_RUNPATH_SEARCH_PATHS = (
-					"$(inherited)",
-					"@executable_path/Frameworks",
-				);
-				OTHER_LDFLAGS = (
-					"$(inherited)",
-					"-framework",
-					Shared,
-				);
-				SWIFT_EMIT_LOC_STRINGS = YES;
-				SWIFT_VERSION = 5.0;
-				TARGETED_DEVICE_FAMILY = "1,2";
-			};
-			name = Debug;
-		};
 		A1012047AABBCCDDEEFF0047 /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = B26EC012BEDAF8265BE4BB54 /* Pods-iosAppTests.debug.xcconfig */;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
@@ -706,6 +975,7 @@
 		};
 		A1012048AABBCCDDEEFF0048 /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = E7E4AF0AB3FF870D98C1DEFA /* Pods-iosAppTests.release.xcconfig */;
 			buildSettings = {
 				BUNDLE_LOADER = "$(TEST_HOST)";
 				CODE_SIGN_STYLE = Automatic;
@@ -723,6 +993,45 @@
 				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/Salect.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Salect";
 			};
 			name = Release;
+		};
+		D99B43725F1DF502B1C84AB0 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = FB31DD81F937480E4C5C663D /* Pods-iosApp.debug.xcconfig */;
+			buildSettings = {
+				ARCHS = "$(ARCHS_STANDARD)";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_ENTITLEMENTS = iosApp/iosApp.entitlements;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_ASSET_PATHS = "\"iosApp/Preview Content\"";
+				DEVELOPMENT_TEAM = 23ULXV7A5W;
+				ENABLE_PREVIEWS = YES;
+				FRAMEWORK_SEARCH_PATHS = (
+					"$(inherited)",
+					"$(SRCROOT)/../shared/build/xcode-frameworks/$(CONFIGURATION)/$(SDK_NAME)",
+				);
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = iosApp/Info.plist;
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = NO;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-framework",
+					Shared,
+				);
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
 		};
 /* End XCBuildConfiguration section */
 

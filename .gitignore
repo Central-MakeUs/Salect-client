@@ -20,3 +20,6 @@ node_modules/
 
 # CocoaPods
 iosApp/Pods/
+
+# 앱 키 등 이 기기에만 두는 iOS 설정
+iosApp/Configuration/Local.xcconfig
