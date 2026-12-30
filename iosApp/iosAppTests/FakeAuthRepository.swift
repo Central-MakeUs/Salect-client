@@ -6,8 +6,15 @@ final class FakeAuthRepository: AuthRepository {
 
     private(set) var credentials: [SocialCredential] = []
 
+    private(set) var signUps: [(token: String, terms: [Terms], name: String?)] = []
+
     func signIn(credential: SocialCredential) async throws -> any AppResult {
         credentials.append(credential)
+        return result
+    }
+
+    func signUp(signUpToken: String, agreedTerms: [Terms], name: String?) async throws -> any AppResult {
+        signUps.append((signUpToken, agreedTerms, name))
         return result
     }
 

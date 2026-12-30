@@ -5,7 +5,7 @@ import UIKit
 /// Sign in with Apple로 ID 토큰을 받는다.
 @MainActor
 final class AppleSignInClient: NSObject {
-    private let nameStore = KeychainAppleNameStore()
+    private let nameStore: AppleNameStore
 
     private var continuation: CheckedContinuation<SocialSignInResult, Never>?
 
@@ -19,8 +19,11 @@ final class AppleSignInClient: NSObject {
     private func toResult(_ authorization: ASAuthorization) -> SocialSignInResult {
         if let credential = authorization.credential as? ASAuthorizationAppleIDCredential,
            let idToken = credential.identityToken.flatMap({ String(data: $0, encoding: .utf8) }) {
-            nameStore.save(credential.fullName)
-            return .success(SocialCredential(provider: .apple, idToken: idToken, nonce: nonce))
+            nameStore.save(credential.fullName, userId: credential.user)
+            return .success(
+                SocialCredential(provider: .apple, idToken: idToken, nonce: nonce),
+                name: nameStore.load(userId: credential.user)
+            )
         } else {
             return .failure(AppErrorUnknown(cause: KotlinThrowable(message: "Apple ID token is missing")))
         }
@@ -49,6 +52,10 @@ final class AppleSignInClient: NSObject {
             self.continuation = continuation
             controller.performRequests()
         }
+    }
+
+    init(nameStore: AppleNameStore) {
+        self.nameStore = nameStore
     }
 }
 

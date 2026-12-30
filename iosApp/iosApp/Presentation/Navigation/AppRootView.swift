@@ -31,6 +31,13 @@ struct AppRootView: View {
         }
     }
 
+    /// 메인 화면이 생기면 그리로 옮긴다. 그 전까지는 처음 화면으로 돌아가 알리기만 한다.
+    private func finishAuthentication(message: String) {
+        isSignInSheetPresented = false
+        path = []
+        toastMessage = message
+    }
+
     private func navigate(_ action: NavigationAction) {
         switch action {
         case .navigateToOnboarding:
@@ -45,11 +52,16 @@ struct AppRootView: View {
             isSignInSheetPresented = true
         case .dismissSignInSheet:
             isSignInSheetPresented = false
-        case .finishSignIn:
-            // 메인 화면이 생기면 그리로 옮긴다. 그 전까지는 처음 화면으로 돌아가 알리기만 한다.
+        case .navigateToTerms(let ticket):
             isSignInSheetPresented = false
-            path = []
-            toastMessage = SignInStrings.signInSuccess
+            path.append(.terms(ticket))
+        case .finishSignIn:
+            finishAuthentication(message: SignInStrings.signInSuccess)
+        case .finishSignUp:
+            finishAuthentication(message: TermsStrings.signUpSuccess)
+        case .restartSignIn(let error):
+            _ = path.popLast()
+            toastMessage = TermsStrings.restartMessage(error)
         }
     }
 
@@ -66,6 +78,11 @@ struct AppRootView: View {
         case .signIn:
             SignInView(
                 viewModel: container.makeSignInViewModel(),
+                onNavigationAction: navigate
+            )
+        case .terms(let ticket):
+            TermsView(
+                viewModel: container.makeTermsViewModel(ticket: ticket),
                 onNavigationAction: navigate
             )
         case .capture:

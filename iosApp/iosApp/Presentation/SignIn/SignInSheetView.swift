@@ -29,8 +29,8 @@ struct SignInSheetView: View {
                 onNavigationAction(.dismissSignInSheet)
             case .finishSignIn:
                 onNavigationAction(.finishSignIn)
-            case .showSignUpRequired:
-                toastMessage = SignInStrings.signUpRequired
+            case .navigateToTerms(let ticket):
+                onNavigationAction(.navigateToTerms(ticket))
             case .showSignInFailure(let error):
                 toastMessage = SignInStrings.failure(error)
             }
