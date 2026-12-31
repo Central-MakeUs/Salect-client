@@ -4,7 +4,10 @@ import Foundation
 enum SalectPriceFormatter {
     private static let numberStyle = IntegerFormatStyle<Int64>.number.locale(Locale(identifier: "ko_KR"))
 
-    static func price(_ amount: Int64) -> String { "\(amount.formatted(numberStyle))원" }
+    /// 단위를 다른 글꼴로 따로 붙일 때 쓰는 금액
+    static func amount(_ amount: Int64) -> String { amount.formatted(numberStyle) }
+
+    static func price(_ amount: Int64) -> String { "\(self.amount(amount))원" }
 
     static func discountRate(_ percent: Int32) -> String { "\(percent)%" }
 }

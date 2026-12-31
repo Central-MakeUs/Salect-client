@@ -5,3 +5,10 @@ PRODUCT_BUNDLE_IDENTIFIER=com.salect.salect
 
 CURRENT_PROJECT_VERSION=1
 MARKETING_VERSION=1.0
+
+// 저장소에 올리지 않는 값은 Local.xcconfig에 적는다(.gitignore).
+//   KAKAO_NATIVE_APP_KEY=카카오 네이티브 앱 키
+//   API_HOST=서버 주소에서 https:// 를 뺀 부분
+KAKAO_NATIVE_APP_KEY=
+API_HOST=
+#include? "Local.xcconfig"

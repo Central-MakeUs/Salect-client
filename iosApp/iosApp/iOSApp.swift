@@ -1,22 +1,13 @@
-import Shared
 import SwiftUI
 
 @main
 struct iOSApp: App {
+    private let container = AppContainer()
+
     var body: some Scene {
         WindowGroup {
-            CaptureView(
-                viewModel: CaptureViewModel(
-                    readCaptureUseCase: ReadCaptureUseCase(
-                        recognizer: OcrCaptureTextRecognizer(),
-                        timeReader: ExifCaptureTimeReader(),
-                        captureTextPolicy: CaptureTextPolicy(),
-                        rereadLinePolicy: RereadLinePolicy()
-                    ),
-                    captureCountPolicy: CaptureCountPolicy(),
-                    captureFileStore: CaptureTemporaryStore()
-                )
-            )
+            AppRootView(container: container)
+                .onOpenURL(perform: KakaoSignInClient.handle)
         }
     }
 
