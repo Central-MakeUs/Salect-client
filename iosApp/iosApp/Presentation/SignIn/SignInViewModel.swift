@@ -24,21 +24,21 @@ final class SignInViewModel: ObservableObject {
         return .showSignInFailure(error)
     }
 
-    private func toEvent(_ result: any AppResult) -> SignInEvent {
+    private func toEvent(_ result: any AppResult, name: String?) -> SignInEvent {
         switch (result as? AppResultSuccess<AnyObject>)?.data {
         case is SignInResultSignedIn:
             return .finishSignIn
-        case is SignInResultSignUpRequired:
-            return .showSignUpRequired
+        case let required as SignInResultSignUpRequired:
+            return .navigateToTerms(SignUpTicket(token: required.signUpToken, name: name))
         default:
             return toFailure((result as? AppResultFailure)?.error ?? AppErrorUnknown(cause: nil))
         }
     }
 
     /// 취소되면 nil을 돌려준다.
-    private func requestSignIn(with credential: SocialCredential) async -> SignInEvent? {
+    private func requestSignIn(with credential: SocialCredential, name: String?) async -> SignInEvent? {
         do {
-            return toEvent(try await signInUseCase.invoke(credential: credential))
+            return toEvent(try await signInUseCase.invoke(credential: credential), name: name)
         } catch {
             // UseCase는 실패를 AppResult로 반환하므로 여기에는 취소만 도달한다.
             return nil
@@ -49,8 +49,8 @@ final class SignInViewModel: ObservableObject {
         let event: SignInEvent?
 
         switch await signInClient.requestCredential(from: provider) {
-        case .success(let credential):
-            event = await requestSignIn(with: credential)
+        case .success(let credential, let name):
+            event = await requestSignIn(with: credential, name: name)
         case .cancelled:
             // 취소는 오류가 아니므로 문구 없이 화면에 머문다.
             event = nil

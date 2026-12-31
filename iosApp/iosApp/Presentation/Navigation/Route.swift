@@ -6,5 +6,7 @@ enum Route: Hashable {
 
     case signIn
 
+    case terms(SignUpTicket)
+
     case capture
 }

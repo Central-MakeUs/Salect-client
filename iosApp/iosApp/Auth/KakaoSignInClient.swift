@@ -53,7 +53,7 @@ final class KakaoSignInClient {
         // 서버에 보낼 ID 토큰만 쓴다. SDK가 보안 저장소 밖에 저장한 카카오 토큰은 지운다(9장).
         TokenManager.manager.deleteToken()
         if let idToken = token?.idToken {
-            return .success(SocialCredential(provider: .kakao, idToken: idToken, nonce: nonce))
+            return .success(SocialCredential(provider: .kakao, idToken: idToken, nonce: nonce), name: nil)
         } else if let error = error, isCancelled(error) {
             return .cancelled
         } else {

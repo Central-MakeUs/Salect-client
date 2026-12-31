@@ -20,8 +20,6 @@ enum SignInStrings {
 
     static let connectionFailure = "연결이 원활하지 않아요. 잠시 후 다시 시도해 주세요."
 
-    static let signUpRequired = "아직 가입하지 않은 계정이에요."
-
     static let signInSuccess = "로그인했어요."
 
     // MARK: - 기존 계정 로그인

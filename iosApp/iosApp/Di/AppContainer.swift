@@ -8,6 +8,8 @@ final class AppContainer {
 
     private let signInClient: SocialSignInClient
 
+    private let appleNameStore: AppleNameStore = KeychainAppleNameStore()
+
     /// `Configuration/Local.xcconfig`에 적은 값. 파일이나 값이 없으면 빈 문자열이다.
     private static func configurationValue(_ key: String) -> String {
         Bundle.main.object(forInfoDictionaryKey: key) as? String ?? ""
@@ -18,6 +20,16 @@ final class AppContainer {
             savedProducts: savedProducts,
             signInClient: signInClient,
             signInUseCase: SignInUseCase(authRepository: sharedContainer.authRepository)
+        )
+    }
+
+    func makeTermsViewModel(ticket: SignUpTicket) -> TermsViewModel {
+        TermsViewModel(
+            ticket: ticket,
+            getTermsUseCase: GetTermsUseCase(termsRepository: sharedContainer.termsRepository),
+            signUpUseCase: SignUpUseCase(authRepository: sharedContainer.authRepository),
+            termsAgreementPolicy: TermsAgreementPolicy(),
+            appleNameStore: appleNameStore
         )
     }
 
@@ -40,7 +52,7 @@ final class AppContainer {
             authTokenStore: KeychainAuthTokenStore()
         )
         signInClient = DefaultSocialSignInClient(
-            appleClient: AppleSignInClient(),
+            appleClient: AppleSignInClient(nameStore: appleNameStore),
             kakaoClient: KakaoSignInClient(appKey: Self.configurationValue("KAKAO_NATIVE_APP_KEY"))
         )
     }
