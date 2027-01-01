@@ -4,6 +4,8 @@ import Shared
 enum NavigationAction {
     case navigateToOnboarding
 
+    case navigateToMain
+
     case navigateToCapture
 
     case navigateToSignIn

@@ -58,6 +58,7 @@ internal class ApiClientFactory(private val host: String) {
     fun create(engine: HttpClientEngine): HttpClient = HttpClient(engine) { configure(this) }
 
     private companion object {
-        const val REQUEST_TIMEOUT_MILLIS = 15_000L
+        /** 서버가 쉬다가 깨어나면 첫 응답에 15초쯤 걸린다. */
+        const val REQUEST_TIMEOUT_MILLIS = 30_000L
     }
 }

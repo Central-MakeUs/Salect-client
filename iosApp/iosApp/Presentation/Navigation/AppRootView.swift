@@ -11,6 +11,22 @@ struct AppRootView: View {
 
     @State private var toastMessage: String?
 
+    /// 로그인 시트부터 약관 동의까지 이어지는 동안. 메인 화면은 이 값으로 로그인을 그만둔 것을 안다.
+    private var isAuthenticating: Bool {
+        isSignInSheetPresented || path.contains { route in
+            if case .terms = route {
+                return true
+            } else {
+                return route == .signIn
+            }
+        }
+    }
+
+    /// 메인 화면에서는 안내가 하단 바를 가리지 않게 띄운다.
+    private var toastBottom: CGFloat {
+        root == .main && path.isEmpty ? SalectTabBar.height + SalectSpacing.space12 : SalectSpacing.space12
+    }
+
     var body: some View {
         NavigationStackCompat(path: $path) {
             destination(for: root)
@@ -27,14 +43,15 @@ struct AppRootView: View {
         .overlay(alignment: .bottom) {
             SalectToast(message: $toastMessage)
                 .padding(.horizontal, SalectSpacing.layoutMargin)
-                .padding(.bottom, SalectSpacing.space12)
+                .padding(.bottom, toastBottom)
         }
     }
 
-    /// 메인 화면이 생기면 그리로 옮긴다. 그 전까지는 처음 화면으로 돌아가 알리기만 한다.
+    /// 서비스 소개에는 로그인 링크가 있어, 로그인한 뒤에는 메인으로 옮긴다.
     private func finishAuthentication(message: String) {
         isSignInSheetPresented = false
         path = []
+        root = .main
         toastMessage = message
     }
 
@@ -42,6 +59,8 @@ struct AppRootView: View {
         switch action {
         case .navigateToOnboarding:
             root = .onboarding
+        case .navigateToMain:
+            root = .main
         case .navigateToSignIn:
             path.append(.signIn)
         case .navigateBack:
@@ -69,7 +88,10 @@ struct AppRootView: View {
     private func destination(for route: Route) -> some View {
         switch route {
         case .entry:
-            EntryView(onNavigationAction: navigate)
+            EntryView(
+                viewModel: container.makeEntryViewModel(),
+                onNavigationAction: navigate
+            )
         case .onboarding:
             OnboardingView(
                 viewModel: OnboardingViewModel(),
@@ -83,6 +105,12 @@ struct AppRootView: View {
         case .terms(let ticket):
             TermsView(
                 viewModel: container.makeTermsViewModel(ticket: ticket),
+                onNavigationAction: navigate
+            )
+        case .main:
+            MainView(
+                container: container,
+                isAuthenticating: isAuthenticating,
                 onNavigationAction: navigate
             )
         case .capture:

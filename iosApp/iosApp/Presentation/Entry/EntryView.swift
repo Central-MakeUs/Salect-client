@@ -1,11 +1,13 @@
 import SwiftUI
 
-/// 스플래시. 검은 화면을 흰 면이 오른쪽에서 밀고 들어온 뒤 온보딩으로 넘어간다.
+/// 스플래시. 검은 화면을 흰 면이 오른쪽에서 밀고 들어온 뒤 메인이나 서비스 소개로 넘어간다.
 struct EntryView: View {
     /// 피그마 모션(2초)의 길이.
     private static let duration: UInt64 = 2_000_000_000
 
     let onNavigationAction: (NavigationAction) -> Void
+
+    @StateObject private var viewModel: EntryViewModel
 
     @State private var hasStarted = false
 
@@ -15,11 +17,27 @@ struct EntryView: View {
                 hasStarted = true
                 do {
                     try await Task.sleep(nanoseconds: Self.duration)
-                    onNavigationAction(.navigateToOnboarding)
+                    viewModel.onAction(.finishSplash)
                 } catch {
                     // 화면이 사라져 취소되면 이동하지 않는다.
                 }
             }
+            .onReceive(viewModel.event) { event in
+                switch event {
+                case .navigateToOnboarding:
+                    onNavigationAction(.navigateToOnboarding)
+                case .navigateToMain:
+                    onNavigationAction(.navigateToMain)
+                }
+            }
+    }
+
+    init(
+        viewModel: @autoclosure @escaping () -> EntryViewModel,
+        onNavigationAction: @escaping (NavigationAction) -> Void
+    ) {
+        _viewModel = StateObject(wrappedValue: viewModel())
+        self.onNavigationAction = onNavigationAction
     }
 }
 

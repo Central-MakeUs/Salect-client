@@ -2,15 +2,17 @@ package com.salect.salect.domain.usecase
 
 import com.salect.salect.domain.common.AppError
 import com.salect.salect.domain.common.AppResult
+import com.salect.salect.domain.model.CurrentUser
 import com.salect.salect.domain.model.SignInResult
 import com.salect.salect.domain.model.SocialCredential
 import com.salect.salect.domain.model.SocialProvider
 import com.salect.salect.domain.model.Terms
 import com.salect.salect.domain.repository.AuthRepository
-import kotlinx.coroutines.test.runTest
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.time.Instant
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.test.runTest
 
 class SignInUseCaseTest {
     private val requested = mutableListOf<SocialCredential>()
@@ -31,6 +33,10 @@ class SignInUseCaseTest {
             ): AppResult<Unit> = AppResult.Success(Unit)
 
             override suspend fun restoreSession(now: Instant): AppResult<Boolean> = AppResult.Success(false)
+
+            override suspend fun getCurrentUser(now: Instant): AppResult<CurrentUser> = error("쓰지 않는다")
+
+            override fun observeCurrentUser(): Flow<CurrentUser> = error("쓰지 않는다")
         }
     )
 
