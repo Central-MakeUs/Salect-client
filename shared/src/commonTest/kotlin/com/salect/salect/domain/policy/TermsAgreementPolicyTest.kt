@@ -8,24 +8,35 @@ import kotlin.test.assertTrue
 class TermsAgreementPolicyTest {
     private val policy = TermsAgreementPolicy()
 
-    private val service = Terms("SERVICE", "1", "이용약관", "https://example.com/s", isRequired = true)
+    private val service = makeTerms("SERVICE", isRequired = true)
 
-    private val privacy = Terms("PRIVACY", "1", "개인정보", "https://example.com/p", isRequired = true)
+    private val age = makeTerms("AGE_OVER_14", isRequired = true)
 
-    private val marketing = Terms("MARKETING", "1", "마케팅", "https://example.com/m", isRequired = false)
+    private val benefit = makeTerms("BENEFIT_NOTIFICATION", isRequired = false)
 
-    private val terms = listOf(service, privacy, marketing)
+    private val privacy = makeTerms("PRIVACY", isRequired = true, isAgreementNeeded = false)
+
+    private val terms = listOf(service, age, benefit, privacy)
+
+    private fun makeTerms(type: String, isRequired: Boolean, isAgreementNeeded: Boolean = true) =
+        Terms(type, "1", type, "https://example.com", isRequired, isAgreementNeeded)
 
     @Test
     fun `필수 약관에 모두 동의하면 선택 약관과 관계없이 가입할 수 있다`() {
-        assertTrue(policy.canSignUp(terms, listOf(privacy, service)))
-        assertTrue(policy.canSignUp(terms, terms))
+        assertTrue(policy.canSignUp(terms, listOf(age, service)))
+        assertTrue(policy.canSignUp(terms, listOf(service, age, benefit)))
     }
 
     @Test
     fun `필수 약관이 하나라도 빠지면 가입할 수 없다`() {
-        assertFalse(policy.canSignUp(terms, listOf(service, marketing)))
+        assertFalse(policy.canSignUp(terms, listOf(service, benefit)))
         assertFalse(policy.canSignUp(terms, emptyList()))
+    }
+
+    @Test
+    fun `동의를 받지 않는 약관은 필수로 표시돼도 따지지 않는다`() {
+        assertTrue(policy.canSignUp(listOf(service, privacy), listOf(service)))
+        assertFalse(policy.canSignUp(listOf(service, privacy), listOf(privacy)))
     }
 
     @Test
