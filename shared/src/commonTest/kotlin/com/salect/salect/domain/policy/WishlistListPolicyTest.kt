@@ -51,4 +51,14 @@ class WishlistListPolicyTest {
         assertEquals(emptyList(), ids(category = ProductCategory.BAG, isPinnedOnly = true))
         assertEquals(emptyList(), ids(source = emptyList()))
     }
+
+    @Test
+    fun `쿠폰을 쓴 가격으로 낮은 가격 순을 정한다`() {
+        val source = listOf(
+            WishlistSamples.item(1, salePrice = 20_000, couponPrice = 9_000),
+            WishlistSamples.item(2, salePrice = 10_000)
+        )
+
+        assertEquals(listOf(1L, 2L), ids(sort = WishlistSort.LOWEST_PRICE, source = source))
+    }
 }

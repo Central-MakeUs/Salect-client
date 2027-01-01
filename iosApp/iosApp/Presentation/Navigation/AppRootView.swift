@@ -11,8 +11,16 @@ struct AppRootView: View {
 
     @State private var toastMessage: String?
 
-    /// 로그인할 때마다 올려서 메인 화면이 새 계정의 데이터로 다시 시작하게 한다.
-    @State private var signInCount = 0
+    /// 로그인 시트부터 약관 동의까지 이어지는 동안. 메인 화면은 이 값으로 로그인을 그만둔 것을 안다.
+    private var isAuthenticating: Bool {
+        isSignInSheetPresented || path.contains { route in
+            if case .terms = route {
+                return true
+            } else {
+                return route == .signIn
+            }
+        }
+    }
 
     /// 메인 화면에서는 안내가 하단 바를 가리지 않게 띄운다.
     private var toastBottom: CGFloat {
@@ -44,7 +52,6 @@ struct AppRootView: View {
         isSignInSheetPresented = false
         path = []
         root = .main
-        signInCount += 1
         toastMessage = message
     }
 
@@ -52,6 +59,8 @@ struct AppRootView: View {
         switch action {
         case .navigateToOnboarding:
             root = .onboarding
+        case .navigateToMain:
+            root = .main
         case .navigateToSignIn:
             path.append(.signIn)
         case .navigateBack:
@@ -79,7 +88,10 @@ struct AppRootView: View {
     private func destination(for route: Route) -> some View {
         switch route {
         case .entry:
-            EntryView(onNavigationAction: navigate)
+            EntryView(
+                viewModel: container.makeEntryViewModel(),
+                onNavigationAction: navigate
+            )
         case .onboarding:
             OnboardingView(
                 viewModel: OnboardingViewModel(),
@@ -96,8 +108,11 @@ struct AppRootView: View {
                 onNavigationAction: navigate
             )
         case .main:
-            MainView(container: container, onNavigationAction: navigate)
-                .id(signInCount)
+            MainView(
+                container: container,
+                isAuthenticating: isAuthenticating,
+                onNavigationAction: navigate
+            )
         case .capture:
             CaptureView(viewModel: container.makeCaptureViewModel())
         }

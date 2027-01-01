@@ -19,6 +19,8 @@ struct WishlistItemRow: View {
 
     let row: WishlistRowItem
 
+    let image: SalectProductImageState
+
     let isSelecting: Bool
 
     let isSelected: Bool
@@ -60,8 +62,7 @@ struct WishlistItemRow: View {
 
     private var product: some View {
         HStack(spacing: SalectSpacing.space16) {
-            // 서버 응답에 상품 이미지가 없어 기본 이미지를 보여 준다.
-            SalectProductImage(state: .unavailable)
+            SalectProductImage(state: image)
                 .frame(width: Self.imageWidth, height: Self.imageHeight)
             information
         }
@@ -79,7 +80,7 @@ struct WishlistItemRow: View {
                 .salectTypography(.captionMeta)
                 .foregroundColor(SalectColors.textSecondary)
             Spacer(minLength: 0)
-            Text(SalectPriceFormatter.price(row.item.salePrice))
+            Text(SalectPriceFormatter.price(row.item.displayPrice))
                 .salectTypography(.priceSmall)
                 .foregroundColor(SalectColors.textPrimary)
             Spacer(minLength: 0)

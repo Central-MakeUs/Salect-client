@@ -25,7 +25,14 @@ struct WishlistUiState {
 
     var selectedIds: Set<Int64> = []
 
+    /// 삭제할 수 있는지 확인하거나 지우는 중
     var isDeleting = false
+
+    /// 확인 팝업에 보여 줄 내용. nil이면 팝업을 띄우지 않는다.
+    var deletion: WishlistDeletion?
+
+    /// 기기에 저장한 상품 사진. 아직 읽지 않은 상품은 없다.
+    var images: [Int64: SalectProductImageState] = [:]
 
     var pinnedCount: Int { items.filter(\.isPinned).count }
 

@@ -11,6 +11,7 @@ internal object WishlistSamples {
         id: Long,
         category: ProductCategory = ProductCategory.TOP,
         salePrice: Long = 10_000,
+        couponPrice: Long? = null,
         isPinned: Boolean = false,
         lowestRecordedPrice: Long? = null,
         realDiscountRate: Int? = null
@@ -19,6 +20,7 @@ internal object WishlistSamples {
         name = "상품 $id",
         category = category,
         salePrice = salePrice,
+        couponPrice = couponPrice,
         isPinned = isPinned,
         // id가 클수록 나중에 담았다.
         addedAt = Instant.fromEpochSeconds(id),

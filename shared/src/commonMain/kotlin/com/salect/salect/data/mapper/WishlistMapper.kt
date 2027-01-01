@@ -23,6 +23,7 @@ internal fun WishlistItemDto.toDomain(): WishlistItem =
         name = name,
         category = ProductCategory.entries.find { it.name == category } ?: ProductCategory.ETC,
         salePrice = salePrice,
+        couponPrice = couponPrice,
         isPinned = isMustBuy,
         addedAt = Instant.parse(addedAt),
         priceComparison = priceComparison.toDomain()

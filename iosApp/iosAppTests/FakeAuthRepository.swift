@@ -4,6 +4,12 @@ import Shared
 final class FakeAuthRepository: AuthRepository {
     private let result: any AppResult
 
+    let users = FakeCurrentUserFlow()
+
+    var currentUserResult: any AppResult = AppResultSuccess<CurrentUser>(data: .member)
+
+    private(set) var currentUserRequestCount = 0
+
     private(set) var credentials: [SocialCredential] = []
 
     private(set) var signUps: [(token: String, terms: [Terms], name: String?)] = []
@@ -22,7 +28,16 @@ final class FakeAuthRepository: AuthRepository {
         AppResultSuccess<KotlinBoolean>(data: false)
     }
 
-    init(result: any AppResult) {
+    func getCurrentUser(now: KotlinInstant) async throws -> any AppResult {
+        currentUserRequestCount += 1
+        return currentUserResult
+    }
+
+    func observeCurrentUser() -> any Kotlinx_coroutines_coreFlow {
+        users
+    }
+
+    init(result: any AppResult = AppResultSuccess<NSNull>(data: NSNull())) {
         self.result = result
     }
 }

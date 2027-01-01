@@ -37,15 +37,21 @@ enum WishlistStrings {
 
     // MARK: - 선택 삭제
 
+    static let confirmDelete = "삭제하기"
+
+    static let combination = "조합"
+
     static let deleteNote = "저장한 조합에 든 상품은 조합에서도 빠지고, 조합을 다시 계산해요"
 
     // MARK: - 빈 상태와 실패
 
     static let emptyTitle = "아직 담은 상품이 없어요"
 
-    static let emptyDescription = "무신사 화면을 캡처해 상품을 담아 보세요."
+    static let emptyHeadlines = ["Nothing", "saved"]
 
-    static let emptyButton = "상품 담아 보기"
+    static let emptyDescription = "마음에 드는 상품을 캡처해 담고\n가격 변화를 확인해 보세요."
+
+    static let emptyButton = "상품 담기"
 
     static let noPinnedTitle = "고정한 상품이 없어요"
 
@@ -61,7 +67,13 @@ enum WishlistStrings {
 
     static let retryButton = "다시 시도"
 
-    static let connectionFailure = "연결이 원활하지 않아요. 잠시 후 다시 시도해 주세요."
+    static let offlineHeadlines = ["Offline"]
+
+    static let offlineTitle = "인터넷에 연결되지 않았어요"
+
+    static let offlineDescription = "연결 상태를 확인한 후\n다시 시도해 주세요."
+
+    static let offlineButton = "다시 시도하기"
 
     static let unknownFailure = "잠시 후 다시 시도해 주세요."
 
@@ -80,17 +92,54 @@ enum WishlistStrings {
         category == .accessory ? "소품" : categoryName(category)
     }
 
-    static func failureDescription(_ error: AppError) -> String {
-        if error is AppErrorNetworkError {
-            return connectionFailure
-        } else {
-            return error.isRetryable ? unknownFailure : permanentFailure
+    private static func combinationKindName(_ kind: CombinationKind) -> String {
+        switch kind {
+        case .maxDiscount: return "최대 할인"
+        case .maxItems: return "최다 구매"
+        case .maxVariety: return "최다 종류"
+        case .pinnedOnly: return "고정 상품"
+        default: return "내가 만든 조합"
         }
+    }
+
+    static func failureDescription(_ error: AppError) -> String {
+        error.isRetryable ? unknownFailure : permanentFailure
     }
 
     static func pinFailure(_ error: AppError) -> String { actionFailure(pinFailureTitle, error) }
 
     static func deleteFailure(_ error: AppError) -> String { actionFailure(deleteFailureTitle, error) }
+
+    static func deleted(_ count: Int) -> String {
+        count == 1 ? "상품을 삭제했어요." : "상품 \(count)개를 삭제했어요."
+    }
+
+    static func deletionTitle(_ deletion: WishlistDeletion) -> String {
+        deletion.itemIds.count == 1 ? "위시리스트에서 삭제할까요?" : "\(deletion.itemIds.count)개 상품을 삭제할까요?"
+    }
+
+    static func deletionDescription(_ deletion: WishlistDeletion) -> String {
+        let isSingle = deletion.itemIds.count == 1
+        let removedCount = deletion.removedCombinationCount
+
+        if removedCount == 0 {
+            return isSingle ? "저장한 조합에서도 빠져요." : "아래 상품은 저장한 조합에서도 빠져요."
+        } else if deletion.hasRemainingCombination {
+            return "저장한 조합 \(removedCount)개가 함께 삭제돼요.\n\(isSingle ? "이" : "아래") 상품도 다른 조합에서 빠져요."
+        } else {
+            return isSingle && removedCount == 1
+                ? "이 조합에 남는 상품이 없어서 조합도 함께 삭제돼요."
+                : "저장한 조합 \(removedCount)개가 함께 삭제돼요."
+        }
+    }
+
+    static func deletionMore(_ count: Int) -> String { "외 \(count)개 상품도 저장한 조합에서 빠져요." }
+
+    static func combinationName(_ affected: WishlistDeletionItem) -> String {
+        let name = combinationKindName(affected.combinationKind)
+
+        return affected.otherCombinationCount == 0 ? name : "\(name) 외 \(affected.otherCombinationCount)개"
+    }
 
     static func selectedCount(_ count: Int) -> String { "\(count)개 선택" }
 

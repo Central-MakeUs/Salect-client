@@ -13,7 +13,7 @@ class WishlistListPolicy {
             WishlistSort.HIGHEST_DISCOUNT -> compareByDescending<WishlistItem> {
                 it.priceComparison.realDiscountRate ?: Int.MIN_VALUE
             }.thenByDescending { it.addedAt }
-            WishlistSort.LOWEST_PRICE -> compareBy<WishlistItem> { it.salePrice }.thenByDescending { it.addedAt }
+            WishlistSort.LOWEST_PRICE -> compareBy<WishlistItem> { it.displayPrice }.thenByDescending { it.addedAt }
         }
 
     /** 상품이 하나라도 있는 분류만 돌려준다. */

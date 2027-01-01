@@ -4,6 +4,9 @@ import SwiftUI
 struct MainView: View {
     let container: AppContainer
 
+    /// 로그인 시트나 가입 화면이 떠 있는지
+    let isAuthenticating: Bool
+
     let onNavigationAction: (NavigationAction) -> Void
 
     /// 홈 화면이 생기기 전까지는 위시리스트를 먼저 보여 준다.
@@ -23,6 +26,7 @@ struct MainView: View {
                 WishlistView(
                     viewModel: container.makeWishlistViewModel(),
                     isSelecting: $isWishlistSelecting,
+                    isAuthenticating: isAuthenticating,
                     onNavigationAction: onNavigationAction
                 )
                 .opacity(selectedTab == .wishlist ? 1 : 0)
@@ -32,6 +36,8 @@ struct MainView: View {
                 }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
+            // 탭 화면의 팝업이 하단 바 위를 덮을 수 있게 한다.
+            .zIndex(1)
             if isTabBarShown {
                 SalectTabBar(
                     selectedTab: selectedTab,

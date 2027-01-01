@@ -9,6 +9,7 @@ internal data class WishlistItemDto(
     val name: String,
     val category: String,
     val salePrice: Long,
+    val couponPrice: Long? = null,
     val isMustBuy: Boolean,
     val addedAt: String,
     val priceComparison: PriceComparisonDto

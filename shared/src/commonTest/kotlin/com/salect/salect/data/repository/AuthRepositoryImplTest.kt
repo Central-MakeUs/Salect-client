@@ -1,11 +1,13 @@
 package com.salect.salect.data.repository
 
+import com.salect.salect.data.local.AuthSessionStore
 import com.salect.salect.data.local.AuthTokenStore
 import com.salect.salect.data.local.AuthTokens
 import com.salect.salect.data.remote.ApiClientFactory
 import com.salect.salect.data.remote.AuthRemoteDataSource
 import com.salect.salect.domain.common.AppError
 import com.salect.salect.domain.common.AppResult
+import com.salect.salect.domain.model.CurrentUser
 import com.salect.salect.domain.model.SignInResult
 import com.salect.salect.domain.model.SocialCredential
 import com.salect.salect.domain.model.SocialProvider
@@ -16,9 +18,6 @@ import io.ktor.client.engine.mock.toByteArray
 import io.ktor.http.HttpHeaders
 import io.ktor.http.HttpStatusCode
 import io.ktor.http.headersOf
-import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.test.runTest
-import kotlinx.io.IOException
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
@@ -26,6 +25,10 @@ import kotlin.test.assertFalse
 import kotlin.test.assertIs
 import kotlin.test.assertTrue
 import kotlin.time.Instant
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.test.runTest
+import kotlinx.io.IOException
 
 class AuthRepositoryImplTest {
     private val savedTokens = mutableListOf<AuthTokens>()
@@ -45,7 +48,7 @@ class AuthRepositoryImplTest {
         engine: MockEngine
     ) = AuthRepositoryImpl(
         remoteDataSource = AuthRemoteDataSource(ApiClientFactory("api.example.com").create(engine)),
-        tokenStore = object : AuthTokenStore {
+        sessionStore = AuthSessionStore(object : AuthTokenStore {
             override fun save(tokens: AuthTokens): AppResult<*> {
                 savedTokens.add(tokens)
                 return saveResult
@@ -57,7 +60,7 @@ class AuthRepositoryImplTest {
                 savedTokens.clear()
                 return AppResult.Success(Unit)
             }
-        }
+        })
     )
 
     private fun respondWith(
@@ -223,6 +226,38 @@ class AuthRepositoryImplTest {
         saveTokens("2026-12-30T04:00:00Z", "2027-01-29T05:00:00Z")
         assertIs<AppError.NetworkError>(assertIs<AppResult.Failure>(repository.restoreSession(now)).error)
         assertEquals("old-refresh", savedTokens.single().refreshToken)
+    }
+
+    @Test
+    fun `로그인 기간이 남았으면 서버를 부르지 않고 회원으로 본다`() = runTest {
+        val engine = respondWith("{}")
+
+        assertEquals(AppResult.Success(CurrentUser.GUEST), repository(engine = engine).getCurrentUser(now))
+        saveTokens("2026-12-30T04:00:00Z", "2026-12-30T05:00:01Z")
+        assertEquals(AppResult.Success(CurrentUser.MEMBER), repository(engine = engine).getCurrentUser(now))
+        saveTokens("2026-12-30T04:00:00Z", "2026-12-30T05:00:00Z")
+        assertEquals(AppResult.Success(CurrentUser.GUEST), repository(engine = engine).getCurrentUser(now))
+        assertTrue(savedTokens.isEmpty())
+        assertTrue(engine.requestHistory.isEmpty())
+    }
+
+    @Test
+    fun `로그인하거나 로그인이 끝나면 현재 사용자를 알린다`() = runTest {
+        val repository = repository(engine = respondWith(loggedIn))
+
+        assertEquals(CurrentUser.GUEST, repository.observeCurrentUser().first())
+        repository.signIn(credential)
+        assertEquals(CurrentUser.MEMBER, repository.observeCurrentUser().first())
+        repository.restoreSession(Instant.parse("2027-02-01T00:00:00Z"))
+        assertEquals(CurrentUser.GUEST, repository.observeCurrentUser().first())
+    }
+
+    @Test
+    fun `토큰을 저장하지 못하면 현재 사용자가 바뀌지 않는다`() = runTest {
+        val repository = repository(AppResult.Failure(AppError.Unknown()), respondWith(loggedIn))
+
+        repository.signIn(credential)
+        assertEquals(CurrentUser.GUEST, repository.observeCurrentUser().first())
     }
 
     @Test

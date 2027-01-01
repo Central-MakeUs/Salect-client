@@ -47,6 +47,7 @@ enum WishlistSample {
             name: name,
             category: category,
             salePrice: salePrice,
+            couponPrice: nil,
             isPinned: isPinned,
             addedAt: KotlinInstant.companion.fromEpochSeconds(epochSeconds: id, nanosecondAdjustment: Int32(0)),
             priceComparison: PriceComparison(

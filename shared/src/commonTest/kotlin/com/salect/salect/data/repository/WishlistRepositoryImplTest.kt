@@ -1,10 +1,12 @@
 package com.salect.salect.data.repository
 
 import com.salect.salect.data.local.AccessTokenProvider
+import com.salect.salect.data.local.AuthSessionStore
 import com.salect.salect.data.local.AuthTokenStore
 import com.salect.salect.data.local.AuthTokens
 import com.salect.salect.data.remote.ApiClientFactory
 import com.salect.salect.data.remote.AuthRemoteDataSource
+import com.salect.salect.data.remote.AuthorizedRequester
 import com.salect.salect.data.remote.WishlistRemoteDataSource
 import com.salect.salect.domain.common.AppError
 import com.salect.salect.domain.common.AppResult
@@ -18,11 +20,6 @@ import io.ktor.http.HttpHeaders
 import io.ktor.http.HttpMethod
 import io.ktor.http.HttpStatusCode
 import io.ktor.http.headersOf
-import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.async
-import kotlinx.coroutines.awaitAll
-import kotlinx.coroutines.test.runTest
-import kotlinx.io.IOException
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
@@ -30,6 +27,11 @@ import kotlin.test.assertIs
 import kotlin.test.assertTrue
 import kotlin.time.Clock
 import kotlin.time.Instant
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.async
+import kotlinx.coroutines.awaitAll
+import kotlinx.coroutines.test.runTest
+import kotlinx.io.IOException
 
 class WishlistRepositoryImplTest {
     private var tokens: AuthTokens? = tokens(accessExpiresAt = "2026-12-30T06:00:00Z")
@@ -75,19 +77,34 @@ class WishlistRepositoryImplTest {
         val clock = object : Clock {
             override fun now(): Instant = Instant.parse("2026-12-30T05:00:00Z")
         }
+        val sessionStore = AuthSessionStore(tokenStore)
 
         return WishlistRepositoryImpl(
             remoteDataSource = WishlistRemoteDataSource(client),
-            accessTokenProvider = AccessTokenProvider(
-                authRepository = AuthRepositoryImpl(AuthRemoteDataSource(client), tokenStore),
-                tokenStore = tokenStore,
-                clock = clock
+            authorizedRequester = AuthorizedRequester(
+                AccessTokenProvider(
+                    authRepository = AuthRepositoryImpl(AuthRemoteDataSource(client), sessionStore),
+                    tokenStore = sessionStore,
+                    clock = clock
+                )
             )
         )
     }
 
     private fun respondWith(body: String, status: HttpStatusCode = HttpStatusCode.OK) =
         MockEngine { respond(body, status, headersOf(HttpHeaders.ContentType, "application/json")) }
+
+    /** 처음 받은 액세스 토큰만 [code]로 거절하는 서버 */
+    private fun rejectOldToken(code: String) = MockEngine { request ->
+        val headers = headersOf(HttpHeaders.ContentType, "application/json")
+
+        when {
+            request.url.encodedPath.endsWith("auth/refresh") -> respond(refreshed, HttpStatusCode.OK, headers)
+            request.headers[HttpHeaders.Authorization] == "Bearer new-access" ->
+                respond("""{"items":[$item]}""", HttpStatusCode.OK, headers)
+            else -> respond("""{"code":"$code"}""", HttpStatusCode.Unauthorized, headers)
+        }
+    }
 
     private suspend fun errorOf(engine: MockEngine): AppError =
         assertIs<AppResult.Failure>(repository(engine).getItems()).error
@@ -161,6 +178,54 @@ class WishlistRepositoryImplTest {
                 .filterNot { it.url.encodedPath.endsWith("auth/refresh") }
                 .map { it.headers[HttpHeaders.Authorization] }
         )
+    }
+
+    @Test
+    fun `상품 쿠폰이 있으면 판매가는 그대로 두고 쿠폰을 쓴 가격을 보여 준다`() = runTest {
+        val coupon = item.replace("\"salePrice\":139000", "\"salePrice\":139000,\"couponPrice\":120000")
+        val result = repository(respondWith("""{"items":[$coupon]}""")).getItems()
+        val product = assertIs<AppResult.Success<List<WishlistItem>>>(result).data.single()
+
+        assertEquals(139_000, product.salePrice)
+        assertEquals(120_000, product.displayPrice)
+    }
+
+    @Test
+    fun `서버가 만료됐다고 하면 한 번만 새로 받아 다시 보낸다`() = runTest {
+        val engine = rejectOldToken("A003")
+        val repository = repository(engine)
+
+        List(3) { async { repository.getItems() } }.awaitAll().forEach { assertIs<AppResult.Success<*>>(it) }
+        assertEquals(1, engine.requestHistory.count { it.url.encodedPath.endsWith("auth/refresh") })
+        assertEquals("new-access", tokens?.accessToken)
+    }
+
+    @Test
+    fun `새 토큰도 만료됐다고 하면 더 보내지 않는다`() = runTest {
+        val engine = MockEngine { request ->
+            val isRefresh = request.url.encodedPath.endsWith("auth/refresh")
+
+            respond(
+                if (isRefresh) refreshed else """{"code":"A003"}""",
+                if (isRefresh) HttpStatusCode.OK else HttpStatusCode.Unauthorized,
+                headersOf(HttpHeaders.ContentType, "application/json")
+            )
+        }
+
+        assertIs<AppError.Unauthorized>(errorOf(engine))
+        assertEquals(3, engine.requestHistory.size)
+    }
+
+    @Test
+    fun `서버가 토큰을 받아 주지 않으면 로그인을 끝낸다`() = runTest {
+        listOf("A001", "A004").forEach { code ->
+            val engine = rejectOldToken(code)
+
+            tokens = tokens(accessExpiresAt = "2026-12-30T06:00:00Z")
+            assertIs<AppError.Unauthorized>(errorOf(engine))
+            assertEquals(null, tokens)
+            assertEquals(1, engine.requestHistory.size)
+        }
     }
 
     @Test
