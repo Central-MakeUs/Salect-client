@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		A1010002AABBCCDDEEFF0002 /* iOSApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011002AABBCCDDEEFF0002 /* iOSApp.swift */; };
 		A1010004AABBCCDDEEFF0004 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A1011004AABBCCDDEEFF0004 /* Assets.xcassets */; };
+		A1010300AABBCCDDEEFF0300 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = A1011300AABBCCDDEEFF0300 /* PrivacyInfo.xcprivacy */; };
 		A1010005AABBCCDDEEFF0005 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A1011005AABBCCDDEEFF0005 /* Preview Assets.xcassets */; };
 		A1010010AABBCCDDEEFF0010 /* SalectColors.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011010AABBCCDDEEFF0010 /* SalectColors.swift */; };
 		A1010011AABBCCDDEEFF0011 /* SalectTypography.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011011AABBCCDDEEFF0011 /* SalectTypography.swift */; };
@@ -128,6 +129,7 @@
 		A1011004AABBCCDDEEFF0004 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		A1011005AABBCCDDEEFF0005 /* Preview Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = "Preview Assets.xcassets"; sourceTree = "<group>"; };
 		A1011006AABBCCDDEEFF0006 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		A1011300AABBCCDDEEFF0300 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		A1011010AABBCCDDEEFF0010 /* SalectColors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SalectColors.swift; sourceTree = "<group>"; };
 		A1011011AABBCCDDEEFF0011 /* SalectTypography.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SalectTypography.swift; sourceTree = "<group>"; };
 		A1011012AABBCCDDEEFF0012 /* TextExtensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextExtensions.swift; sourceTree = "<group>"; };
@@ -264,6 +266,7 @@
 				A1012015AABBCCDDEEFF0015 /* Storage */,
 				A1011004AABBCCDDEEFF0004 /* Assets.xcassets */,
 				A1011006AABBCCDDEEFF0006 /* Info.plist */,
+				A1011300AABBCCDDEEFF0300 /* PrivacyInfo.xcprivacy */,
 				A1012201AABBCCDDEEFF0201 /* Auth */,
 				A1012250AABBCCDDEEFF0250 /* Di */,
 				A1012001AABBCCDDEEFF0001 /* Presentation */,
@@ -634,6 +637,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				A1010004AABBCCDDEEFF0004 /* Assets.xcassets in Resources */,
+				A1010300AABBCCDDEEFF0300 /* PrivacyInfo.xcprivacy in Resources */,
 				A1010005AABBCCDDEEFF0005 /* Preview Assets.xcassets in Resources */,
 				A1010020AABBCCDDEEFF0020 /* Pretendard-Regular.otf in Resources */,
 				A1010021AABBCCDDEEFF0021 /* Pretendard-Medium.otf in Resources */,
