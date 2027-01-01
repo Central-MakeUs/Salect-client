@@ -17,7 +17,7 @@ class GetTermsUseCaseTest {
 
     @Test
     fun `약관 목록이나 오류를 그대로 돌려준다`() = runTest {
-        val success = AppResult.Success(listOf(Terms("SERVICE", "1", "이용약관", "https://example.com", true)))
+        val success = AppResult.Success(listOf(Terms("SERVICE", "1", "이용약관", "https://example.com", true, true)))
         val failure = AppResult.Failure(AppError.NetworkError())
 
         assertEquals(success, useCase(success)())

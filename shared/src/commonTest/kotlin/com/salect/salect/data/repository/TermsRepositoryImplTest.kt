@@ -25,15 +25,20 @@ class TermsRepositoryImplTest {
     @Test
     fun `약관 목록을 받은 순서대로 돌려준다`() = runTest {
         val body = """
-            [{"type":"SERVICE","version":"2","title":"이용약관","url":"https://example.com/s","required":true},
-            {"type":"PRIVACY","version":"1","title":"개인정보","url":"https://example.com/p","required":false}]
+            [{"type":"SERVICE","version":"2","title":"이용약관","url":"https://example.com/s",
+            "required":true,"isAgreementNeeded":true},
+            {"type":"AGE_OVER_14","version":"1","title":"만 14세 이상","url":null,
+            "required":true,"isAgreementNeeded":true},
+            {"type":"PRIVACY","version":"1","title":"개인정보","url":"https://example.com/p",
+            "required":false,"isAgreementNeeded":false}]
         """.trimIndent()
 
         assertEquals(
             AppResult.Success(
                 listOf(
-                    Terms("SERVICE", "2", "이용약관", "https://example.com/s", isRequired = true),
-                    Terms("PRIVACY", "1", "개인정보", "https://example.com/p", isRequired = false)
+                    Terms("SERVICE", "2", "이용약관", "https://example.com/s", isRequired = true, isAgreementNeeded = true),
+                    Terms("AGE_OVER_14", "1", "만 14세 이상", url = null, isRequired = true, isAgreementNeeded = true),
+                    Terms("PRIVACY", "1", "개인정보", "https://example.com/p", isRequired = false, isAgreementNeeded = false)
                 )
             ),
             repository(HttpStatusCode.OK, body).getTerms()

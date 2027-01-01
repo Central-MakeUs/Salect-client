@@ -14,7 +14,9 @@ import kotlin.time.Instant
 class SignUpUseCaseTest {
     private val requested = mutableListOf<Triple<String, List<Terms>, String?>>()
 
-    private val terms = listOf(Terms("SERVICE", "1", "이용약관", "https://example.com", isRequired = true))
+    private val terms = listOf(
+        Terms("SERVICE", "1", "이용약관", "https://example.com", isRequired = true, isAgreementNeeded = true)
+    )
 
     private fun useCase(result: AppResult<Unit>) = SignUpUseCase(
         object : AuthRepository {

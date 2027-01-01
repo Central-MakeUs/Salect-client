@@ -102,7 +102,7 @@ final class TermsViewModel: ObservableObject {
     }
 
     private func toggleAll() {
-        updateAgreedTypes(uiState.isAllAgreed ? [] : Set(uiState.terms.map(\.type)))
+        updateAgreedTypes(uiState.isAllAgreed ? [] : Set(uiState.agreementTerms.map(\.type)))
     }
 
     private func toggle(_ terms: Terms) {
@@ -110,7 +110,7 @@ final class TermsViewModel: ObservableObject {
     }
 
     private func openDetail(_ terms: Terms) {
-        if let url = URL(string: terms.url), url.scheme == "https" {
+        if let url = terms.url.flatMap(URL.init(string:)), url.scheme == "https" {
             eventSubject.send(.openDetail(url))
         } else {
             logger.error("약관 주소를 열 수 없음: \(terms.type, privacy: .public)")

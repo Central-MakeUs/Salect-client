@@ -132,19 +132,26 @@ private struct TermsContentView: View {
             ProgressView()
                 .frame(maxWidth: .infinity)
                 .accessibilityLabel(TermsStrings.loading)
-        case .loaded(let terms):
+        case .loaded:
             VStack(spacing: SalectSpacing.space16) {
                 agreeAllButton
-                VStack(spacing: 0) {
-                    ForEach(terms, id: \.type) { item in
-                        TermsRow(terms: item, isAgreed: uiState.isAgreed(item), onAction: onAction)
-                        SalectColors.borderDefault
-                            .frame(height: 1)
-                    }
+                VStack(spacing: SalectSpacing.space4) {
+                    agreementRows
+                    ForEach(uiState.linkTerms, id: \.type, content: linkButton)
                 }
             }
         case .failed(let error):
             loadFailure(isRetryable: error.isRetryable)
+        }
+    }
+
+    private var agreementRows: some View {
+        VStack(spacing: 0) {
+            ForEach(uiState.agreementTerms, id: \.type) { item in
+                TermsRow(terms: item, isAgreed: uiState.isAgreed(item), onAction: onAction)
+                SalectColors.borderDefault
+                    .frame(height: 1)
+            }
         }
     }
 
@@ -171,6 +178,21 @@ private struct TermsContentView: View {
         .accessibilityAddTraits(uiState.isAllAgreed ? .isSelected : [])
     }
 
+    private func linkButton(_ terms: Terms) -> some View {
+        Button {
+            onAction(.clickDetail(terms))
+        } label: {
+            Text(TermsStrings.detail(terms.title))
+                .underline()
+                .salectTypography(.bodySmall)
+                .foregroundColor(SalectColors.textSecondary)
+                .frame(height: SalectSpacing.sizeTouchTarget)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .frame(maxWidth: .infinity, alignment: .leading)
+    }
+
     private func loadFailure(isRetryable: Bool) -> some View {
         VStack(alignment: .leading, spacing: 0) {
             Text(isRetryable ? TermsStrings.loadFailure : TermsStrings.loadUnavailable)
@@ -193,16 +215,36 @@ private struct TermsContentView: View {
 
 struct TermsView_Previews: PreviewProvider {
     private static let terms = [
-        Terms(type: "SERVICE", version: "1", title: "Service", url: "https://example.com", isRequired: true),
-        Terms(type: "PRIVACY", version: "1", title: "Privacy", url: "https://example.com", isRequired: true)
+        makeTerms("SERVICE", url: "https://example.com", isRequired: true),
+        makeTerms("AGE_OVER_14", url: nil, isRequired: true),
+        makeTerms("BENEFIT_NOTIFICATION", url: "https://example.com", isRequired: false),
+        makeTerms("PRIVACY", url: "https://example.com", isRequired: false, isAgreementNeeded: false)
     ]
+
+    private static let agreedTypes: Set = ["SERVICE", "AGE_OVER_14", "BENEFIT_NOTIFICATION"]
 
     static var previews: some View {
         TermsContentView(uiState: TermsUiState(loadState: .loaded(terms)), onAction: { _ in })
         TermsContentView(
-            uiState: TermsUiState(loadState: .loaded(terms), agreedTypes: ["SERVICE", "PRIVACY"], isContinueEnabled: true),
+            uiState: TermsUiState(loadState: .loaded(terms), agreedTypes: agreedTypes, isContinueEnabled: true),
             onAction: { _ in }
         )
         TermsContentView(uiState: TermsUiState(loadState: .failed(AppErrorNetworkError(cause: nil))), onAction: { _ in })
+    }
+
+    private static func makeTerms(
+        _ type: String,
+        url: String?,
+        isRequired: Bool,
+        isAgreementNeeded: Bool = true
+    ) -> Terms {
+        Terms(
+            type: type,
+            version: "1",
+            title: type,
+            url: url,
+            isRequired: isRequired,
+            isAgreementNeeded: isAgreementNeeded
+        )
     }
 }

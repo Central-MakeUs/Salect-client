@@ -5,9 +5,13 @@ import XCTest
 
 @MainActor
 final class TermsViewModelTests: XCTestCase {
-    private let service = Terms(type: "SERVICE", version: "1", title: "Service", url: "https://a.com", isRequired: true)
+    private let service = TermsViewModelTests.makeTerms("SERVICE", url: "https://a.com", isRequired: true)
 
-    private let privacy = Terms(type: "PRIVACY", version: "2", title: "Privacy", url: "javascript:1", isRequired: true)
+    private let age = TermsViewModelTests.makeTerms("AGE_OVER_14", url: nil, isRequired: true)
+
+    private let benefit = TermsViewModelTests.makeTerms("BENEFIT_NOTIFICATION", url: "javascript:1", isRequired: false)
+
+    private let privacy = TermsViewModelTests.makeTerms("PRIVACY", url: "https://p.com", isRequired: false, isAgreementNeeded: false)
 
     private let nameStore = FakeAppleNameStore()
 
@@ -15,9 +19,27 @@ final class TermsViewModelTests: XCTestCase {
 
     private var cancellables: Set<AnyCancellable> = []
 
-    private var loadedTerms: any AppResult { AppResultSuccess<NSArray>(data: [service, privacy] as NSArray) }
+    private var allTerms: [Terms] { [service, age, benefit, privacy] }
+
+    private var loadedTerms: any AppResult { AppResultSuccess<NSArray>(data: allTerms as NSArray) }
 
     private var failure: any AppResult { AppResultFailure(error: AppErrorNetworkError(cause: nil)) }
+
+    private static func makeTerms(
+        _ type: String,
+        url: String?,
+        isRequired: Bool,
+        isAgreementNeeded: Bool = true
+    ) -> Terms {
+        Terms(
+            type: type,
+            version: "1",
+            title: type,
+            url: url,
+            isRequired: isRequired,
+            isAgreementNeeded: isAgreementNeeded
+        )
+    }
 
     private func makeViewModel(
         terms: [any AppResult],
@@ -72,7 +94,9 @@ final class TermsViewModelTests: XCTestCase {
         XCTAssertFalse(viewModel.uiState.isContinueEnabled)
         viewModel.onAction(.clickRetry)
         await wait(viewModel) { !$0.terms.isEmpty }
-        XCTAssertEqual(viewModel.uiState.terms, [service, privacy])
+        XCTAssertEqual(viewModel.uiState.terms, allTerms)
+        XCTAssertEqual(viewModel.uiState.agreementTerms, [service, age, benefit])
+        XCTAssertEqual(viewModel.uiState.linkTerms, [privacy])
     }
 
     func test_필수_약관에_모두_동의해야_계속할_수_있다() async {
@@ -83,9 +107,12 @@ final class TermsViewModelTests: XCTestCase {
         XCTAssertFalse(viewModel.uiState.isContinueEnabled)
         viewModel.onAction(.clickContinue)
         XCTAssertFalse(viewModel.uiState.isSigningUp)
-        viewModel.onAction(.clickAgree(privacy))
-        XCTAssertTrue(viewModel.uiState.isAllAgreed)
+        viewModel.onAction(.clickAgree(age))
         XCTAssertTrue(viewModel.uiState.isContinueEnabled)
+        XCTAssertFalse(viewModel.uiState.isAllAgreed)
+        viewModel.onAction(.clickAgreeAll)
+        XCTAssertTrue(viewModel.uiState.isAllAgreed)
+        XCTAssertEqual(viewModel.uiState.agreedTerms, [service, age, benefit])
         viewModel.onAction(.clickAgreeAll)
         XCTAssertTrue(viewModel.uiState.agreedTypes.isEmpty)
         XCTAssertTrue(repository.signUps.isEmpty)
@@ -95,10 +122,21 @@ final class TermsViewModelTests: XCTestCase {
         let repository = await signUp(AppResultSuccess<AnyObject>(data: nil))
 
         XCTAssertEqual(repository.signUps.first?.token, "signup")
-        XCTAssertEqual(repository.signUps.first?.terms, [service, privacy])
+        XCTAssertEqual(repository.signUps.first?.terms, [service, age, benefit])
         XCTAssertEqual(repository.signUps.first?.name, "Kim")
         XCTAssertEqual(nameStore.clearCount, 1)
         if case .finishSignUp = events.first {} else { XCTFail("\(events)") }
+    }
+
+    func test_선택_약관에_동의하지_않으면_빼고_가입한다() async {
+        let repository = FakeAuthRepository(result: AppResultSuccess<AnyObject>(data: nil))
+        let viewModel = await makeLoadedViewModel(repository)
+
+        viewModel.onAction(.clickAgree(service))
+        viewModel.onAction(.clickAgree(age))
+        viewModel.onAction(.clickContinue)
+        await wait(viewModel) { !$0.isSigningUp }
+        XCTAssertEqual(repository.signUps.first?.terms, [service, age])
     }
 
     func test_연결_문제면_화면에_머물러_다시_시도하게_한다() async {
@@ -121,7 +159,8 @@ final class TermsViewModelTests: XCTestCase {
     func test_약관_보기는_https_주소만_연다() async {
         let viewModel = await makeLoadedViewModel(FakeAuthRepository(result: failure))
 
-        viewModel.onAction(.clickDetail(privacy))
+        viewModel.onAction(.clickDetail(benefit))
+        viewModel.onAction(.clickDetail(age))
         XCTAssertTrue(events.isEmpty)
         viewModel.onAction(.clickDetail(service))
         if case .openDetail(let url) = events.first {

@@ -18,9 +18,15 @@ struct TermsUiState {
         }
     }
 
-    var agreedTerms: [Terms] { terms.filter(isAgreed) }
+    /// 동의를 받는 약관. 가입할 때는 이 중에서 동의한 것만 보낸다.
+    var agreementTerms: [Terms] { terms.filter(\.isAgreementNeeded) }
 
-    var isAllAgreed: Bool { !terms.isEmpty && terms.allSatisfy(isAgreed) }
+    /// 동의 없이 문서만 보여 주는 약관
+    var linkTerms: [Terms] { terms.filter { !$0.isAgreementNeeded && $0.url != nil } }
+
+    var agreedTerms: [Terms] { agreementTerms.filter(isAgreed) }
+
+    var isAllAgreed: Bool { !agreementTerms.isEmpty && agreementTerms.allSatisfy(isAgreed) }
 
     func isAgreed(_ terms: Terms) -> Bool { agreedTypes.contains(terms.type) }
 }

@@ -8,7 +8,8 @@ internal data class TermsDto(
     val type: String,
     val version: String,
     val title: String,
-    val url: String,
+    val url: String?,
     @SerialName("required")
-    val isRequired: Boolean
+    val isRequired: Boolean,
+    val isAgreementNeeded: Boolean
 )

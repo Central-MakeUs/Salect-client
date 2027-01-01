@@ -145,7 +145,10 @@ class AuthRepositoryImplTest {
 
     @Test
     fun `동의한 약관으로 가입하면 받은 토큰을 저장한다`() = runTest {
-        val terms = listOf(Terms("SERVICE", "1", "이용약관", "https://example.com", isRequired = true))
+        val terms = listOf(
+            Terms("SERVICE", "1", "이용약관", "https://example.com", isRequired = true, isAgreementNeeded = true),
+            Terms("AGE_OVER_14", "2", "만 14세 이상", url = null, isRequired = true, isAgreementNeeded = true)
+        )
         val engine = respondWith(
             """
                 {"accessToken":"new-access","accessTokenExpiresAt":"2026-12-30T06:00:00Z",
@@ -156,7 +159,8 @@ class AuthRepositoryImplTest {
         assertEquals(AppResult.Success(Unit), repository(engine = engine).signUp("signup", terms, name = null))
         assertEquals("/api/v1/auth/signup", engine.requestHistory.single().url.encodedPath)
         assertEquals(
-            """{"signupToken":"signup","agreements":[{"type":"SERVICE","version":"1"}],"name":null}""",
+            """{"signupToken":"signup","agreements":[{"type":"SERVICE","version":"1"},""" +
+                """{"type":"AGE_OVER_14","version":"2"}],"name":null}""",
             engine.requestHistory.single().body.toByteArray().decodeToString()
         )
         assertEquals("new-access", savedTokens.single().accessToken)

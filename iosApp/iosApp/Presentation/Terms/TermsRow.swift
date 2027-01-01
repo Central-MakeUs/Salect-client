@@ -1,7 +1,7 @@
 import Shared
 import SwiftUI
 
-/// 약관 하나. 왼쪽을 누르면 동의하고, 오른쪽 화살표를 누르면 약관을 본다.
+/// 동의를 받는 약관 하나. 왼쪽을 누르면 동의하고, 오른쪽 화살표를 누르면 약관을 본다. 보여 줄 문서가 없으면 화살표를 숨긴다.
 struct TermsRow: View {
     static let height: CGFloat = 56
 
@@ -14,7 +14,9 @@ struct TermsRow: View {
     var body: some View {
         HStack(spacing: SalectSpacing.space8) {
             agreeButton
-            detailButton
+            if terms.url != nil {
+                detailButton
+            }
         }
         .frame(height: Self.height)
     }
