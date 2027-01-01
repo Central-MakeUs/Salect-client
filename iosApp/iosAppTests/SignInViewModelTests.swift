@@ -23,7 +23,7 @@ final class SignInViewModelTests: XCTestCase {
     }
 
     private func signIn(_ viewModel: SignInViewModel) async {
-        let finished = expectation(description: "로그인 끝")
+        let finished = expectation(description: "uiState")
 
         viewModel.onAction(.clickSignIn(.kakao))
         XCTAssertEqual(viewModel.uiState.loadingProvider, .kakao)
@@ -38,27 +38,31 @@ final class SignInViewModelTests: XCTestCase {
             result: AppResultSuccess<SignInResultSignedIn>(data: SignInResultSignedIn.shared)
         )
 
-        await signIn(makeViewModel(.success(credential), repository))
+        await signIn(makeViewModel(.success(credential, name: "Kim"), repository))
 
         XCTAssertEqual(repository.credentials, [credential])
         XCTAssertEqual(events.count, 1)
         if case .finishSignIn = events.first {} else { XCTFail("\(events)") }
     }
 
-    func test_가입하지_않은_계정이면_가입이_필요하다고_알린다() async {
+    func test_가입하지_않은_계정이면_가입용_토큰과_이름을_들고_약관으로_간다() async {
         let required = SignInResultSignUpRequired(signUpToken: "signup")
         let repository = FakeAuthRepository(result: AppResultSuccess<SignInResultSignUpRequired>(data: required))
 
-        await signIn(makeViewModel(.success(credential), repository))
+        await signIn(makeViewModel(.success(credential, name: "Kim"), repository))
 
         XCTAssertEqual(events.count, 1)
-        if case .showSignUpRequired = events.first {} else { XCTFail("\(events)") }
+        if case .navigateToTerms(let ticket) = events.first {
+            XCTAssertEqual(ticket, SignUpTicket(token: "signup", name: "Kim"))
+        } else {
+            XCTFail("\(events)")
+        }
     }
 
     func test_서버_로그인에_실패하면_오류를_알린다() async {
         let repository = FakeAuthRepository(result: AppResultFailure(error: AppErrorNetworkError(cause: nil)))
 
-        await signIn(makeViewModel(.success(credential), repository))
+        await signIn(makeViewModel(.success(credential, name: "Kim"), repository))
 
         if case .showSignInFailure(let error) = events.first {
             XCTAssertEqual(error.code, "NETWORK_ERROR")

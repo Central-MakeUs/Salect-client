@@ -7,19 +7,20 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		2BA5ACF3CE06517742AD1BAA /* SalectTabBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = ACCA16D62F3C18B7CC150776 /* SalectTabBar.swift */; };
-		3C6DCEDC76ACE1901345804C /* SalectStateMessage.swift in Sources */ = {isa = PBXBuildFile; fileRef = F50D917A9CACD3A3862B3DEA /* SalectStateMessage.swift */; };
-		42247738D0C28666DE563EBB /* WishlistSample.swift in Sources */ = {isa = PBXBuildFile; fileRef = 72169E1FCB1FA996A2803395 /* WishlistSample.swift */; };
-		4AFA8A89FEB113F257D03F64 /* MainTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56D29CAB872E59F637152812 /* MainTab.swift */; };
-		4C97D87CEFF81972D087A83D /* SalectCheckbox.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE8F8057CFB3C2527C0CBCE5 /* SalectCheckbox.swift */; };
-		52C9587286716A769FD9AFA5 /* WishlistView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCC4717C87FB652B644AD081 /* WishlistView.swift */; };
-		5AF52FF662C252442DAEAD38 /* WishlistEvent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5FB708832F4622F91CE9F29E /* WishlistEvent.swift */; };
-		607E917C6996C0AE5E9C10E4 /* WishlistHeaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A46C377C5C5325C21F4231F2 /* WishlistHeaderView.swift */; };
-		62F8057F63AC62792DB97D8C /* WishlistCategoryTabs.swift in Sources */ = {isa = PBXBuildFile; fileRef = B540769A6DBFFC8343B94E7F /* WishlistCategoryTabs.swift */; };
-		6939D34764ADEA9B43D202AD /* WishlistViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF76D5EFA89581EB8EA6B0C4 /* WishlistViewModelTests.swift */; };
-		6B4578513C50696F8C28AEA8 /* WishlistSelectionBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 177036F34FFC32BE25D20C16 /* WishlistSelectionBar.swift */; };
-		70999EB471C5CE343C234626 /* WishlistSkeletonList.swift in Sources */ = {isa = PBXBuildFile; fileRef = 45F2A79894A8D0365EAE4D98 /* WishlistSkeletonList.swift */; };
-		95A12D3514F86E1A961EA41C /* WishlistItemRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 41D7E7BF9383EC021BFECB18 /* WishlistItemRow.swift */; };
+		11534FA71DA344B323A26890 /* WishlistItemRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0EC39A9BB77E23F4A9783A45 /* WishlistItemRow.swift */; };
+		261876E1F940D366FDEA87EC /* WishlistHeaderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 580E18BB2FDC39F3C4B2DC2F /* WishlistHeaderView.swift */; };
+		2E1675E70F194C73C8731222 /* WishlistSelectionBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B2941C3A4D50720789212E5 /* WishlistSelectionBar.swift */; };
+		354DCB0557E97A9D77E09351 /* WishlistView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F4DD1A3E3041807E0AE74423 /* WishlistView.swift */; };
+		397844E0E9181BD6233E1DCC /* MainStrings.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2854887900E4A3A5FBA4FC04 /* MainStrings.swift */; };
+		3DA37BE292DE29994B7CA085 /* MainView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6E2FDB6519E2A37166AB79B8 /* MainView.swift */; };
+		40FEEA42B8966F2D232C42D7 /* SalectStateMessage.swift in Sources */ = {isa = PBXBuildFile; fileRef = ACD4A80F088935FE860E6DD2 /* SalectStateMessage.swift */; };
+		4DF9D2C91F6F3EE5C64993C8 /* WishlistStrings.swift in Sources */ = {isa = PBXBuildFile; fileRef = F772578876F801C2392BD03C /* WishlistStrings.swift */; };
+		58F8868DF07957FAD74FE524 /* WishlistSample.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7504917701BAD02C1F23C6A4 /* WishlistSample.swift */; };
+		591E77F14C2EAD4ED0F8DF42 /* WishlistViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44948CEB0509646541014AC8 /* WishlistViewModelTests.swift */; };
+		666A61B9572C9AC9603A51DE /* WishlistEvent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AC5CA4C4F2B7D94CE02957E /* WishlistEvent.swift */; };
+		699F8925599BD3A805553A89 /* WishlistRowItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6EA1989B45AE2ABAA5472F6C /* WishlistRowItem.swift */; };
+		852D9F47D6C4ED99EA052E78 /* WishlistSkeletonList.swift in Sources */ = {isa = PBXBuildFile; fileRef = E784E803AC8E03CB474BCEBE /* WishlistSkeletonList.swift */; };
+		988915DF264113DEE56B4498 /* SalectTabBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6CC96ABE63B183F5899238D9 /* SalectTabBar.swift */; };
 		A1010002AABBCCDDEEFF0002 /* iOSApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1011002AABBCCDDEEFF0002 /* iOSApp.swift */; };
 		A1010004AABBCCDDEEFF0004 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A1011004AABBCCDDEEFF0004 /* Assets.xcassets */; };
 		A1010005AABBCCDDEEFF0005 /* Preview Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = A1011005AABBCCDDEEFF0005 /* Preview Assets.xcassets */; };
@@ -104,17 +105,31 @@
 		A101025CAABBCCDDEEFF025C /* SignInViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A101125CAABBCCDDEEFF025C /* SignInViewModelTests.swift */; };
 		A101025DAABBCCDDEEFF025D /* KeychainAuthTokenStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A101125DAABBCCDDEEFF025D /* KeychainAuthTokenStoreTests.swift */; };
 		A10102A0AABBCCDDEEFF02A0 /* SalectCloseButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10112A0AABBCCDDEEFF02A0 /* SalectCloseButton.swift */; };
-		B023BB714F8B7C6A0BA0DC85 /* WishlistViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1064F20BD12A226855A1A439 /* WishlistViewModel.swift */; };
-		C9BBEDF7FCED1043ECB0784F /* MainView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 53DEF3252ED6E74A627F2B27 /* MainView.swift */; };
-		CAE654F00118A51D2230331E /* WishlistUiState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7BA288ECFD9E236F117B1D26 /* WishlistUiState.swift */; };
-		D320B74DAFA385804AE5B42D /* FakeWishlistRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = E479FB3B833347E0B317B2DA /* FakeWishlistRepository.swift */; };
-		D80928D17BE5ECA4DE3B344A /* WishlistAction.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6EBCA9BEE9264E0806A1191D /* WishlistAction.swift */; };
+		A10102B1AABBCCDDEEFF02B1 /* TermsAction.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10112B1AABBCCDDEEFF02B1 /* TermsAction.swift */; };
+		A10102B2AABBCCDDEEFF02B2 /* TermsEvent.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10112B2AABBCCDDEEFF02B2 /* TermsEvent.swift */; };
+		A10102B3AABBCCDDEEFF02B3 /* TermsLoadState.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10112B3AABBCCDDEEFF02B3 /* TermsLoadState.swift */; };
+		A10102B4AABBCCDDEEFF02B4 /* TermsRow.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10112B4AABBCCDDEEFF02B4 /* TermsRow.swift */; };
+		A10102B5AABBCCDDEEFF02B5 /* TermsStrings.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10112B5AABBCCDDEEFF02B5 /* TermsStrings.swift */; };
+		A10102B6AABBCCDDEEFF02B6 /* TermsUiState.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10112B6AABBCCDDEEFF02B6 /* TermsUiState.swift */; };
+		A10102B7AABBCCDDEEFF02B7 /* TermsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10112B7AABBCCDDEEFF02B7 /* TermsView.swift */; };
+		A10102B8AABBCCDDEEFF02B8 /* TermsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10112B8AABBCCDDEEFF02B8 /* TermsViewModel.swift */; };
+		A10102B9AABBCCDDEEFF02B9 /* SignUpTicket.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10112B9AABBCCDDEEFF02B9 /* SignUpTicket.swift */; };
+		A10102BAAABBCCDDEEFF02BA /* AppleNameStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10112BAAABBCCDDEEFF02BA /* AppleNameStore.swift */; };
+		A10102BBAABBCCDDEEFF02BB /* SalectCheckbox.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10112BBAABBCCDDEEFF02BB /* SalectCheckbox.swift */; };
+		A10102BCAABBCCDDEEFF02BC /* SalectSafariView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10112BCAABBCCDDEEFF02BC /* SalectSafariView.swift */; };
+		A10102BDAABBCCDDEEFF02BD /* FakeTermsRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10112BDAABBCCDDEEFF02BD /* FakeTermsRepository.swift */; };
+		A10102BEAABBCCDDEEFF02BE /* FakeAppleNameStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10112BEAABBCCDDEEFF02BE /* FakeAppleNameStore.swift */; };
+		A10102BFAABBCCDDEEFF02BF /* KeychainAppleNameStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10112BFAABBCCDDEEFF02BF /* KeychainAppleNameStoreTests.swift */; };
+		A10102C0AABBCCDDEEFF02C0 /* TermsViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A10112C0AABBCCDDEEFF02C0 /* TermsViewModelTests.swift */; };
+		A10695F99FFCA5F3C343A479 /* FakeWishlistRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51EC843C7DC8DBC4F6B62A0B /* FakeWishlistRepository.swift */; };
+		A523552AEF0F89EDDF2B2284 /* WishlistViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A9B011F0FE4713B023B02B97 /* WishlistViewModel.swift */; };
+		B1ABCCE0B6A929E486DB4AE1 /* MainTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = EA40D91F621DFD89E751D98A /* MainTab.swift */; };
+		BBFC599D0198CB082BBF58E0 /* WishlistSkeletonFilters.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1BEB4C8A428D66FAAEACC947 /* WishlistSkeletonFilters.swift */; };
+		CE1C5B2625626587E511A20D /* WishlistCategoryTabs.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1D174EC5603F60B5CD18BE17 /* WishlistCategoryTabs.swift */; };
 		D9F6E3D3CFBAD5BE151EED69 /* Pods_iosApp.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = EBFA57A1136EB99ED08D0227 /* Pods_iosApp.framework */; };
-		E3D51D094EF92B4E6C35D28A /* MainStrings.swift in Sources */ = {isa = PBXBuildFile; fileRef = E844EFAC592FD78001761F4D /* MainStrings.swift */; };
-		E60A2A48D33A4CA60BAAEBCB /* WishlistRowItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF8929819DD86531DAA9DCBE /* WishlistRowItem.swift */; };
 		E63B8A44993EE8CEBF917E49 /* Pods_iosAppTests.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 4B7E1E53CD0F96FF5D49F77D /* Pods_iosAppTests.framework */; };
-		EF8B7B238F4A38C708794ECA /* WishlistSkeletonFilters.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4ABB332155C6CB699CC1053F /* WishlistSkeletonFilters.swift */; };
-		FE7F8D558A568C4F02F80A63 /* WishlistStrings.swift in Sources */ = {isa = PBXBuildFile; fileRef = E051293D672B64E885BF5133 /* WishlistStrings.swift */; };
+		E9AA60E1C3C9FE18F996E90B /* WishlistAction.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20D57CCF74A6CF31882199C6 /* WishlistAction.swift */; };
+		F93CAEE3ACD8C6B3264A44C1 /* WishlistUiState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1CDD76E09A56656D53A6CB8C /* WishlistUiState.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -128,18 +143,22 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
-		1064F20BD12A226855A1A439 /* WishlistViewModel.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WishlistViewModel.swift; sourceTree = "<group>"; };
-		177036F34FFC32BE25D20C16 /* WishlistSelectionBar.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WishlistSelectionBar.swift; sourceTree = "<group>"; };
-		41D7E7BF9383EC021BFECB18 /* WishlistItemRow.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WishlistItemRow.swift; sourceTree = "<group>"; };
-		45F2A79894A8D0365EAE4D98 /* WishlistSkeletonList.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WishlistSkeletonList.swift; sourceTree = "<group>"; };
-		4ABB332155C6CB699CC1053F /* WishlistSkeletonFilters.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WishlistSkeletonFilters.swift; sourceTree = "<group>"; };
+		0EC39A9BB77E23F4A9783A45 /* WishlistItemRow.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WishlistItemRow.swift; sourceTree = "<group>"; };
+		1B2941C3A4D50720789212E5 /* WishlistSelectionBar.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WishlistSelectionBar.swift; sourceTree = "<group>"; };
+		1BEB4C8A428D66FAAEACC947 /* WishlistSkeletonFilters.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WishlistSkeletonFilters.swift; sourceTree = "<group>"; };
+		1CDD76E09A56656D53A6CB8C /* WishlistUiState.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WishlistUiState.swift; sourceTree = "<group>"; };
+		1D174EC5603F60B5CD18BE17 /* WishlistCategoryTabs.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WishlistCategoryTabs.swift; sourceTree = "<group>"; };
+		20D57CCF74A6CF31882199C6 /* WishlistAction.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WishlistAction.swift; sourceTree = "<group>"; };
+		2854887900E4A3A5FBA4FC04 /* MainStrings.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MainStrings.swift; sourceTree = "<group>"; };
+		44948CEB0509646541014AC8 /* WishlistViewModelTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WishlistViewModelTests.swift; sourceTree = "<group>"; };
 		4B7E1E53CD0F96FF5D49F77D /* Pods_iosAppTests.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_iosAppTests.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		53DEF3252ED6E74A627F2B27 /* MainView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MainView.swift; sourceTree = "<group>"; };
-		56D29CAB872E59F637152812 /* MainTab.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MainTab.swift; sourceTree = "<group>"; };
-		5FB708832F4622F91CE9F29E /* WishlistEvent.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WishlistEvent.swift; sourceTree = "<group>"; };
-		6EBCA9BEE9264E0806A1191D /* WishlistAction.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WishlistAction.swift; sourceTree = "<group>"; };
-		72169E1FCB1FA996A2803395 /* WishlistSample.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WishlistSample.swift; sourceTree = "<group>"; };
-		7BA288ECFD9E236F117B1D26 /* WishlistUiState.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WishlistUiState.swift; sourceTree = "<group>"; };
+		51EC843C7DC8DBC4F6B62A0B /* FakeWishlistRepository.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FakeWishlistRepository.swift; sourceTree = "<group>"; };
+		580E18BB2FDC39F3C4B2DC2F /* WishlistHeaderView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WishlistHeaderView.swift; sourceTree = "<group>"; };
+		6CC96ABE63B183F5899238D9 /* SalectTabBar.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SalectTabBar.swift; sourceTree = "<group>"; };
+		6E2FDB6519E2A37166AB79B8 /* MainView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MainView.swift; sourceTree = "<group>"; };
+		6EA1989B45AE2ABAA5472F6C /* WishlistRowItem.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WishlistRowItem.swift; sourceTree = "<group>"; };
+		7504917701BAD02C1F23C6A4 /* WishlistSample.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WishlistSample.swift; sourceTree = "<group>"; };
+		8AC5CA4C4F2B7D94CE02957E /* WishlistEvent.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WishlistEvent.swift; sourceTree = "<group>"; };
 		A1011000AABBCCDDEEFF0000 /* Config.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Config.xcconfig; sourceTree = "<group>"; };
 		A1011002AABBCCDDEEFF0002 /* iOSApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = iOSApp.swift; sourceTree = "<group>"; };
 		A1011004AABBCCDDEEFF0004 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -227,23 +246,34 @@
 		A101125DAABBCCDDEEFF025D /* KeychainAuthTokenStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainAuthTokenStoreTests.swift; sourceTree = "<group>"; };
 		A101125EAABBCCDDEEFF025E /* iosApp.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = iosApp.entitlements; sourceTree = "<group>"; };
 		A10112A0AABBCCDDEEFF02A0 /* SalectCloseButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SalectCloseButton.swift; sourceTree = "<group>"; };
+		A10112B1AABBCCDDEEFF02B1 /* TermsAction.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TermsAction.swift; sourceTree = "<group>"; };
+		A10112B2AABBCCDDEEFF02B2 /* TermsEvent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TermsEvent.swift; sourceTree = "<group>"; };
+		A10112B3AABBCCDDEEFF02B3 /* TermsLoadState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TermsLoadState.swift; sourceTree = "<group>"; };
+		A10112B4AABBCCDDEEFF02B4 /* TermsRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TermsRow.swift; sourceTree = "<group>"; };
+		A10112B5AABBCCDDEEFF02B5 /* TermsStrings.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TermsStrings.swift; sourceTree = "<group>"; };
+		A10112B6AABBCCDDEEFF02B6 /* TermsUiState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TermsUiState.swift; sourceTree = "<group>"; };
+		A10112B7AABBCCDDEEFF02B7 /* TermsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TermsView.swift; sourceTree = "<group>"; };
+		A10112B8AABBCCDDEEFF02B8 /* TermsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TermsViewModel.swift; sourceTree = "<group>"; };
+		A10112B9AABBCCDDEEFF02B9 /* SignUpTicket.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignUpTicket.swift; sourceTree = "<group>"; };
+		A10112BAAABBCCDDEEFF02BA /* AppleNameStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppleNameStore.swift; sourceTree = "<group>"; };
+		A10112BBAABBCCDDEEFF02BB /* SalectCheckbox.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SalectCheckbox.swift; sourceTree = "<group>"; };
+		A10112BCAABBCCDDEEFF02BC /* SalectSafariView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SalectSafariView.swift; sourceTree = "<group>"; };
+		A10112BDAABBCCDDEEFF02BD /* FakeTermsRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FakeTermsRepository.swift; sourceTree = "<group>"; };
+		A10112BEAABBCCDDEEFF02BE /* FakeAppleNameStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FakeAppleNameStore.swift; sourceTree = "<group>"; };
+		A10112BFAABBCCDDEEFF02BF /* KeychainAppleNameStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = KeychainAppleNameStoreTests.swift; sourceTree = "<group>"; };
+		A10112C0AABBCCDDEEFF02C0 /* TermsViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TermsViewModelTests.swift; sourceTree = "<group>"; };
 		A1012042AABBCCDDEEFF0042 /* iosAppTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = iosAppTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
-		A46C377C5C5325C21F4231F2 /* WishlistHeaderView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WishlistHeaderView.swift; sourceTree = "<group>"; };
-		ACCA16D62F3C18B7CC150776 /* SalectTabBar.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SalectTabBar.swift; sourceTree = "<group>"; };
+		A9B011F0FE4713B023B02B97 /* WishlistViewModel.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WishlistViewModel.swift; sourceTree = "<group>"; };
+		ACD4A80F088935FE860E6DD2 /* SalectStateMessage.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SalectStateMessage.swift; sourceTree = "<group>"; };
 		B26EC012BEDAF8265BE4BB54 /* Pods-iosAppTests.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-iosAppTests.debug.xcconfig"; path = "Target Support Files/Pods-iosAppTests/Pods-iosAppTests.debug.xcconfig"; sourceTree = "<group>"; };
-		B540769A6DBFFC8343B94E7F /* WishlistCategoryTabs.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WishlistCategoryTabs.swift; sourceTree = "<group>"; };
-		CE8F8057CFB3C2527C0CBCE5 /* SalectCheckbox.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SalectCheckbox.swift; sourceTree = "<group>"; };
-		CF76D5EFA89581EB8EA6B0C4 /* WishlistViewModelTests.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WishlistViewModelTests.swift; sourceTree = "<group>"; };
-		E051293D672B64E885BF5133 /* WishlistStrings.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WishlistStrings.swift; sourceTree = "<group>"; };
-		E479FB3B833347E0B317B2DA /* FakeWishlistRepository.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = FakeWishlistRepository.swift; sourceTree = "<group>"; };
+		E784E803AC8E03CB474BCEBE /* WishlistSkeletonList.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WishlistSkeletonList.swift; sourceTree = "<group>"; };
 		E7E4AF0AB3FF870D98C1DEFA /* Pods-iosAppTests.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-iosAppTests.release.xcconfig"; path = "Target Support Files/Pods-iosAppTests/Pods-iosAppTests.release.xcconfig"; sourceTree = "<group>"; };
-		E844EFAC592FD78001761F4D /* MainStrings.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MainStrings.swift; sourceTree = "<group>"; };
 		E8826845AA52179C7D024E2C /* Pods-iosApp.release.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-iosApp.release.xcconfig"; path = "Target Support Files/Pods-iosApp/Pods-iosApp.release.xcconfig"; sourceTree = "<group>"; };
+		EA40D91F621DFD89E751D98A /* MainTab.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = MainTab.swift; sourceTree = "<group>"; };
 		EBFA57A1136EB99ED08D0227 /* Pods_iosApp.framework */ = {isa = PBXFileReference; explicitFileType = wrapper.framework; includeInIndex = 0; path = Pods_iosApp.framework; sourceTree = BUILT_PRODUCTS_DIR; };
-		EF8929819DD86531DAA9DCBE /* WishlistRowItem.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WishlistRowItem.swift; sourceTree = "<group>"; };
-		F50D917A9CACD3A3862B3DEA /* SalectStateMessage.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = SalectStateMessage.swift; sourceTree = "<group>"; };
+		F4DD1A3E3041807E0AE74423 /* WishlistView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WishlistView.swift; sourceTree = "<group>"; };
+		F772578876F801C2392BD03C /* WishlistStrings.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WishlistStrings.swift; sourceTree = "<group>"; };
 		FB31DD81F937480E4C5C663D /* Pods-iosApp.debug.xcconfig */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.xcconfig; name = "Pods-iosApp.debug.xcconfig"; path = "Target Support Files/Pods-iosApp/Pods-iosApp.debug.xcconfig"; sourceTree = "<group>"; };
-		FCC4717C87FB652B644AD081 /* WishlistView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = WishlistView.swift; sourceTree = "<group>"; };
 		FEA9D4AD37B8EF9BE110840A /* Salect.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Salect.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
@@ -285,28 +315,6 @@
 			path = iosApp;
 			sourceTree = "<group>";
 		};
-		6263594ACDB5886189FF7CA6 /* Wishlist */ = {
-			isa = PBXGroup;
-			children = (
-				6EBCA9BEE9264E0806A1191D /* WishlistAction.swift */,
-				B540769A6DBFFC8343B94E7F /* WishlistCategoryTabs.swift */,
-				5FB708832F4622F91CE9F29E /* WishlistEvent.swift */,
-				A46C377C5C5325C21F4231F2 /* WishlistHeaderView.swift */,
-				41D7E7BF9383EC021BFECB18 /* WishlistItemRow.swift */,
-				EF8929819DD86531DAA9DCBE /* WishlistRowItem.swift */,
-				72169E1FCB1FA996A2803395 /* WishlistSample.swift */,
-				177036F34FFC32BE25D20C16 /* WishlistSelectionBar.swift */,
-				4ABB332155C6CB699CC1053F /* WishlistSkeletonFilters.swift */,
-				45F2A79894A8D0365EAE4D98 /* WishlistSkeletonList.swift */,
-				E051293D672B64E885BF5133 /* WishlistStrings.swift */,
-				7BA288ECFD9E236F117B1D26 /* WishlistUiState.swift */,
-				FCC4717C87FB652B644AD081 /* WishlistView.swift */,
-				1064F20BD12A226855A1A439 /* WishlistViewModel.swift */,
-			);
-			name = Wishlist;
-			path = Wishlist;
-			sourceTree = "<group>";
-		};
 		7332ACCB08708982CBFABD2D /* Products */ = {
 			isa = PBXGroup;
 			children = (
@@ -327,6 +335,7 @@
 		A1012001AABBCCDDEEFF0001 /* Presentation */ = {
 			isa = PBXGroup;
 			children = (
+				A10122B0AABBCCDDEEFF02B0 /* Terms */,
 				A1012013AABBCCDDEEFF0013 /* Capture */,
 				A1012012AABBCCDDEEFF0012 /* Component */,
 				A1012203AABBCCDDEEFF0203 /* Entry */,
@@ -334,7 +343,7 @@
 				A1012205AABBCCDDEEFF0205 /* Onboarding */,
 				A1012206AABBCCDDEEFF0206 /* SignIn */,
 				A1012002AABBCCDDEEFF0002 /* Theme */,
-				6263594ACDB5886189FF7CA6 /* Wishlist */,
+				DC9D22956753965F9A4D09BB /* Wishlist */,
 			);
 			path = Presentation;
 			sourceTree = "<group>";
@@ -390,6 +399,8 @@
 		A1012012AABBCCDDEEFF0012 /* Component */ = {
 			isa = PBXGroup;
 			children = (
+				A10112BCAABBCCDDEEFF02BC /* SalectSafariView.swift */,
+				A10112BBAABBCCDDEEFF02BB /* SalectCheckbox.swift */,
 				A1011258AABBCCDDEEFF0258 /* SalectBottomSheet.swift */,
 				A10112A0AABBCCDDEEFF02A0 /* SalectCloseButton.swift */,
 				A1011205AABBCCDDEEFF0205 /* NavigationStackCompat.swift */,
@@ -405,9 +416,8 @@
 				A1011121AABBCCDDEEFF0121 /* SalectPhotoPicker.swift */,
 				A1011032AABBCCDDEEFF0032 /* SalectPriceFormatter.swift */,
 				A1011032AABBCCDDEEFF0132 /* SalectDateTimeFormatter.swift */,
-				CE8F8057CFB3C2527C0CBCE5 /* SalectCheckbox.swift */,
-				F50D917A9CACD3A3862B3DEA /* SalectStateMessage.swift */,
-				ACCA16D62F3C18B7CC150776 /* SalectTabBar.swift */,
+				ACD4A80F088935FE860E6DD2 /* SalectStateMessage.swift */,
+				6CC96ABE63B183F5899238D9 /* SalectTabBar.swift */,
 			);
 			path = Component;
 			sourceTree = "<group>";
@@ -429,6 +439,7 @@
 		A1012015AABBCCDDEEFF0015 /* Storage */ = {
 			isa = PBXGroup;
 			children = (
+				A10112BAAABBCCDDEEFF02BA /* AppleNameStore.swift */,
 				A1011257AABBCCDDEEFF0257 /* KeychainAppleNameStore.swift */,
 				A1011256AABBCCDDEEFF0256 /* KeychainAuthTokenStore.swift */,
 				A1011255AABBCCDDEEFF0255 /* KeychainItem.swift */,
@@ -441,6 +452,10 @@
 		A1012040AABBCCDDEEFF0040 /* iosAppTests */ = {
 			isa = PBXGroup;
 			children = (
+				A10112C0AABBCCDDEEFF02C0 /* TermsViewModelTests.swift */,
+				A10112BFAABBCCDDEEFF02BF /* KeychainAppleNameStoreTests.swift */,
+				A10112BEAABBCCDDEEFF02BE /* FakeAppleNameStore.swift */,
+				A10112BDAABBCCDDEEFF02BD /* FakeTermsRepository.swift */,
 				A101125DAABBCCDDEEFF025D /* KeychainAuthTokenStoreTests.swift */,
 				A101125CAABBCCDDEEFF025C /* SignInViewModelTests.swift */,
 				A101125BAABBCCDDEEFF025B /* FakeSocialSignInClient.swift */,
@@ -448,8 +463,8 @@
 				A1011033AABBCCDDEEFF0033 /* CaptureViewModelTests.swift */,
 				A1011034AABBCCDDEEFF0034 /* FakeCaptureTextRecognizer.swift */,
 				A1011034AABBCCDDEEFF0134 /* ExifCaptureTimeReaderTests.swift */,
-				E479FB3B833347E0B317B2DA /* FakeWishlistRepository.swift */,
-				CF76D5EFA89581EB8EA6B0C4 /* WishlistViewModelTests.swift */,
+				51EC843C7DC8DBC4F6B62A0B /* FakeWishlistRepository.swift */,
+				44948CEB0509646541014AC8 /* WishlistViewModelTests.swift */,
 			);
 			path = iosAppTests;
 			sourceTree = "<group>";
@@ -457,6 +472,7 @@
 		A1012201AABBCCDDEEFF0201 /* Auth */ = {
 			isa = PBXGroup;
 			children = (
+				A10112B9AABBCCDDEEFF02B9 /* SignUpTicket.swift */,
 				A1011254AABBCCDDEEFF0254 /* KakaoSignInClient.swift */,
 				A1011253AABBCCDDEEFF0253 /* AppleSignInClient.swift */,
 				A1011252AABBCCDDEEFF0252 /* DefaultSocialSignInClient.swift */,
@@ -482,9 +498,9 @@
 				A1011216AABBCCDDEEFF0216 /* AppRootView.swift */,
 				A1011217AABBCCDDEEFF0217 /* NavigationAction.swift */,
 				A1011218AABBCCDDEEFF0218 /* Route.swift */,
-				E844EFAC592FD78001761F4D /* MainStrings.swift */,
-				56D29CAB872E59F637152812 /* MainTab.swift */,
-				53DEF3252ED6E74A627F2B27 /* MainView.swift */,
+				2854887900E4A3A5FBA4FC04 /* MainStrings.swift */,
+				EA40D91F621DFD89E751D98A /* MainTab.swift */,
+				6E2FDB6519E2A37166AB79B8 /* MainView.swift */,
 			);
 			path = Navigation;
 			sourceTree = "<group>";
@@ -536,12 +552,49 @@
 			path = Di;
 			sourceTree = "<group>";
 		};
+		A10122B0AABBCCDDEEFF02B0 /* Terms */ = {
+			isa = PBXGroup;
+			children = (
+				A10112B8AABBCCDDEEFF02B8 /* TermsViewModel.swift */,
+				A10112B7AABBCCDDEEFF02B7 /* TermsView.swift */,
+				A10112B6AABBCCDDEEFF02B6 /* TermsUiState.swift */,
+				A10112B5AABBCCDDEEFF02B5 /* TermsStrings.swift */,
+				A10112B4AABBCCDDEEFF02B4 /* TermsRow.swift */,
+				A10112B3AABBCCDDEEFF02B3 /* TermsLoadState.swift */,
+				A10112B2AABBCCDDEEFF02B2 /* TermsEvent.swift */,
+				A10112B1AABBCCDDEEFF02B1 /* TermsAction.swift */,
+			);
+			path = Terms;
+			sourceTree = "<group>";
+		};
 		C98E98B4AE0F51EAF578C098 /* Configuration */ = {
 			isa = PBXGroup;
 			children = (
 				A1011000AABBCCDDEEFF0000 /* Config.xcconfig */,
 			);
 			path = Configuration;
+			sourceTree = "<group>";
+		};
+		DC9D22956753965F9A4D09BB /* Wishlist */ = {
+			isa = PBXGroup;
+			children = (
+				20D57CCF74A6CF31882199C6 /* WishlistAction.swift */,
+				1D174EC5603F60B5CD18BE17 /* WishlistCategoryTabs.swift */,
+				8AC5CA4C4F2B7D94CE02957E /* WishlistEvent.swift */,
+				580E18BB2FDC39F3C4B2DC2F /* WishlistHeaderView.swift */,
+				0EC39A9BB77E23F4A9783A45 /* WishlistItemRow.swift */,
+				6EA1989B45AE2ABAA5472F6C /* WishlistRowItem.swift */,
+				7504917701BAD02C1F23C6A4 /* WishlistSample.swift */,
+				1B2941C3A4D50720789212E5 /* WishlistSelectionBar.swift */,
+				1BEB4C8A428D66FAAEACC947 /* WishlistSkeletonFilters.swift */,
+				E784E803AC8E03CB474BCEBE /* WishlistSkeletonList.swift */,
+				F772578876F801C2392BD03C /* WishlistStrings.swift */,
+				1CDD76E09A56656D53A6CB8C /* WishlistUiState.swift */,
+				F4DD1A3E3041807E0AE74423 /* WishlistView.swift */,
+				A9B011F0FE4713B023B02B97 /* WishlistViewModel.swift */,
+			);
+			name = Wishlist;
+			path = Wishlist;
 			sourceTree = "<group>";
 		};
 		FA337EF70D0EC84AF34FCD71 /* Pods */ = {
@@ -769,6 +822,10 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A10102C0AABBCCDDEEFF02C0 /* TermsViewModelTests.swift in Sources */,
+				A10102BFAABBCCDDEEFF02BF /* KeychainAppleNameStoreTests.swift in Sources */,
+				A10102BEAABBCCDDEEFF02BE /* FakeAppleNameStore.swift in Sources */,
+				A10102BDAABBCCDDEEFF02BD /* FakeTermsRepository.swift in Sources */,
 				A101025DAABBCCDDEEFF025D /* KeychainAuthTokenStoreTests.swift in Sources */,
 				A101025CAABBCCDDEEFF025C /* SignInViewModelTests.swift in Sources */,
 				A101025BAABBCCDDEEFF025B /* FakeSocialSignInClient.swift in Sources */,
@@ -776,8 +833,8 @@
 				A1010033AABBCCDDEEFF0033 /* CaptureViewModelTests.swift in Sources */,
 				A1010034AABBCCDDEEFF0034 /* FakeCaptureTextRecognizer.swift in Sources */,
 				A1010034AABBCCDDEEFF0134 /* ExifCaptureTimeReaderTests.swift in Sources */,
-				D320B74DAFA385804AE5B42D /* FakeWishlistRepository.swift in Sources */,
-				6939D34764ADEA9B43D202AD /* WishlistViewModelTests.swift in Sources */,
+				A10695F99FFCA5F3C343A479 /* FakeWishlistRepository.swift in Sources */,
+				591E77F14C2EAD4ED0F8DF42 /* WishlistViewModelTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -785,6 +842,18 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A10102BCAABBCCDDEEFF02BC /* SalectSafariView.swift in Sources */,
+				A10102BBAABBCCDDEEFF02BB /* SalectCheckbox.swift in Sources */,
+				A10102BAAABBCCDDEEFF02BA /* AppleNameStore.swift in Sources */,
+				A10102B9AABBCCDDEEFF02B9 /* SignUpTicket.swift in Sources */,
+				A10102B8AABBCCDDEEFF02B8 /* TermsViewModel.swift in Sources */,
+				A10102B7AABBCCDDEEFF02B7 /* TermsView.swift in Sources */,
+				A10102B6AABBCCDDEEFF02B6 /* TermsUiState.swift in Sources */,
+				A10102B5AABBCCDDEEFF02B5 /* TermsStrings.swift in Sources */,
+				A10102B4AABBCCDDEEFF02B4 /* TermsRow.swift in Sources */,
+				A10102B3AABBCCDDEEFF02B3 /* TermsLoadState.swift in Sources */,
+				A10102B2AABBCCDDEEFF02B2 /* TermsEvent.swift in Sources */,
+				A10102B1AABBCCDDEEFF02B1 /* TermsAction.swift in Sources */,
 				A1010259AABBCCDDEEFF0259 /* SignInSheetView.swift in Sources */,
 				A1010258AABBCCDDEEFF0258 /* SalectBottomSheet.swift in Sources */,
 				A10102A0AABBCCDDEEFF02A0 /* SalectCloseButton.swift in Sources */,
@@ -855,26 +924,25 @@
 				A1010122AABBCCDDEEFF0122 /* CaptureAction.swift in Sources */,
 				A1010121AABBCCDDEEFF0121 /* SalectPhotoPicker.swift in Sources */,
 				A1010120AABBCCDDEEFF0120 /* OcrCaptureTextRecognizer.swift in Sources */,
-				4C97D87CEFF81972D087A83D /* SalectCheckbox.swift in Sources */,
-				3C6DCEDC76ACE1901345804C /* SalectStateMessage.swift in Sources */,
-				2BA5ACF3CE06517742AD1BAA /* SalectTabBar.swift in Sources */,
-				E3D51D094EF92B4E6C35D28A /* MainStrings.swift in Sources */,
-				4AFA8A89FEB113F257D03F64 /* MainTab.swift in Sources */,
-				C9BBEDF7FCED1043ECB0784F /* MainView.swift in Sources */,
-				D80928D17BE5ECA4DE3B344A /* WishlistAction.swift in Sources */,
-				62F8057F63AC62792DB97D8C /* WishlistCategoryTabs.swift in Sources */,
-				5AF52FF662C252442DAEAD38 /* WishlistEvent.swift in Sources */,
-				607E917C6996C0AE5E9C10E4 /* WishlistHeaderView.swift in Sources */,
-				95A12D3514F86E1A961EA41C /* WishlistItemRow.swift in Sources */,
-				E60A2A48D33A4CA60BAAEBCB /* WishlistRowItem.swift in Sources */,
-				42247738D0C28666DE563EBB /* WishlistSample.swift in Sources */,
-				6B4578513C50696F8C28AEA8 /* WishlistSelectionBar.swift in Sources */,
-				EF8B7B238F4A38C708794ECA /* WishlistSkeletonFilters.swift in Sources */,
-				70999EB471C5CE343C234626 /* WishlistSkeletonList.swift in Sources */,
-				FE7F8D558A568C4F02F80A63 /* WishlistStrings.swift in Sources */,
-				CAE654F00118A51D2230331E /* WishlistUiState.swift in Sources */,
-				52C9587286716A769FD9AFA5 /* WishlistView.swift in Sources */,
-				B023BB714F8B7C6A0BA0DC85 /* WishlistViewModel.swift in Sources */,
+				40FEEA42B8966F2D232C42D7 /* SalectStateMessage.swift in Sources */,
+				988915DF264113DEE56B4498 /* SalectTabBar.swift in Sources */,
+				397844E0E9181BD6233E1DCC /* MainStrings.swift in Sources */,
+				B1ABCCE0B6A929E486DB4AE1 /* MainTab.swift in Sources */,
+				3DA37BE292DE29994B7CA085 /* MainView.swift in Sources */,
+				E9AA60E1C3C9FE18F996E90B /* WishlistAction.swift in Sources */,
+				CE1C5B2625626587E511A20D /* WishlistCategoryTabs.swift in Sources */,
+				666A61B9572C9AC9603A51DE /* WishlistEvent.swift in Sources */,
+				261876E1F940D366FDEA87EC /* WishlistHeaderView.swift in Sources */,
+				11534FA71DA344B323A26890 /* WishlistItemRow.swift in Sources */,
+				699F8925599BD3A805553A89 /* WishlistRowItem.swift in Sources */,
+				58F8868DF07957FAD74FE524 /* WishlistSample.swift in Sources */,
+				2E1675E70F194C73C8731222 /* WishlistSelectionBar.swift in Sources */,
+				BBFC599D0198CB082BBF58E0 /* WishlistSkeletonFilters.swift in Sources */,
+				852D9F47D6C4ED99EA052E78 /* WishlistSkeletonList.swift in Sources */,
+				4DF9D2C91F6F3EE5C64993C8 /* WishlistStrings.swift in Sources */,
+				F93CAEE3ACD8C6B3264A44C1 /* WishlistUiState.swift in Sources */,
+				354DCB0557E97A9D77E09351 /* WishlistView.swift in Sources */,
+				A523552AEF0F89EDDF2B2284 /* WishlistViewModel.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

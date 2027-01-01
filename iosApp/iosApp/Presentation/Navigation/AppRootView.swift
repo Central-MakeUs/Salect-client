@@ -39,6 +39,15 @@ struct AppRootView: View {
         }
     }
 
+    /// 서비스 소개에는 로그인 링크가 있어, 로그인한 뒤에는 메인으로 옮긴다.
+    private func finishAuthentication(message: String) {
+        isSignInSheetPresented = false
+        path = []
+        root = .main
+        signInCount += 1
+        toastMessage = message
+    }
+
     private func navigate(_ action: NavigationAction) {
         switch action {
         case .navigateToOnboarding:
@@ -53,12 +62,16 @@ struct AppRootView: View {
             isSignInSheetPresented = true
         case .dismissSignInSheet:
             isSignInSheetPresented = false
-        case .finishSignIn:
+        case .navigateToTerms(let ticket):
             isSignInSheetPresented = false
-            path = []
-            root = .main
-            signInCount += 1
-            toastMessage = SignInStrings.signInSuccess
+            path.append(.terms(ticket))
+        case .finishSignIn:
+            finishAuthentication(message: SignInStrings.signInSuccess)
+        case .finishSignUp:
+            finishAuthentication(message: TermsStrings.signUpSuccess)
+        case .restartSignIn(let error):
+            _ = path.popLast()
+            toastMessage = TermsStrings.restartMessage(error)
         }
     }
 
@@ -75,6 +88,11 @@ struct AppRootView: View {
         case .signIn:
             SignInView(
                 viewModel: container.makeSignInViewModel(),
+                onNavigationAction: navigate
+            )
+        case .terms(let ticket):
+            TermsView(
+                viewModel: container.makeTermsViewModel(ticket: ticket),
                 onNavigationAction: navigate
             )
         case .main:

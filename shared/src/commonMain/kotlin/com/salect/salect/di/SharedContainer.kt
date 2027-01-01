@@ -4,10 +4,13 @@ import com.salect.salect.data.local.AccessTokenProvider
 import com.salect.salect.data.local.AuthTokenStore
 import com.salect.salect.data.remote.ApiClientFactory
 import com.salect.salect.data.remote.AuthRemoteDataSource
+import com.salect.salect.data.remote.TermsRemoteDataSource
 import com.salect.salect.data.remote.WishlistRemoteDataSource
 import com.salect.salect.data.repository.AuthRepositoryImpl
+import com.salect.salect.data.repository.TermsRepositoryImpl
 import com.salect.salect.data.repository.WishlistRepositoryImpl
 import com.salect.salect.domain.repository.AuthRepository
+import com.salect.salect.domain.repository.TermsRepository
 import com.salect.salect.domain.repository.WishlistRepository
 import kotlin.time.Clock
 
@@ -27,4 +30,6 @@ class SharedContainer(
         remoteDataSource = WishlistRemoteDataSource(apiClient),
         accessTokenProvider = AccessTokenProvider(authRepository, authTokenStore, Clock.System)
     )
+
+    val termsRepository: TermsRepository = TermsRepositoryImpl(TermsRemoteDataSource(apiClient))
 }

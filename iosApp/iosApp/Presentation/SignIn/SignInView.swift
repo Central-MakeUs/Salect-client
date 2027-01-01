@@ -23,9 +23,8 @@ struct SignInView: View {
                 onNavigationAction(.navigateBack)
             case .finishSignIn:
                 onNavigationAction(.finishSignIn)
-            case .showSignUpRequired:
-                // 약관 동의 화면이 생기면 가입으로 잇는다.
-                toastMessage = SignInStrings.signUpRequired
+            case .navigateToTerms(let ticket):
+                onNavigationAction(.navigateToTerms(ticket))
             case .showSignInFailure(let error):
                 toastMessage = SignInStrings.failure(error)
             }

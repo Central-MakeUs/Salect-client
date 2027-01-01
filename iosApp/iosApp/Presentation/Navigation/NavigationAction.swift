@@ -1,3 +1,5 @@
+import Shared
+
 /// 화면이 요청하는 이동. 화면은 네비게이션 상태를 직접 바꾸지 않고 이 값만 보낸다.
 enum NavigationAction {
     case navigateToOnboarding
@@ -11,8 +13,17 @@ enum NavigationAction {
 
     case dismissSignInSheet
 
-    /// 로그인을 마친 뒤의 이동. 기존 회원은 메인으로 이어진다.
+    /// 신규 회원을 약관 동의로 보낸다.
+    case navigateToTerms(SignUpTicket)
+
+    /// 기존 회원이 로그인을 마쳤다.
     case finishSignIn
+
+    /// 신규 회원이 가입과 로그인을 마쳤다.
+    case finishSignUp
+
+    /// 가입을 이어 갈 수 없어 로그인부터 다시 하게 한다.
+    case restartSignIn(AppError)
 
     case navigateBack
 }
